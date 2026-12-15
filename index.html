@@ -1442,7 +1442,8 @@
         <div class="sidebar-content">
             <div class="sidebar-section-title">Seleccionar periodo</div>
             <select id="season-select">
-                <option value="37" selected>Temp. 37 - Final</option>
+                <option value="current" selected>Actual</option>
+                <option value="37">Temp. 37 - Final</option>
                 <option value="37-mid">Temp. 37 - Intermedio</option>
                 <option value="37-start">Temp. 37 - Inicio</option>
                 <option value="36">Temp. 36 - Final</option>
@@ -1690,8 +1691,9 @@
 
         const FIXED_UPDATE_DATE = '07/10/2026';
 
-        let currentSeason = '37';
+        let currentSeason = 'current';
         const seasonData = {};
+        const seasonDates = {};
 
         const nameIndexCache = {};
 
@@ -2120,6 +2122,7 @@
            ============================================================ */
 
         const SEASON_LABELS = {
+            'current': 'Actual',
             '37': '37',
             '37-mid': '37 - Intermedio',
             '37-start': '37 - Inicio',
@@ -2269,6 +2272,7 @@
             const stadiumUrl = stadia[team.toLowerCase()] || '';
             const seasonOptions = `
                 <select class="modal-season-select" id="modal-season-select">
+                    <option value="current" ${season==='current'?'selected':''}>Actual</option>
                     <option value="37" ${season==='37'?'selected':''}>Temp. 37 - Final</option>
                     <option value="37-mid" ${season==='37-mid'?'selected':''}>Temp. 37 - Intermedio</option>
                     <option value="37-start" ${season==='37-start'?'selected':''}>Temp. 37 - Inicio</option>
@@ -2430,8 +2434,8 @@
            GENERIC "INICIO" SEASON LOADER
            (used for 37-start, 36-start, 34-start, 33-start, 32-start, 31-start, 30-start)
            ============================================================ */
-        async function loadStartSeason(url) {
-            const response = await fetch(url);
+        async function loadStartSeason(url, fetchOptions) {
+            const response = await fetch(url, fetchOptions);
             if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
             const html = await response.text();
             const parser = new DOMParser();
@@ -2441,9 +2445,15 @@
             const text = preElement.textContent;
             const lines = text.split('\n');
             const dateRegex = /(\d{2}\/\d{2}\/\d{4})/;
+            lastUpdateDate = '';
             for (let i = lines.length - 1; i >= 0; i--) {
                 const match = lines[i].match(dateRegex);
                 if (match) { lastUpdateDate = match[0]; break; }
+            }
+            if (!lastUpdateDate) {
+                const afterPre = html.slice(html.toLowerCase().lastIndexOf('</pre>'));
+                const dateMatches = [...afterPre.matchAll(/(\d{2}\/\d{2}\/\d{4})/g)];
+                if (dateMatches.length) lastUpdateDate = dateMatches[0][1];
             }
             let firstHeaderIndex = -1;
             for (let i = 0; i < lines.length; i++) {
@@ -2540,7 +2550,7 @@
                     const nationalitySelect = document.getElementById('nationality-select');
                     nationalitySelect.innerHTML = '<option value="">Todos los países</option>';
                     Object.keys(nameToCodes).sort().forEach(name => { const opt = document.createElement('option'); opt.value = name; opt.textContent = name; opt.setAttribute('data-codes', nameToCodes[name].join(',')); nationalitySelect.appendChild(opt); });
-                    document.getElementById('update-date').textContent = `Última actualización: ${FIXED_UPDATE_DATE}`;
+                    document.getElementById('update-date').textContent = `Última actualización: ${seasonDates[season] || FIXED_UPDATE_DATE}`;
                     filterPlayers();
                     document.getElementById('loading').style.display = 'none';
                     document.getElementById('results').style.display = 'grid';
@@ -2549,7 +2559,8 @@
             }
             try {
                 let newPlayers = [];
-                if (season === '37') newPlayers = await loadSeason37Final();
+                if (season === 'current') newPlayers = await loadStartSeason('https://www.tusoccermanager.com/h85-playerdb-html', { cache: 'no-store' });
+                else if (season === '37') newPlayers = await loadSeason37Final();
                 else if (season === '37-mid') newPlayers = await loadSeason37Mid();
                 else if (season === '37-start') newPlayers = await loadSeason37Start();
                 else if (season === '36') newPlayers = await loadSeason36();
@@ -2564,6 +2575,7 @@
                 newPlayers.forEach(p => { p.face = assignFace(p); });
 
                 seasonData[season] = newPlayers;
+                seasonDates[season] = lastUpdateDate;
                 players = newPlayers;
 
                 teams = [...new Set(players.map(p => p.team))].sort();
@@ -2610,7 +2622,7 @@
                     stadiumLines.forEach(line => { const m = line.match(/^([^:]+):\s*(.+)$/); if (m) stadia[m[1].trim().toLowerCase()] = m[2].trim(); });
                 }
 
-                document.getElementById('update-date').textContent = `Última actualización: ${FIXED_UPDATE_DATE}`;
+                document.getElementById('update-date').textContent = `Última actualización: ${seasonDates[season] || FIXED_UPDATE_DATE}`;
 
                 if (!window.positionSetupDone) { setupPositionCheckboxes(); window.positionSetupDone = true; }
                 setupAgeSlider(); setupAttributeSliders();
