@@ -124,6 +124,91 @@
         body.dark .update-date {
             color: #aaa;
         }
+
+        /* ====== GLOBO TERRÁQUEO (código propio) ====== */
+        .globe-btn {
+            position: relative; flex: 0 0 auto; width: 44px; height: 44px;
+            border-radius: 50%; border: 1px solid #ccc; background: #fff;
+            color: #1a365d; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: border-color 0.3s, background-color 0.3s, transform 0.15s;
+        }
+        .globe-btn:hover { border-color: #4299e1; transform: scale(1.06); }
+        body.dark .globe-btn { border-color: #555; background: #333; color: #a8c3e6; }
+        .globe-btn svg { width: 24px; height: 24px; }
+        .globe-badge {
+            position: absolute; top: -5px; right: -5px; min-width: 18px; height: 18px;
+            padding: 0 4px; border-radius: 9px; background: #dd6b20; color: #fff;
+            font-size: 11px; font-weight: 700; line-height: 18px; text-align: center;
+            display: none; box-sizing: border-box;
+        }
+        .globe-modal {
+            display: none; position: fixed; inset: 0; z-index: 1000;
+            background: rgba(0,0,0,0.55); align-items: center; justify-content: center;
+        }
+        .globe-modal.open { display: flex; }
+        .globe-content {
+            background: #fff; color: #333; border-radius: 14px; padding: 16px;
+            width: min(92vw, 520px); max-height: 92vh; overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35); box-sizing: border-box;
+        }
+        body.dark .globe-content { background: #2a2a2a; color: #ddd; }
+        .globe-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .globe-head h2 { margin: 0; font-size: 1.15rem; color: #1a365d; }
+        body.dark .globe-head h2 { color: #a8c3e6; }
+        .globe-close { background: none; border: none; font-size: 24px; cursor: pointer; color: inherit; line-height: 1; padding: 4px 8px; }
+        .globe-hint { font-size: 12px; color: #666; margin: 6px 0 10px; }
+        body.dark .globe-hint { color: #aaa; }
+        .globe-canvas-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; }
+        #globe-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; border-radius: 10px; }
+        #globe-canvas:active { cursor: grabbing; }
+        .globe-hover {
+            min-height: 20px; text-align: center; font-size: 14px; font-weight: 600;
+            color: #1a365d; margin: 8px 0 2px;
+        }
+        body.dark .globe-hover { color: #a8c3e6; }
+        .globe-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .globe-chip {
+            display: inline-flex; align-items: center; gap: 6px; background: #ebf4ff;
+            color: #1a365d; border: 1px solid #90cdf4; border-radius: 999px;
+            padding: 3px 6px 3px 10px; font-size: 13px; font-weight: 600;
+        }
+        body.dark .globe-chip { background: #2c5282; color: #eaf2fb; border-color: #4299e1; }
+        .globe-chip button { background: none; border: none; cursor: pointer; color: inherit; font-size: 15px; line-height: 1; padding: 2px 4px; }
+        .globe-chip img { width: 18px; height: 13px; object-fit: cover; border-radius: 2px; }
+        .globe-list-search {
+            width: 100%; box-sizing: border-box; padding: 9px 14px; font-size: 14px;
+            border: 1px solid #ccc; border-radius: 20px; margin: 6px 0 8px;
+            font-family: inherit;
+        }
+        body.dark .globe-list-search { border-color: #555; background: #333; color: #ddd; }
+        .globe-list {
+            max-height: 176px; overflow-y: auto; border: 1px solid #e2e8f0;
+            border-radius: 10px; padding: 4px;
+        }
+        body.dark .globe-list { border-color: #444; }
+        .globe-list-item {
+            display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+            background: none; border: none; padding: 7px 9px; border-radius: 8px;
+            cursor: pointer; font-family: inherit; font-size: 14px; color: inherit;
+        }
+        .globe-list-item:hover { background: #ebf4ff; }
+        body.dark .globe-list-item:hover { background: #333; }
+        .globe-list-item.selected { background: #feebc8; font-weight: 700; }
+        body.dark .globe-list-item.selected { background: #7b341e; }
+        .globe-list-item img { width: 22px; height: 16px; object-fit: cover; border-radius: 2px; flex: 0 0 auto; }
+        .globe-list-item .globe-count { margin-left: auto; font-size: 12px; color: #718096; white-space: nowrap; }
+        body.dark .globe-list-item .globe-count { color: #aaa; }
+        .globe-list-item .globe-check { width: 16px; text-align: center; color: #dd6b20; font-weight: 800; flex: 0 0 auto; }
+        .globe-warning { font-size: 12px; color: #b7791f; margin: 8px 0 0; display: none; }
+        .globe-actions { display: flex; gap: 8px; margin-top: 14px; }
+        .globe-actions button {
+            flex: 1; padding: 11px 8px; border-radius: 10px; border: 1px solid #cbd5e0;
+            background: #edf2f7; color: #1a365d; font-family: inherit; font-size: 14px;
+            font-weight: 700; cursor: pointer; min-height: 44px;
+        }
+        body.dark .globe-actions button { background: #333; color: #ddd; border-color: #555; }
+        .globe-actions button.globe-apply { background: #1a365d; color: #fff; border-color: #1a365d; }
+        body.dark .globe-actions button.globe-apply { background: #2c5282; border-color: #2c5282; }
         .search-note {
             max-width: 600px;
             margin: -10px auto 20px;
@@ -1474,6 +1559,10 @@
     <div class="search-container">
         <input placeholder="Buscar jugador por nombre..." id="search" type="text" />
         <button id="search-clear" class="search-clear">×</button>
+        <button id="globe-btn" class="globe-btn" type="button" title="Filtrar por país en el globo terráqueo" aria-label="Abrir globo terráqueo para filtrar por país">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 9h17.6M3.2 15h17.6"/></svg>
+            <span id="globe-badge" class="globe-badge"></span>
+        </button>
         <span id="update-date" class="update-date"></span>
     </div>
     <div id="search-note" class="search-note">💻 Para una carga más fiable y completa, se recomienda usar un PC</div>
@@ -1672,12 +1761,34 @@
         </div>
     </div>
 
+    <div class="globe-modal" id="globe-modal" role="dialog" aria-modal="true" aria-label="Globo terráqueo: filtrar por país">
+        <div class="globe-content">
+            <div class="globe-head">
+                <h2>Filtrar por país</h2>
+                <button id="globe-close" class="globe-close" type="button" aria-label="Cerrar">×</button>
+            </div>
+            <p class="globe-hint">Gira el globo arrastrando, amplía con la rueda o pellizcando y toca los países que quieras. Puedes elegir varios a la vez.</p>
+            <div class="globe-canvas-wrap"><canvas id="globe-canvas"></canvas></div>
+            <div id="globe-hover" class="globe-hover"></div>
+            <div id="globe-chips" class="globe-chips"></div>
+            <input id="globe-list-search" class="globe-list-search" type="text" placeholder="Buscar país en la lista..." />
+            <div id="globe-list" class="globe-list"></div>
+            <p id="globe-warning" class="globe-warning"></p>
+            <div class="globe-actions">
+                <button id="globe-clear" type="button">Limpiar</button>
+                <button id="globe-cancel" type="button">Cerrar</button>
+                <button id="globe-apply" class="globe-apply" type="button">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
     <script>
         const headerFields = [
             'Name', 'Age', 'Nat', 'St', 'Tk', 'Ps', 'Sh', 'Ag', 'KAb', 'TAb', 'PAb', 'SAb',
             'Gam', 'Sub', 'Min', 'Mom', 'Sav', 'Con', 'Ktk', 'Kps', 'Sht', 'Gls', 'Ass', 'DP', 'Inj', 'Sus', 'Fit'
         ];
         let players = [];
+        let globeSelected = new Set(); // claves de país aplicadas desde el globo
         let badges = {};
         let flags = {};
         let fullNames = {};
@@ -1996,6 +2107,7 @@
             document.getElementById('search-clear').style.display = 'none';
             document.getElementById('team-select').value = '';
             document.getElementById('nationality-select').value = '';
+            clearGlobeSelection();
             document.getElementById('value-select').value = '';
             document.getElementById('goals-filter').value = '';
             document.getElementById('assists-filter').value = '';
@@ -2737,6 +2849,7 @@
             if (nameQuery) {
                 document.getElementById('team-select').value = '';
                 document.getElementById('nationality-select').value = '';
+                if (globeSelected.size) clearGlobeSelection();
                 document.getElementById('value-select').value = '';
                 document.getElementById('goals-filter').value = '';
                 document.getElementById('assists-filter').value = '';
@@ -2803,6 +2916,10 @@
                 const codes = selectedOption ? selectedOption.getAttribute('data-codes').split(',') : [];
                 if (codes.length) filtered = filtered.filter(p => codes.includes(p.Nat.toUpperCase()));
             }
+            if (globeSelected.size) {
+                const globeCodes = globeCodesForSelection(globeSelected);
+                filtered = filtered.filter(p => globeCodes.has(p.Nat.toLowerCase()));
+            }
             if (filterByPosition) {
                 filtered = filtered.filter(p => {
                     const pos = p.positions;
@@ -2848,6 +2965,7 @@
         });
         document.getElementById('nationality-select').addEventListener('change', function() {
             document.getElementById('search').value = ''; document.getElementById('search-clear').style.display = 'none';
+            clearGlobeSelection();
             scheduleFilter();
         });
         document.getElementById('value-select').addEventListener('change', function() {
@@ -2857,7 +2975,7 @@
         document.getElementById('goals-filter').addEventListener('input', scheduleFilter);
         document.getElementById('assists-filter').addEventListener('input', scheduleFilter);
         document.getElementById('reset-team').addEventListener('click', ()=>{ document.getElementById('team-select').value=''; scheduleFilter(); });
-        document.getElementById('reset-nationality').addEventListener('click', ()=>{ document.getElementById('nationality-select').value=''; scheduleFilter(); });
+        document.getElementById('reset-nationality').addEventListener('click', ()=>{ document.getElementById('nationality-select').value=''; clearGlobeSelection(); scheduleFilter(); });
         document.getElementById('reset-value').addEventListener('click', ()=>{ document.getElementById('value-select').value=''; scheduleFilter(); });
 
         document.getElementById('back-to-top').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
@@ -2930,6 +3048,548 @@
             fullscreenLink.addEventListener('click', ()=> window.open('https://www.tusoccermanager.com/h89-playersearch-html', '_blank'));
             document.body.prepend(fullscreenLink);
         }
+
+
+        /* ============================================================
+           GLOBO TERRÁQUEO (código propio, sin librerías)
+           Datos de países: Natural Earth, dominio público, en
+           countries.json junto a esta página. Carga perezosa.
+           ============================================================ */
+        const ESMS_TO_GLOBE = {
+            alb:'ALB', ale:'DEU', ger:'DEU', bel:'BEL', bul:'BGR', cro:'HRV',
+            cze:'CZE', rch:'CZE', den:'DNK', din:'DNK', esl:'SVN', esp:'ESP',
+            esq:'SVK', fra:'FRA', geo:'GEO', gre:'GRC', hol:'NLD', ned:'NLD',
+            hun:'HUN', irl:'IRL', ita:'ITA', mac:'MKD', mon:'MNE', nor:'NOR',
+            pol:'POL', por:'PRT', rum:'ROU', rus:'RUS', ser:'SRB', srb:'SRB',
+            sue:'SWE', sui:'CHE', tur:'TUR', ucr:'UKR',
+            arg:'ARG', bra:'BRA', can:'CAN', chi:'CHL', col:'COL', dom:'DOM',
+            ecu:'ECU', hon:'HND', jam:'JAM', mex:'MEX', pan:'PAN', par:'PRY',
+            per:'PER', uru:'URY', usa:'USA', ven:'VEN',
+            alg:'DZA', bur:'BFA', cam:'CMR', cdm:'CIV', civ:'CIV', cma:'CIV',
+            egi:'EGY', gha:'GHA', gui:'GIN', mal:'MLI', mar:'MAR', moz:'MOZ',
+            nga:'NGA', nig:'NGA', sen:'SEN', tun:'TUN',
+            bar:'BHR', jap:'JPN', jpn:'JPN', kor:'KOR', uzb:'UZB',
+            ing:'ENG', eng:'ENG', esc:'SCT', sco:'SCT', gal:'WLS', nir:'NIR',
+            arm:'ARM', bih:'BIH', bos:'BIH', crc:'CRI', gab:'GAB', kos:'KOS',
+            rca:'CAF', rdc:'COD', svk:'SVK', svn:'SVN',
+            // Austria/Australia: los jugadores aus/aut de la base son
+            // austriacos; ambos códigos cuentan como Austria en el globo.
+            aus:'AUT', aut:'AUT'
+        };
+        const GLOBE_NAMES = {
+            ALB:'Albania', DEU:'Alemania', BEL:'Bélgica', BGR:'Bulgaria', HRV:'Croacia',
+            CZE:'Chequia', DNK:'Dinamarca', SVN:'Eslovenia', ESP:'España', SVK:'Eslovaquia',
+            FRA:'Francia', GEO:'Georgia', GRC:'Grecia', NLD:'Países Bajos', HUN:'Hungría',
+            IRL:'Irlanda', ITA:'Italia', MKD:'Macedonia del Norte', MNE:'Montenegro',
+            NOR:'Noruega', POL:'Polonia', PRT:'Portugal', ROU:'Rumanía', RUS:'Rusia',
+            SRB:'Serbia', SWE:'Suecia', CHE:'Suiza', TUR:'Turquía', UKR:'Ucrania',
+            ARG:'Argentina', BRA:'Brasil', CAN:'Canadá', CHL:'Chile', COL:'Colombia',
+            DOM:'República Dominicana', ECU:'Ecuador', HND:'Honduras', JAM:'Jamaica',
+            MEX:'México', PAN:'Panamá', PRY:'Paraguay', PER:'Perú', URY:'Uruguay',
+            USA:'Estados Unidos', VEN:'Venezuela', DZA:'Argelia', BFA:'Burkina Faso',
+            CMR:'Camerún', CIV:'Costa de Marfil', EGY:'Egipto', GHA:'Ghana', GIN:'Guinea',
+            MLI:'Mali', MAR:'Marruecos', MOZ:'Mozambique', NGA:'Nigeria', SEN:'Senegal',
+            TUN:'Túnez', BHR:'Baréin', JPN:'Japón', KOR:'Corea del Sur', UZB:'Uzbekistán',
+            ENG:'Inglaterra', SCT:'Escocia', WLS:'Gales', NIR:'Irlanda del Norte',
+            ARM:'Armenia', BIH:'Bosnia y Herzegovina', CRI:'Costa Rica', GAB:'Gabón',
+            KOS:'Kosovo', CAF:'República Centroafricana', COD:'RD del Congo',
+            AUT:'Austria', AUS:'Australia'
+        };
+        const GLOBE_TO_CODES = {};
+        Object.entries(ESMS_TO_GLOBE).forEach(([code, key]) => {
+            (GLOBE_TO_CODES[key] = GLOBE_TO_CODES[key] || []).push(code);
+        });
+
+        function globeCodesForSelection(selection) {
+            const codes = new Set();
+            selection.forEach(key => (GLOBE_TO_CODES[key] || []).forEach(c => codes.add(c)));
+            return codes;
+        }
+        function updateGlobeBadge() {
+            const badge = document.getElementById('globe-badge');
+            if (!badge) return;
+            badge.textContent = globeSelected.size || '';
+            badge.style.display = globeSelected.size ? 'block' : 'none';
+        }
+        function clearGlobeSelection() {
+            globeSelected = new Set();
+            updateGlobeBadge();
+        }
+        function globePlayerCounts() {
+            const counts = {};
+            players.forEach(p => {
+                const key = ESMS_TO_GLOBE[(p.Nat || '').toLowerCase()];
+                if (key) counts[key] = (counts[key] || 0) + 1;
+            });
+            return counts;
+        }
+        function globeFlagUrl(key) {
+            const codes = GLOBE_TO_CODES[key] || [];
+            for (const code of codes) if (flags[code]) return flags[code];
+            return '';
+        }
+
+        const globeState = {
+            data: null, loading: false, failed: false,
+            pending: new Set(), counts: {},
+            lon0: -10, lat0: 22, zoom: 1,
+            raf: null, hoverKey: null
+        };
+
+        async function loadGlobeData() {
+            if (globeState.data || globeState.loading) return;
+            globeState.loading = true;
+            try {
+                const res = await fetch('countries.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const json = await res.json();
+                globeState.data = json.countries || [];
+                // Precalcular vectores 3D y centros para dibujo y clics
+                globeState.data.forEach(c => {
+                    c.vec = c.p.map(poly => poly.map(ring => ring.map(([lon, lat]) => {
+                        const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                        return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+                    })));
+                    let sx = 0, sy = 0, n = 0;
+                    c.p.forEach(poly => poly[0].forEach(([lon, lat]) => { sx += lon; sy += lat; n++; }));
+                    c.center = c.pt || (n ? [sx / n, sy / n] : [0, 0]);
+                });
+                globeState.failed = false;
+            } catch (e) {
+                console.warn('No se pudo cargar el globo:', e);
+                globeState.failed = true;
+            } finally {
+                globeState.loading = false;
+            }
+        }
+
+        function globeCountryName(key) {
+            if (globeState.data) {
+                const c = globeState.data.find(x => x.i === key);
+                if (c) return c.n;
+            }
+            return GLOBE_NAMES[key] || key;
+        }
+
+        function openGlobe() {
+            globeState.pending = new Set(globeSelected);
+            globeState.counts = globePlayerCounts();
+            document.getElementById('globe-modal').classList.add('open');
+            document.getElementById('globe-list-search').value = '';
+            renderGlobeChips();
+            renderGlobeList();
+            resizeGlobeCanvas();
+            drawGlobe();
+            loadGlobeData().then(() => {
+                const warn = document.getElementById('globe-warning');
+                if (globeState.failed) {
+                    warn.textContent = 'No se pudo cargar el mapa; puedes elegir los países en la lista.';
+                    warn.style.display = 'block';
+                } else {
+                    warn.style.display = 'none';
+                }
+                renderGlobeList();
+                drawGlobe();
+            });
+        }
+        function closeGlobe() {
+            document.getElementById('globe-modal').classList.remove('open');
+        }
+        function toggleGlobeCountry(key) {
+            if (globeState.pending.has(key)) globeState.pending.delete(key);
+            else globeState.pending.add(key);
+            renderGlobeChips();
+            renderGlobeList();
+            drawGlobe();
+            showGlobeHover(key);
+        }
+        function showGlobeHover(key) {
+            const el = document.getElementById('globe-hover');
+            if (!key) { el.textContent = ''; return; }
+            const n = globeState.counts[key] || 0;
+            el.textContent = globeCountryName(key) + ' · ' + n + (n === 1 ? ' jugador' : ' jugadores');
+        }
+        function renderGlobeChips() {
+            const wrap = document.getElementById('globe-chips');
+            wrap.innerHTML = '';
+            [...globeState.pending]
+                .sort((a, b) => globeCountryName(a).localeCompare(globeCountryName(b), 'es'))
+                .forEach(key => {
+                    const chip = document.createElement('span');
+                    chip.className = 'globe-chip';
+                    const flag = globeFlagUrl(key);
+                    if (flag) {
+                        const img = document.createElement('img');
+                        img.src = flag; img.alt = '';
+                        img.onerror = () => img.remove();
+                        chip.appendChild(img);
+                    }
+                    chip.appendChild(document.createTextNode(globeCountryName(key)));
+                    const btn = document.createElement('button');
+                    btn.type = 'button'; btn.textContent = '×';
+                    btn.setAttribute('aria-label', 'Quitar ' + globeCountryName(key));
+                    btn.addEventListener('click', () => toggleGlobeCountry(key));
+                    chip.appendChild(btn);
+                    wrap.appendChild(chip);
+                });
+        }
+        function renderGlobeList() {
+            const list = document.getElementById('globe-list');
+            const query = document.getElementById('globe-list-search').value.toLowerCase();
+            const keys = new Set(Object.keys(GLOBE_TO_CODES));
+            keys.add('AUS');
+            if (globeState.data) globeState.data.forEach(c => keys.add(c.i));
+            const items = [...keys]
+                .map(key => ({ key, name: globeCountryName(key), count: globeState.counts[key] || 0 }))
+                .filter(it => !query || it.name.toLowerCase().includes(query))
+                .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'es'));
+            list.innerHTML = '';
+            items.forEach(it => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'globe-list-item' + (globeState.pending.has(it.key) ? ' selected' : '');
+                const check = document.createElement('span');
+                check.className = 'globe-check';
+                check.textContent = globeState.pending.has(it.key) ? '✓' : '';
+                btn.appendChild(check);
+                const flag = globeFlagUrl(it.key);
+                if (flag) {
+                    const img = document.createElement('img');
+                    img.src = flag; img.alt = ''; img.loading = 'lazy';
+                    img.onerror = () => img.remove();
+                    btn.appendChild(img);
+                }
+                btn.appendChild(document.createTextNode(it.name));
+                const count = document.createElement('span');
+                count.className = 'globe-count';
+                count.textContent = it.count + (it.count === 1 ? ' jugador' : ' jugadores');
+                btn.appendChild(count);
+                btn.addEventListener('click', () => toggleGlobeCountry(it.key));
+                list.appendChild(btn);
+            });
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'globe-list-item';
+                empty.textContent = 'Sin resultados';
+                list.appendChild(empty);
+            }
+        }
+
+        function resizeGlobeCanvas() {
+            const canvas = document.getElementById('globe-canvas');
+            const size = canvas.clientWidth || 320;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(size * dpr);
+            canvas.height = Math.round(size * dpr);
+        }
+
+        function drawGlobe() {
+            const canvas = document.getElementById('globe-canvas');
+            if (!canvas || !document.getElementById('globe-modal').classList.contains('open')) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            const W = canvas.width, H = canvas.height;
+            const cx = W / 2, cy = H / 2;
+            const R = Math.min(W, H) / 2 * 0.96 * globeState.zoom;
+            const dark = document.body.classList.contains('dark');
+            ctx.clearRect(0, 0, W, H);
+
+            // Océano
+            const grad = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.1, cx, cy, R);
+            if (dark) { grad.addColorStop(0, '#2c5282'); grad.addColorStop(1, '#16283f'); }
+            else { grad.addColorStop(0, '#bee3f8'); grad.addColorStop(1, '#7fb2e0'); }
+            ctx.beginPath();
+            ctx.arc(cx, cy, R, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            const lon0 = globeState.lon0 * Math.PI / 180;
+            const lat0 = globeState.lat0 * Math.PI / 180;
+            const cosLon = Math.cos(lon0), sinLon = Math.sin(lon0);
+            const cosLat = Math.cos(lat0), sinLat = Math.sin(lat0);
+            // Rota un vector unidad al sistema de vista: x derecha, y arriba, z hacia el espectador
+            function rotate(v) {
+                const x1 = v[0] * cosLon - v[2] * sinLon;
+                const z1 = v[0] * sinLon + v[2] * cosLon;
+                const y2 = v[1] * cosLat - z1 * sinLat;
+                const z2 = v[1] * sinLat + z1 * cosLat;
+                return [x1, y2, z2];
+            }
+            function project(v) {
+                const r = rotate(v);
+                return [cx + R * r[0], cy - R * r[1], r[2]];
+            }
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, R, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Retícula
+            ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(26,54,93,0.16)';
+            ctx.lineWidth = Math.max(1, W / 500);
+            for (let lon = -180; lon < 180; lon += 20) {
+                ctx.beginPath();
+                let started = false;
+                for (let lat = -90; lat <= 90; lat += 3) {
+                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
+                    else started = false;
+                }
+                ctx.stroke();
+            }
+            for (let lat = -60; lat <= 60; lat += 20) {
+                ctx.beginPath();
+                let started = false;
+                for (let lon = -180; lon <= 180; lon += 3) {
+                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
+                    else started = false;
+                }
+                ctx.stroke();
+            }
+
+            // Países: recorte de cada anillo contra el hemisferio visible (z>=0)
+            if (globeState.data) {
+                const fillPlayers = dark ? '#4a7fb5' : '#90c2e8';
+                const fillEmpty = dark ? '#3a3a3a' : '#d7dee6';
+                const fillSelected = '#f59e0b';
+                const stroke = dark ? 'rgba(10,20,35,0.65)' : 'rgba(255,255,255,0.85)';
+                globeState.data.forEach(country => {
+                    const selected = globeState.pending.has(country.i);
+                    const has = (globeState.counts[country.i] || 0) > 0;
+                    ctx.fillStyle = selected ? fillSelected : (has ? fillPlayers : fillEmpty);
+                    // Naciones FIFA: son muchos condados; borde del mismo color
+                    // para que se vean como un solo territorio.
+                    const isUkNation = ['ENG', 'SCT', 'WLS', 'NIR'].includes(country.i);
+                    ctx.strokeStyle = isUkNation ? ctx.fillStyle : stroke;
+                    ctx.lineWidth = isUkNation ? Math.max(1.2, W / 300) : Math.max(0.6, W / 700);
+                    country.vec.forEach(poly => {
+                        poly.forEach(ring => {
+                            const rotated = ring.map(rotate);
+                            const clipped = [];
+                            for (let i = 0; i < rotated.length; i++) {
+                                const cur = rotated[i];
+                                const prev = rotated[(i + rotated.length - 1) % rotated.length];
+                                const curIn = cur[2] >= 0, prevIn = prev[2] >= 0;
+                                if (curIn !== prevIn) {
+                                    const t = prev[2] / (prev[2] - cur[2]);
+                                    clipped.push([
+                                        prev[0] + (cur[0] - prev[0]) * t,
+                                        prev[1] + (cur[1] - prev[1]) * t,
+                                        0
+                                    ]);
+                                }
+                                if (curIn) clipped.push(cur);
+                            }
+                            if (clipped.length < 3) return;
+                            ctx.beginPath();
+                            clipped.forEach((v, i) => {
+                                const x = cx + R * v[0], y = cy - R * v[1];
+                                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+                            });
+                            ctx.closePath();
+                            ctx.fill();
+                            ctx.stroke();
+                        });
+                    });
+                    // Marcador puntual (Baréin)
+                    if (country.pt) {
+                        const la = country.pt[1] * Math.PI / 180, lo = country.pt[0] * Math.PI / 180;
+                        const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
+                        if (p[2] > 0) {
+                            ctx.beginPath();
+                            ctx.arc(p[0], p[1], Math.max(3, W / 110), 0, Math.PI * 2);
+                            ctx.fillStyle = selected ? fillSelected : fillPlayers;
+                            ctx.fill();
+                            ctx.strokeStyle = stroke;
+                            ctx.stroke();
+                        }
+                    }
+                });
+            } else {
+                ctx.fillStyle = dark ? '#ddd' : '#1a365d';
+                ctx.font = '600 ' + Math.round(W / 22) + 'px Montserrat, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(globeState.failed ? 'Mapa no disponible' : 'Cargando mapa...', cx, cy);
+            }
+            ctx.restore();
+
+            // Borde del globo
+            ctx.beginPath();
+            ctx.arc(cx, cy, R, 0, Math.PI * 2);
+            ctx.strokeStyle = dark ? 'rgba(168,195,230,0.5)' : 'rgba(26,54,93,0.35)';
+            ctx.lineWidth = Math.max(1, W / 400);
+            ctx.stroke();
+        }
+        function requestGlobeDraw() {
+            if (globeState.raf) return;
+            globeState.raf = requestAnimationFrame(() => {
+                globeState.raf = null;
+                drawGlobe();
+            });
+        }
+
+        function globePick(clientX, clientY) {
+            const canvas = document.getElementById('globe-canvas');
+            if (!globeState.data) return null;
+            const rect = canvas.getBoundingClientRect();
+            const x = (clientX - rect.left) / rect.width * 2 - 1;
+            const y = 1 - (clientY - rect.top) / rect.height * 2;
+            const zoom = globeState.zoom * 0.96;
+            const px = x / zoom, py = y / zoom;
+            const rho2 = px * px + py * py;
+            if (rho2 > 1) return null;
+            const pz = Math.sqrt(1 - rho2);
+            // Deshacer la rotación de vista
+            const lon0 = globeState.lon0 * Math.PI / 180;
+            const lat0 = globeState.lat0 * Math.PI / 180;
+            const y1 = py * Math.cos(lat0) + pz * Math.sin(lat0);
+            const z1 = -py * Math.sin(lat0) + pz * Math.cos(lat0);
+            const x2 = px * Math.cos(lon0) + z1 * Math.sin(lon0);
+            const z2 = -px * Math.sin(lon0) + z1 * Math.cos(lon0);
+            const lat = Math.asin(Math.max(-1, Math.min(1, y1))) * 180 / Math.PI;
+            const lon = Math.atan2(x2, z2) * 180 / Math.PI;
+
+            function inRing(ring, testLon) {
+                let inside = false;
+                for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+                    const xi = ring[i][0], yi = ring[i][1];
+                    const xj = ring[j][0], yj = ring[j][1];
+                    if (((yi > lat) !== (yj > lat)) &&
+                        (testLon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+                }
+                return inside;
+            }
+            for (const country of globeState.data) {
+                for (const poly of country.p) {
+                    for (const shift of [0, 360, -360]) {
+                        if (inRing(poly[0], lon + shift) &&
+                            !poly.slice(1).some(hole => inRing(hole, lon + shift))) {
+                            return country.i;
+                        }
+                    }
+                }
+            }
+            // Respaldo: centro más cercano (países pequeños y marcador de Baréin)
+            let best = null, bestDist = 4 / Math.max(1, globeState.zoom);
+            globeState.data.forEach(country => {
+                if (!country.center) return;
+                const dLat = lat - country.center[1];
+                let dLon = Math.abs(lon - country.center[0]);
+                if (dLon > 180) dLon = 360 - dLon;
+                const dist = Math.hypot(dLat, dLon * Math.cos(lat * Math.PI / 180));
+                const limit = country.pt ? Math.max(bestDist, 3) : bestDist;
+                if (dist < limit && (best === null || dist < best.dist)) {
+                    best = { key: country.i, dist };
+                }
+            });
+            return best ? best.key : null;
+        }
+
+        (function setupGlobe() {
+            const canvas = document.getElementById('globe-canvas');
+            const pointers = new Map();
+            let dragMoved = 0, lastX = 0, lastY = 0, pinchDist = 0;
+
+            document.getElementById('globe-btn').addEventListener('click', openGlobe);
+            document.getElementById('globe-close').addEventListener('click', closeGlobe);
+            document.getElementById('globe-cancel').addEventListener('click', closeGlobe);
+            document.getElementById('globe-modal').addEventListener('click', e => {
+                if (e.target.id === 'globe-modal') closeGlobe();
+            });
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeGlobe();
+            });
+            document.getElementById('globe-clear').addEventListener('click', () => {
+                globeState.pending = new Set();
+                renderGlobeChips();
+                renderGlobeList();
+                drawGlobe();
+                showGlobeHover(null);
+            });
+            document.getElementById('globe-apply').addEventListener('click', () => {
+                globeSelected = new Set(globeState.pending);
+                updateGlobeBadge();
+                document.getElementById('nationality-select').value = '';
+                document.getElementById('search').value = '';
+                document.getElementById('search-clear').style.display = 'none';
+                closeGlobe();
+                scheduleFilter();
+            });
+            document.getElementById('globe-list-search').addEventListener('input', renderGlobeList);
+            window.addEventListener('resize', () => {
+                if (document.getElementById('globe-modal').classList.contains('open')) {
+                    resizeGlobeCanvas();
+                    drawGlobe();
+                }
+            });
+
+            canvas.addEventListener('pointerdown', e => {
+                canvas.setPointerCapture(e.pointerId);
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                dragMoved = 0;
+                lastX = e.clientX; lastY = e.clientY;
+                if (pointers.size === 2) {
+                    const [a, b] = [...pointers.values()];
+                    pinchDist = Math.hypot(a.x - b.x, a.y - b.y);
+                }
+            });
+            canvas.addEventListener('pointermove', e => {
+                if (!pointers.has(e.pointerId)) {
+                    if (e.pointerType === 'mouse') {
+                        const key = globePick(e.clientX, e.clientY);
+                        if (key !== globeState.hoverKey) {
+                            globeState.hoverKey = key;
+                            showGlobeHover(key);
+                        }
+                    }
+                    return;
+                }
+                const prev = pointers.get(e.pointerId);
+                pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (pointers.size === 2) {
+                    const [a, b] = [...pointers.values()];
+                    const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                    if (pinchDist > 0) {
+                        globeState.zoom = Math.max(0.85, Math.min(4, globeState.zoom * dist / pinchDist));
+                    }
+                    pinchDist = dist;
+                    dragMoved += 10;
+                    requestGlobeDraw();
+                    return;
+                }
+                const dx = e.clientX - lastX, dy = e.clientY - lastY;
+                lastX = e.clientX; lastY = e.clientY;
+                dragMoved += Math.abs(dx) + Math.abs(dy);
+                if (dragMoved > 4) {
+                    const scale = 0.32 / globeState.zoom;
+                    globeState.lon0 -= dx * scale;
+                    globeState.lat0 = Math.max(-80, Math.min(80, globeState.lat0 + dy * scale));
+                    requestGlobeDraw();
+                }
+            });
+            function endPointer(e) {
+                const wasClick = pointers.size === 1 && dragMoved <= 6;
+                pointers.delete(e.pointerId);
+                if (pointers.size < 2) pinchDist = 0;
+                if (wasClick && e.type === 'pointerup') {
+                    const key = globePick(e.clientX, e.clientY);
+                    if (key) toggleGlobeCountry(key);
+                }
+            }
+            canvas.addEventListener('pointerup', endPointer);
+            canvas.addEventListener('pointercancel', endPointer);
+            canvas.addEventListener('wheel', e => {
+                e.preventDefault();
+                const factor = e.deltaY < 0 ? 1.12 : 0.89;
+                globeState.zoom = Math.max(0.85, Math.min(4, globeState.zoom * factor));
+                requestGlobeDraw();
+            }, { passive: false });
+        })();
+
 
         updateMobileNote();
         loadData(currentSeason);
