@@ -1795,6 +1795,23 @@
         .compare-win { color:var(--fm-green); font-weight:800; }
         .evolution-wrap { text-align:center; margin:6px 0 2px; }
         .player-tools { display:flex; gap:8px; justify-content:center; margin:10px 0 2px; flex-wrap:wrap; }
+
+        .card-action-btn.danger, .tool-btn.danger { color:#ff5c7a; border-color:rgba(255,92,122,.65); background:rgba(255,61,90,.10); }
+        .card-action-btn.danger:hover, .tool-btn.danger:hover { color:#fff; background:rgba(255,61,90,.35); border-color:#ff5c7a; }
+        .evo-tabs { display:flex; gap:8px; justify-content:center; margin:8px 0 2px; }
+        .evo-tab { background:var(--fm-bg-2); color:var(--fm-muted); border:1px solid var(--fm-border); border-radius:999px; padding:5px 16px; font-weight:800; font-family:inherit; cursor:pointer; }
+        .evo-tab.active { color:var(--fm-green); border-color:var(--fm-green); background:rgba(0,229,138,.12); }
+        .history-badge { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:6px; }
+        /* Globo ancho: globo a la izquierda, controles a la derecha */
+        .globe-content { width:min(96vw, 980px); }
+        .globe-layout { display:grid; grid-template-columns:minmax(300px, 520px) 1fr; gap:18px; align-items:start; }
+        .globe-side { display:flex; flex-direction:column; min-width:0; }
+        .globe-side .globe-list { max-height:min(52vh, 430px); }
+        @media (max-width: 800px) {
+            .globe-content { width:min(92vw, 520px); }
+            .globe-layout { grid-template-columns:1fr; }
+            .globe-side .globe-list { max-height:176px; }
+        }
         @media (max-width: 600px) {
             .card-radar .radar-svg { width: 104px; height: 104px; }
             .attr { min-width: 44px; padding: 7px 6px; }
@@ -2036,6 +2053,7 @@
             <option value="name">Nombre</option>
         </select>
         <button id="fav-toggle" class="tool-btn" type="button" title="Mostrar solo favoritos">★ Favoritos</button>
+        <button id="fav-clear" class="tool-btn danger" type="button" title="Eliminar todos los favoritos" style="display:none">Eliminar todos</button>
         <button id="compare-open" class="tool-btn" type="button" title="Comparar los dos jugadores elegidos">Comparar<span id="compare-count" class="tool-count" style="display:none">0</span></button>
         <button id="share-link" class="tool-btn" type="button" title="Copiar enlace con los filtros actuales">Copiar enlace</button>
     </div>
@@ -2061,12 +2079,18 @@
                 <button id="globe-close" class="globe-close" type="button" aria-label="Cerrar">×</button>
             </div>
             <p class="globe-hint">Gira el globo arrastrando, amplía con la rueda o pellizcando y toca los países que quieras. Puedes elegir varios a la vez.</p>
-            <div class="globe-canvas-wrap"><canvas id="globe-canvas"></canvas></div>
-            <div id="globe-hover" class="globe-hover"></div>
-            <div id="globe-chips" class="globe-chips"></div>
-            <input id="globe-list-search" class="globe-list-search" type="text" placeholder="Buscar país en la lista..." />
-            <div id="globe-list" class="globe-list"></div>
-            <p id="globe-warning" class="globe-warning"></p>
+            <div class="globe-layout">
+                <div class="globe-main">
+                    <div class="globe-canvas-wrap"><canvas id="globe-canvas"></canvas></div>
+                    <div id="globe-hover" class="globe-hover"></div>
+                </div>
+                <div class="globe-side">
+                    <div id="globe-chips" class="globe-chips"></div>
+                    <input id="globe-list-search" class="globe-list-search" type="text" placeholder="Buscar país en la lista..." />
+                    <div id="globe-list" class="globe-list"></div>
+                    <p id="globe-warning" class="globe-warning"></p>
+                </div>
+            </div>
             <div class="globe-actions">
                 <button id="globe-clear" type="button">Limpiar</button>
                 <button id="globe-cancel" type="button">Cerrar</button>
@@ -2119,7 +2143,7 @@
             return parts.join(',');
         }
 
-        function calculatePlayerValue(player) {
+        function calculatePlayerValue(player, teamBonus = 1) {
             const st = parseInt(player.St) || 0;
             const tk = parseInt(player.Tk) || 0;
             const ps = parseInt(player.Ps) || 0;
@@ -2157,9 +2181,34 @@
             const agePenalty = age > 35 ? -ageGt35Penalty : (age > 30 ? -ageGt30Penalty : 0);
             let totalValue = base + ageBonus + secAttrBonus + expBonus + secExpTotalBonus + agePenalty;
             if (maxAttr >= 25) totalValue += (maxAttr - 24) * 10;
-            // Handicap para porteros: el valor se multiplica por 0,6 y se redondea a entero o ,5
-            if (positionIndex === 0) totalValue = Math.round(totalValue * 0.6 * 2) / 2;
+            // Multiplicador por demarcación: GK x0,5, DF x1, MF x1,10, FW x1,20
+            const positionMultiplier = [0.5, 1, 1.10, 1.20][positionIndex];
+            // Bonus de juventud sobre el valor final: 25 años x1,02 ... 18 o menos x1,16
+            const youthMultiplier = age <= 18 ? 1.16 : (age <= 25 ? 1 + (26 - age) * 0.02 : 1);
+            totalValue = totalValue * positionMultiplier * youthMultiplier * teamBonus;
+            // Redondeo a entero o ,5, como hasta ahora
+            totalValue = Math.round(totalValue * 2) / 2;
             return Math.max(totalValue, 0);
+        }
+
+
+        // Bonus por nivel de plantilla: ranking de equipos por la media del
+        // atributo principal de sus jugadores. Top 20% x1,2; 21-40% x1,1;
+        // 41-60% x1,05; resto sin bonus. Recalcula el valor de cada jugador.
+        function applyTeamValueBonuses(list) {
+            if (!list || !list.length) return list;
+            const byTeam = {};
+            list.forEach(pl => { (byTeam[pl.team] = byTeam[pl.team] || []).push(pl); });
+            const ranking = Object.entries(byTeam)
+                .map(([team, squad]) => ({ team, avg: squad.reduce((a, pl) => a + mainAttrValue(pl), 0) / squad.length }))
+                .sort((a, b) => b.avg - a.avg || a.team.localeCompare(b.team));
+            const bonus = {};
+            ranking.forEach((entry, i) => {
+                const frac = (i + 1) / ranking.length;
+                bonus[entry.team] = frac <= 0.20 ? 1.2 : frac <= 0.40 ? 1.1 : frac <= 0.60 ? 1.05 : 1;
+            });
+            list.forEach(pl => { pl.value = calculatePlayerValue(pl, bonus[pl.team] || 1); });
+            return list;
         }
 
         function calculateSalary(player) {
@@ -2589,6 +2638,7 @@
             else if (season === '36') newPlayers = await loadSeason36();
             lastUpdateDate = savedDate;
             if (newPlayers.length) {
+                applyTeamValueBonuses(newPlayers);
                 await loadFacesOnce();
                 newPlayers.forEach(p => { p.face = assignFace(p); });
                 seasonData[season] = newPlayers;
@@ -2598,8 +2648,8 @@
 
         async function getPlayerHistory(playerName) {
             const finalSeasons = [
-                { id: '37', label: 'T37' },
-                { id: '36', label: 'T36' }
+                { id: '36', label: 'T36' },
+                { id: '37', label: 'T37' }
             ];
 
             for (const s of finalSeasons) {
@@ -2733,7 +2783,8 @@
 
                 for (const h of history) {
                     const seasonIsGK = h.positions && h.positions.includes('GK');
-                    historyHtml += `<tr><td>${h.season}</td><td>${h.team}</td><td>${formatNumber(h.gam)}</td>`;
+                    const hBadge = badges[h.team.toLowerCase()] || '';
+                    historyHtml += `<tr><td>${h.season}</td><td>${hBadge ? `<img class="history-badge" src="${hBadge}" alt="" onerror="this.style.display='none'" />` : ''}${h.team}</td><td>${formatNumber(h.gam)}</td>`;
                     if (seasonIsGK) {
                         historyHtml += `<td>${formatNumber(h.con)}</td>`;
                         totalCon += parseInt(h.con) || 0;
@@ -2785,10 +2836,14 @@
                 + '</div>';
         }
 
-        function renderEvolution(player, history) {
+        let evolutionState = null;
+        function renderEvolution(player, history, selectedPos) {
             const box = document.getElementById('evolutionContainer');
             if (!box) return;
-            const main = (player.positions || [])[0] || 'MF';
+            evolutionState = { player, history };
+            const mainPos = (player.positions || [])[0] || 'MF';
+            const isGK = mainPos === 'GK';
+            const main = isGK ? 'GK' : (selectedPos || (['DF','MF','FW'].includes(mainPos) ? mainPos : 'MF'));
             const key = { GK:'st', DF:'tk', MF:'ps', FW:'sh' }[main];
             const curKey = { GK:'St', DF:'Tk', MF:'Ps', FW:'Sh' }[main];
             const points = history.map(h => ({ label: h.season, value: parseInt(h[key]) || 0 }));
@@ -2807,13 +2862,17 @@
                 svg += `<text x="${x(i)}" y="${H-6}" text-anchor="middle" class="radar-label-small">${p.label}</text>`;
             });
             svg += '</svg>';
-            box.innerHTML = `<div class="stats-section-title">Evolución ${main}</div><div class="evolution-wrap">${svg}</div>`;
+            const tabs = isGK ? '' : '<div class="evo-tabs">' + ['DF','MF','FW'].map(pos =>
+                `<button class="evo-tab ${pos === main ? 'active' : ''}" data-evo="${pos}" type="button">${pos}</button>`).join('') + '</div>';
+            box.innerHTML = `<div class="stats-section-title">Evolución</div>${tabs}<div class="evolution-wrap">${svg}</div>`;
         }
 
         function updateCompareButton() {
             const badge = document.getElementById('compare-count');
-            badge.textContent = compareSelection.length;
-            badge.style.display = compareSelection.length ? '' : 'none';
+            if (badge) {
+                badge.textContent = compareSelection.length;
+                badge.style.display = compareSelection.length ? '' : 'none';
+            }
             document.getElementById('compare-open').classList.toggle('active', compareSelection.length === 2);
         }
         function toggleCompare(name) {
@@ -3193,6 +3252,7 @@
                 else if (season === '30-start') newPlayers = await loadStartSeason('https://www.tusoccermanager.com/h159-playerdbseason30-1-html');
                 else if (OLD_SEASON_DB_URLS[season]) newPlayers = await loadStartSeason(OLD_SEASON_DB_URLS[season]);
 
+                applyTeamValueBonuses(newPlayers);
                 newPlayers.forEach(p => { p.face = assignFace(p); });
 
                 seasonData[season] = newPlayers;
@@ -3315,7 +3375,9 @@
                     </div>
                     <div class="card-radar" title="Eje de atributos">${radarSVG(player, 118, false)}</div>
                     <div class="card-actions">
-                        <button class="card-action-btn ${favorites.has(player.Name)?'active':''}" data-fav="${player.Name}" type="button" title="Favorito">${favorites.has(player.Name)?'★ Favorito':'☆ Favorito'}</button>
+                        ${favOnly
+                            ? `<button class="card-action-btn danger" data-fav="${player.Name}" type="button" title="Eliminar de favoritos">Eliminar</button>`
+                            : `<button class="card-action-btn ${favorites.has(player.Name)?'active':''}" data-fav="${player.Name}" type="button" title="Favorito">${favorites.has(player.Name)?'★ Favorito':'☆ Favorito'}</button>`}
                         <button class="card-action-btn ${compareSelection.includes(player.Name)?'compare-active':''}" data-compare="${player.Name}" type="button" title="Añadir al comparador">Comparar</button>
                     </div>`;
                 fragment.appendChild(card);
@@ -3335,6 +3397,11 @@
             }
             const cmpBtn = e.target.closest('[data-compare]');
             if (cmpBtn) { toggleCompare(cmpBtn.getAttribute('data-compare')); filterPlayers(); return; }
+            const evoBtn = e.target.closest('[data-evo]');
+            if (evoBtn && evolutionState) {
+                renderEvolution(evolutionState.player, evolutionState.history, evoBtn.getAttribute('data-evo'));
+                return;
+            }
             const simBtn = e.target.closest('[data-similar]');
             if (simBtn) {
                 const pl = players.find(p => p.Name === simBtn.getAttribute('data-similar'));
@@ -3508,7 +3575,7 @@
                 params.get('pos').split(',').forEach(x => { const el = document.getElementById('position-' + x); if (el) el.checked = true; });
             }
             if (params.get('orden')) document.getElementById('sort-select').value = params.get('orden');
-            if (params.get('favoritos') === '1') { favOnly = true; document.getElementById('fav-toggle').classList.add('active'); }
+            if (params.get('favoritos') === '1') { favOnly = true; document.getElementById('fav-toggle').classList.add('active'); document.getElementById('fav-clear').style.display = ''; }
             if (params.get('paises')) globeSelected = new Set(params.get('paises').split(',').filter(Boolean));
             urlReady = true;
         }
@@ -3516,12 +3583,18 @@
         document.getElementById('fav-toggle').addEventListener('click', function() {
             favOnly = !favOnly;
             this.classList.toggle('active', favOnly);
+            document.getElementById('fav-clear').style.display = favOnly ? '' : 'none';
+            filterPlayers();
+        });
+        document.getElementById('fav-clear').addEventListener('click', function() {
+            favorites.clear();
+            saveFavorites();
             filterPlayers();
         });
         document.getElementById('compare-open').addEventListener('click', function() {
             if (compareSelection.length === 2) showCompare();
-            else this.textContent = 'Elige 2 jugadores';
-            setTimeout(() => { this.innerHTML = 'Comparar<span id="compare-count" class="tool-count">0</span>'; updateCompareButton(); }, 1600);
+            else this.firstChild.textContent = 'Elige 2 jugadores';
+            setTimeout(() => { this.firstChild.textContent = 'Comparar'; updateCompareButton(); }, 1600);
         });
         document.getElementById('share-link').addEventListener('click', async function() {
             syncUrl();
@@ -3727,6 +3800,16 @@
                     let sx = 0, sy = 0, n = 0;
                     c.p.forEach(poly => poly[0].forEach(([lon, lat]) => { sx += lon; sy += lat; n++; }));
                     c.center = c.pt || (n ? [sx / n, sy / n] : [0, 0]);
+                    const cla = c.center[1] * Math.PI / 180, clo = c.center[0] * Math.PI / 180;
+                    c.centerVec = [Math.cos(cla) * Math.sin(clo), Math.sin(cla), Math.cos(cla) * Math.cos(clo)];
+                    let minDot = 1;
+                    c.vec.forEach(poly => poly.forEach(ring => ring.forEach(v => {
+                        const d = v[0]*c.centerVec[0] + v[1]*c.centerVec[1] + v[2]*c.centerVec[2];
+                        if (d < minDot) minDot = d;
+                    })));
+                    // Si el centro rotado queda por detrás de este umbral, el país
+                    // entero está en la cara oculta y se puede saltar al dibujar.
+                    c.zMin = minDot <= 0 ? -1 : -Math.sqrt(Math.max(0, 1 - minDot * minDot));
                 });
                 globeState.failed = false;
             } catch (e) {
@@ -3773,7 +3856,12 @@
             if (globeState.pending.has(key)) globeState.pending.delete(key);
             else globeState.pending.add(key);
             renderGlobeChips();
-            renderGlobeList();
+            const item = document.querySelector('#globe-list .globe-list-item[data-key="' + key + '"]');
+            if (item) {
+                item.classList.toggle('selected', globeState.pending.has(key));
+                const check = item.querySelector('.globe-check');
+                if (check) check.textContent = globeState.pending.has(key) ? '✓' : '';
+            }
             drawGlobe();
             showGlobeHover(key);
         }
@@ -3822,6 +3910,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'globe-list-item' + (globeState.pending.has(it.key) ? ' selected' : '');
+                btn.dataset.key = it.key;
                 const check = document.createElement('span');
                 check.className = 'globe-check';
                 check.textContent = globeState.pending.has(it.key) ? '✓' : '';
@@ -3852,10 +3941,29 @@
         function resizeGlobeCanvas() {
             const canvas = document.getElementById('globe-canvas');
             const size = canvas.clientWidth || 320;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.round(size * dpr);
             canvas.height = Math.round(size * dpr);
         }
+
+        const GRATICULE = (() => {
+            const lines = [];
+            const vec = (lon, lat) => {
+                const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+            };
+            for (let lon = -180; lon < 180; lon += 20) {
+                const line = [];
+                for (let lat = -90; lat <= 90; lat += 3) line.push(vec(lon, lat));
+                lines.push(line);
+            }
+            for (let lat = -60; lat <= 60; lat += 20) {
+                const line = [];
+                for (let lon = -180; lon <= 180; lon += 3) line.push(vec(lon, lat));
+                lines.push(line);
+            }
+            return lines;
+        })();
 
         function drawGlobe() {
             const canvas = document.getElementById('globe-canvas');
@@ -3899,31 +4007,21 @@
             ctx.arc(cx, cy, R, 0, Math.PI * 2);
             ctx.clip();
 
-            // Retícula
+            // Retícula (vectores precalculados)
             ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(26,54,93,0.16)';
             ctx.lineWidth = Math.max(1, W / 500);
-            for (let lon = -180; lon < 180; lon += 20) {
+            GRATICULE.forEach(line => {
                 ctx.beginPath();
                 let started = false;
-                for (let lat = -90; lat <= 90; lat += 3) {
-                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
-                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
-                    else started = false;
-                }
+                line.forEach(v => {
+                    const r = rotate(v);
+                    if (r[2] > 0) {
+                        const x = cx + R * r[0], y = cy - R * r[1];
+                        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+                    } else started = false;
+                });
                 ctx.stroke();
-            }
-            for (let lat = -60; lat <= 60; lat += 20) {
-                ctx.beginPath();
-                let started = false;
-                for (let lon = -180; lon <= 180; lon += 3) {
-                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
-                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
-                    else started = false;
-                }
-                ctx.stroke();
-            }
+            });
 
             // Países: recorte de cada anillo contra el hemisferio visible (z>=0)
             if (globeState.data) {
@@ -3932,6 +4030,7 @@
                 const fillSelected = '#f59e0b';
                 const stroke = dark ? 'rgba(10,20,35,0.65)' : 'rgba(255,255,255,0.85)';
                 globeState.data.forEach(country => {
+                    if (country.centerVec && rotate(country.centerVec)[2] < country.zMin) return;
                     const selected = globeState.pending.has(country.i);
                     const has = (globeState.counts[country.i] || 0) > 0;
                     ctx.fillStyle = selected ? fillSelected : (has ? fillPlayers : fillEmpty);
@@ -4113,6 +4212,9 @@
             canvas.addEventListener('pointermove', e => {
                 if (!pointers.has(e.pointerId)) {
                     if (e.pointerType === 'mouse') {
+                        const now = performance.now();
+                        if (now - (globeState.lastPick || 0) < 60) return;
+                        globeState.lastPick = now;
                         const key = globePick(e.clientX, e.clientY);
                         if (key !== globeState.hoverKey) {
                             globeState.hoverKey = key;
@@ -4175,6 +4277,9 @@
             applyUrlParams();
             if (typeof renderGlobeChips === 'function') renderGlobeChips();
             filterPlayers();
+            // Precargar el mapa del globo en reposo para que abrirlo no cuelgue
+            if (window.requestIdleCallback) requestIdleCallback(() => loadGlobeData(), { timeout: 4000 });
+            else setTimeout(() => loadGlobeData(), 2000);
         })();
     </script>
 </body>
