@@ -714,6 +714,14 @@
         }
         .position-option input {
             margin: 0;
+            flex: none;
+            vertical-align: middle;
+        }
+        .position-option label {
+            margin: 0;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
         }
         .position-option:first-child input[type="checkbox"] {
             appearance: none;
@@ -1413,7 +1421,10 @@
         body.dark th, body.dark td { border-bottom-color: #444; }
         th { background-color: #f2f2f2; }
         body.dark th { background-color: #333; }
-        .squad-table { width: 100%; border-collapse: collapse; }
+        .squad-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .squad-attrs span, .squad-exp span { display: inline-block; text-align: right; }
+        .squad-attrs span { min-width: 2.2em; }
+        .squad-exp span { min-width: 3.4em; }
         .squad-table th, .squad-table td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
         body.dark .squad-table th, body.dark .squad-table td { border-bottom-color: #444; }
         .squad-table th { background-color: #f2f2f2; }
@@ -1499,7 +1510,7 @@
         }
 
         /* ============================================================
-           TEMA FM27 (versión de prueba)
+           TEMA TSM (versión de prueba)
            Morado noche, paneles con borde sutil, acentos verde
            neón / cian / magenta. Es el aspecto por defecto;
            body.dark es la variante aún más oscura.
@@ -1831,7 +1842,8 @@
                     <option value="0-10">0-10M</option>
                     <option value="11-20">11-20M</option>
                     <option value="21-30">21-30M</option>
-                    <option value=">30">Más de 30M</option>
+                    <option value="31-40">31-40M</option>
+                    <option value=">40">Más de 40M</option>
                 </select>
                 <button title="Reiniciar selección" id="reset-value" class="reset-button">×</button>
 
@@ -2155,87 +2167,72 @@
              + MVP (Mom, máx 3) 20% + disciplina (DP) 10%,
              menos lesión/sanción.
            ============================================================ */
-        const RADAR_LABELS = ['Defending','Physical','Speed','Vision','Attacking','Technical','Aerial','Mental'];
-        function radarClamp(v) { return Math.max(2, Math.min(100, Math.round(v))); }
+        const RADAR_LABELS = ['GK','DF','MF','FW'];
+        // Eje de 4 atributos (St/Tk/Ps/Sh). El atributo principal
+        // llena el eje con 25; los demás tienen topes según la
+        // posición principal del jugador (definidos por Alan):
+        //   GK: DF/MF/FW -> 2
+        //   DF: GK 2, MF 12, FW 3
+        //   MF: GK 2, DF 12, FW 12
+        //   FW: GK 2, DF 3, MF 12
+        const RADAR_CAPS = {
+            GK: { GK: 25, DF: 2,  MF: 2,  FW: 2 },
+            DF: { GK: 2,  DF: 25, MF: 12, FW: 3 },
+            MF: { GK: 2,  DF: 12, MF: 25, FW: 12 },
+            FW: { GK: 2,  DF: 3,  MF: 12, FW: 25 }
+        };
+        function radarRawValues(player) {
+            const n = k => parseInt(player[k]) || 0;
+            return [n('St'), n('Tk'), n('Ps'), n('Sh')];
+        }
         function playerRadarValues(player) {
             if (player._radar) return player._radar;
-            const n = k => parseInt(player[k]) || 0;
-            const st = n('St'), tk = n('Tk'), ps = n('Ps'), sh = n('Sh');
-            const age = n('Age') || 25, fit = n('Fit') || 95;
-            const attr = v => radarClamp((v - 6) / 18 * 100);
-            const exp = e => radarClamp(Math.sqrt(Math.max(e, 0) / 1000) * 100);
-            const maxAttr = Math.max(st, tk, ps, sh);
-            const isGK = (player.positions || []).includes('GK') || st === maxAttr;
-            const pos = (player.positions || [])[0] || (isGK ? 'GK' : 'MF');
-            // Curva física por edad: pico entre 24 y 29 años
-            const agePhysical = age < 24 ? 62 + (age - 16) * 4.5
-                : age <= 29 ? 98
-                : Math.max(30, 98 - (age - 29) * 6);
-            const fitScore = radarClamp((fit - 90) / 10 * 100);
-            const defending = isGK
-                ? 0.72 * attr(st) + 0.28 * exp(n('KAb'))
-                : 0.72 * attr(tk) + 0.28 * exp(n('TAb'));
-            const physical = 0.40 * agePhysical + 0.25 * fitScore + 0.35 * attr(maxAttr);
-            const speedBase = { FW: 78, MF: 68, DF: 60, GK: 45 }[pos] || 65;
-            const speed = speedBase
-                + Math.max(-12, Math.min(12, (27 - age) * 1.2))
-                + (fit - 95) * 1.5
-                + (maxAttr - 15) * 0.8;
-            const vision = isGK
-                ? 0.45 * attr(ps) + 0.35 * exp(n('KAb')) + 0.20 * attr(st)
-                : 0.70 * attr(ps) + 0.30 * exp(n('PAb'));
-            const attacking = 0.72 * attr(sh) + 0.28 * exp(n('SAb'));
-            const technical = isGK
-                ? 0.50 * attr(st) + 0.30 * exp(n('KAb')) + 0.20 * attr(ps)
-                : 0.45 * attr(ps) + 0.35 * attr(sh) + 0.20 * exp(n('PAb'));
-            const aerial = 0.65 * attr(Math.max(st, tk, sh))
-                + 0.20 * agePhysical
-                + 0.15 * exp(Math.max(n('KAb'), n('TAb'), n('SAb')));
-            const mental = 0.45 * exp(Math.max(n('KAb'), n('TAb'), n('PAb'), n('SAb')))
-                + 0.25 * radarClamp((Math.min(age, 32) - 16) / 16 * 100)
-                + 0.20 * (Math.min(n('Mom'), 3) / 3 * 100)
-                + 0.10 * Math.max(0, 100 - n('DP') * 4)
-                - n('Inj') * 3 - n('Sus') * 3;
-            const values = [defending, physical, speed, vision, attacking, technical, aerial, mental].map(radarClamp);
+            const raw = radarRawValues(player);
+            const main = (player.positions || [])[0]
+                || RADAR_LABELS[raw.indexOf(Math.max(...raw))];
+            const caps = RADAR_CAPS[main] || RADAR_CAPS.MF;
+            const values = raw.map((v, i) =>
+                Math.max(0, Math.min(100, Math.round(v / caps[RADAR_LABELS[i]] * 100))));
             player._radar = values;
             return values;
         }
         function radarPoints(cx, cy, r, values) {
             return values.map((v, i) => {
-                const a = (-90 + i * 45) * Math.PI / 180;
+                const a = (-90 + i * 90) * Math.PI / 180;
                 const d = r * (v == null ? 1 : v / 100);
                 return (cx + d * Math.cos(a)).toFixed(1) + ',' + (cy + d * Math.sin(a)).toFixed(1);
             }).join(' ');
         }
         function radarSVG(player, size, withLabels) {
             const values = playerRadarValues(player);
+            const raw = radarRawValues(player);
             const rings = [
                 [1.00, '#00c853'], [0.75, '#fdd835'], [0.50, '#fb8c00'], [0.25, '#e53935']
             ];
             if (!withLabels) {
                 const c = 60, r = 54;
-                let svg = '<svg class="radar-svg" viewBox="0 0 120 120" width="' + size + '" height="' + size + '" role="img" aria-label="Radar de calidad">';
+                let svg = '<svg class="radar-svg" viewBox="0 0 120 120" width="' + size + '" height="' + size + '" role="img" aria-label="Eje de atributos GK DF MF FW">';
                 rings.forEach(([f, col]) => {
-                    svg += '<polygon points="' + radarPoints(c, c, r * f, [null,null,null,null,null,null,null,null]) + '" fill="' + col + '"/>';
+                    svg += '<polygon points="' + radarPoints(c, c, r * f, [null,null,null,null]) + '" fill="' + col + '"/>';
                 });
                 svg += '<polygon points="' + radarPoints(c, c, r, values) + '" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>';
                 svg += '</svg>';
                 return svg;
             }
             const cx = 170, cy = 158, r = 104;
-            let svg = '<svg class="radar-svg radar-svg-big" viewBox="0 0 340 316" width="' + size + '" role="img" aria-label="Radar de calidad">';
+            let svg = '<svg class="radar-svg radar-svg-big" viewBox="0 0 340 316" width="' + size + '" role="img" aria-label="Eje de atributos GK DF MF FW">';
             rings.forEach(([f, col]) => {
-                svg += '<polygon points="' + radarPoints(cx, cy, r * f, [null,null,null,null,null,null,null,null]) + '" fill="' + col + '"/>';
+                svg += '<polygon points="' + radarPoints(cx, cy, r * f, [null,null,null,null]) + '" fill="' + col + '"/>';
             });
             svg += '<polygon points="' + radarPoints(cx, cy, r, values) + '" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>';
             values.forEach((v, i) => {
-                const a = (-90 + i * 45) * Math.PI / 180;
+                const a = (-90 + i * 90) * Math.PI / 180;
                 const px = cx + r * v / 100 * Math.cos(a), py = cy + r * v / 100 * Math.sin(a);
                 svg += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.2" fill="#ffffff"/>';
                 const lx = cx + (r + 26) * Math.cos(a), ly = cy + (r + 20) * Math.sin(a);
                 const anchor = Math.cos(a) > 0.35 ? 'start' : Math.cos(a) < -0.35 ? 'end' : 'middle';
                 svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" class="radar-label">' + RADAR_LABELS[i] + '</text>';
-                svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 15).toFixed(1) + '" text-anchor="' + anchor + '" class="radar-value">' + v + '</text>';
+                svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 15).toFixed(1) + '" text-anchor="' + anchor + '" class="radar-value">' + raw[i] + '</text>';
             });
             svg += '</svg>';
             return svg;
@@ -2726,7 +2723,7 @@
                 const maxValue = Math.max(...Object.values(attributes));
                 const highestAttributes = Object.keys(attributes).filter(attr => attributes[attr] === maxValue);
                 const attrHtml = `<span class="${highestAttributes.includes('St')?'highlight':''}">${p.St}</span> <span class="${highestAttributes.includes('Tk')?'highlight':''}">${p.Tk}</span> <span class="${highestAttributes.includes('Ps')?'highlight':''}">${p.Ps}</span> <span class="${highestAttributes.includes('Sh')?'highlight':''}">${p.Sh}</span>`;
-                squadList += `<tr><td>${flagUrl?`<img src="${flagUrl}" alt="${p.Nat} flag" style="width:20px;height:15px;margin-right:5px;" onerror="this.style.display='none'"/>`:''}<strong>${formatPlayerName(p.Name)}</strong>${status}</td><td>${p.Age}</td><td>${attrHtml}</td><td>${formatNumber(p.KAb)} ${formatNumber(p.TAb)} ${formatNumber(p.PAb)} ${formatNumber(p.SAb)}</td></tr>`;
+                squadList += `<tr><td>${flagUrl?`<img src="${flagUrl}" alt="${p.Nat} flag" style="width:20px;height:15px;margin-right:5px;" onerror="this.style.display='none'"/>`:''}<strong>${formatPlayerName(p.Name)}</strong>${status}</td><td>${p.Age}</td><td class="squad-attrs">${attrHtml}</td><td class="squad-exp"><span>${formatNumber(p.KAb)}</span> <span>${formatNumber(p.TAb)}</span> <span>${formatNumber(p.PAb)}</span> <span>${formatNumber(p.SAb)}</span></td></tr>`;
             });
             const badgeUrl = badges[team.toLowerCase()] || '';
             const stadiumUrl = stadia[team.toLowerCase()] || '';
@@ -3268,7 +3265,8 @@
                     if (valueQuery === '0-10') return v >= 0 && v <= 10;
                     else if (valueQuery === '11-20') return v > 10 && v <= 20;
                     else if (valueQuery === '21-30') return v > 20 && v <= 30;
-                    else if (valueQuery === '>30') return v > 30;
+                    else if (valueQuery === '31-40') return v > 30 && v <= 40;
+                    else if (valueQuery === '>40') return v > 40;
                     return true;
                 });
             }
@@ -3312,7 +3310,7 @@
         const darkToggle = document.getElementById('darkModeToggle');
         function updateDarkModeUI() {
             if (document.body.classList.contains('dark')) {
-                darkToggle.textContent = 'Tema FM27';
+                darkToggle.textContent = 'Tema TSM';
             } else {
                 darkToggle.textContent = 'Tema noche';
             }
