@@ -1687,6 +1687,7 @@
         .player-radar-wrap { text-align: center; margin: 6px 0 4px; }
         .player-radar-wrap .radar-svg-big { max-width: 100%; height: auto; margin: 0 auto; }
         .radar-label { fill: var(--fm-text); font-size: 13px; font-weight: 700; font-family: inherit; }
+        .radar-label-small { fill: var(--fm-muted); font-size: 8.5px; font-weight: 700; font-family: inherit; letter-spacing: 0.4px; }
         .radar-value { fill: var(--fm-green); font-size: 13px; font-weight: 800; font-family: inherit; }
         .no-results, body.dark .no-results { color: var(--fm-muted); }
         #loading, body.dark #loading { color: var(--fm-cyan); font-weight: 700; }
@@ -2191,8 +2192,15 @@
             const main = (player.positions || [])[0]
                 || RADAR_LABELS[raw.indexOf(Math.max(...raw))];
             const caps = RADAR_CAPS[main] || RADAR_CAPS.MF;
-            const values = raw.map((v, i) =>
-                Math.max(0, Math.min(100, Math.round(v / caps[RADAR_LABELS[i]] * 100))));
+            const values = raw.map((v, i) => {
+                const cap = caps[RADAR_LABELS[i]];
+                // El atributo principal se escala de 14 a 25 para
+                // que un 24 no parezca prácticamente lleno.
+                const frac = RADAR_LABELS[i] === main
+                    ? (v - 14) / (25 - 14)
+                    : v / cap;
+                return Math.max(0, Math.min(100, Math.round(frac * 100)));
+            });
             player._radar = values;
             return values;
         }
@@ -2210,12 +2218,17 @@
                 [1.00, '#00c853'], [0.75, '#fdd835'], [0.50, '#fb8c00'], [0.25, '#e53935']
             ];
             if (!withLabels) {
-                const c = 60, r = 54;
+                const c = 60, r = 44;
                 let svg = '<svg class="radar-svg" viewBox="0 0 120 120" width="' + size + '" height="' + size + '" role="img" aria-label="Eje de atributos GK DF MF FW">';
                 rings.forEach(([f, col]) => {
                     svg += '<polygon points="' + radarPoints(c, c, r * f, [null,null,null,null]) + '" fill="' + col + '"/>';
                 });
                 svg += '<polygon points="' + radarPoints(c, c, r, values) + '" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>';
+                RADAR_LABELS.forEach((label, i) => {
+                    const a = (-90 + i * 90) * Math.PI / 180;
+                    const lx = c + (r + 9) * Math.cos(a), ly = c + (r + 9) * Math.sin(a) + 3;
+                    svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="radar-label-small">' + label + '</text>';
+                });
                 svg += '</svg>';
                 return svg;
             }
