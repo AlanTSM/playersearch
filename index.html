@@ -1812,6 +1812,28 @@
             .globe-layout { grid-template-columns:1fr; }
             .globe-side .globe-list { max-height:176px; }
         }
+
+        .history-btn { position:relative; flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+            border:1px solid var(--fm-border); background:var(--fm-panel); color:var(--fm-muted);
+            cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+        .history-btn:hover { border-color:var(--fm-green); color:var(--fm-green); transform:scale(1.06); }
+        .history-btn svg { width:23px; height:23px; }
+        .recent-popover { position:absolute; top:calc(100% + 8px); left:0; z-index:60; width:min(320px, 86vw);
+            background:linear-gradient(170deg, var(--fm-panel-2), var(--fm-panel)); color:var(--fm-text);
+            border:1px solid var(--fm-border); border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.5);
+            padding:10px; display:none; }
+        .recent-popover.open { display:block; }
+        .recent-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--fm-muted); margin:2px 6px 8px; }
+        .recent-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:none;
+            color:var(--fm-text); font-family:inherit; font-size:14px; padding:8px; border-radius:8px; cursor:pointer; }
+        .recent-item:hover { background:rgba(0,229,138,.10); color:var(--fm-green); }
+        .recent-empty { color:var(--fm-muted); font-size:13px; padding:4px 8px 8px; }
+        .recent-clear { display:block; text-align:center; margin-top:8px; padding-top:9px; border-top:1px solid var(--fm-border);
+            color:#ff5c7a; font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; background:none; border-left:none; border-right:none; border-bottom:none; width:100%; font-family:inherit; }
+        .recent-clear:hover { text-decoration:underline; }
+        .card h3 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .player-charts { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+        @media (max-width: 640px) { .player-charts { grid-template-columns:1fr; } }
         @media (max-width: 600px) {
             .card-radar .radar-svg { width: 104px; height: 104px; }
             .attr { min-width: 44px; padding: 7px 6px; }
@@ -1856,6 +1878,14 @@
     <h1>Buscador de jugadores</h1>
 
     <div class="search-container">
+        <button id="recent-btn" class="history-btn" type="button" title="Búsquedas recientes" aria-label="Ver búsquedas recientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H7M3.5 12l1-3.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </button>
+        <div id="recent-popover" class="recent-popover" role="dialog" aria-label="Búsquedas recientes">
+            <div class="recent-title">Búsquedas recientes</div>
+            <div id="recent-list"></div>
+            <button id="recent-clear" class="recent-clear" type="button">Limpiar historial</button>
+        </div>
         <input placeholder="Buscar jugador por nombre..." id="search" type="text" />
         <button id="search-clear" class="search-clear">×</button>
         <button id="globe-btn" class="globe-btn" type="button" title="Filtrar por país en el globo terráqueo" aria-label="Abrir globo terráqueo para filtrar por país">
@@ -2219,6 +2249,12 @@
             return salaryTable[maxAttr] || 0;
         }
 
+        function shortTeamName(team) {
+            if (!team || team.length <= 14) return team;
+            const parts = team.split(' ');
+            if (parts.length < 2 || parts[0].length < 2) return team;
+            return parts[0][0] + '. ' + parts.slice(1).join(' ');
+        }
         function formatPlayerName(name) {
             if (!name.includes('_')) return name;
             if (name.split('_').length === 3) {
@@ -2735,7 +2771,7 @@
             const faceUrl = player.face || assignFace(player);
 
             const flagCode = player.Nat.toLowerCase();
-            const flagUrl = flags[flagCode] || '';
+            const flagUrl = flagSvgForNat(player.Nat) || flags[flagCode] || '';
             const positionLabel = getPositionLabel(player.positions);
 
             document.getElementById('modalBody').innerHTML = `
@@ -2753,16 +2789,16 @@
                     <button class="card-action-btn ${favorites.has(player.Name)?'active':''}" data-fav="${player.Name}" type="button">${favorites.has(player.Name)?'★ Favorito':'☆ Añadir a favoritos'}</button>
                     <button class="card-action-btn ${compareSelection.includes(player.Name)?'compare-active':''}" data-compare="${player.Name}" type="button">Comparar</button>
                 </div>
-                <div class="player-radar-wrap">
-                    <div class="stats-section-title">Eje de atributos</div>
-                    ${radarSVG(player, 320, true)}
+                <div class="player-charts">
+                    <div class="player-radar-wrap">
+                        <div class="stats-section-title">Eje de atributos</div>
+                        ${radarSVG(player, 300, true)}
+                    </div>
+                    <div id="evolutionContainer"></div>
                 </div>
-                <div id="similarContainer"></div>
-                <div id="evolutionContainer"></div>
-                <div class="stats-section-title">Estadísticas temporada ${seasonLabel}</div>
-                <table>${tableHeaders}${tableContent}</table>
                 <div class="stats-grid">${lowerStats}</div>
                 <div id="historyContainer"></div>
+                <div id="similarContainer"></div>
             `;
             document.getElementById('myModal').style.display = 'flex';
             renderSimilar(player);
@@ -2770,9 +2806,24 @@
             try {
                 const history = await getPlayerHistory(player.Name);
                 renderEvolution(player, history);
-                if (history.length === 0) return;
 
                 const isGK = player.positions.includes('GK');
+                // Temporada actual en el historial: la última cerrada + 1 (T37 -> T38)
+                const rows = [...history];
+                if (currentSeason === 'current') {
+                    const lastNum = history.length ? parseInt(history[history.length - 1].season.replace(/\D/g, '')) : 37;
+                    rows.push({
+                        season: 'T' + (lastNum + 1), team: player.team,
+                        gam: player.Gam, gls: player.Gls, con: player.Con,
+                        ass: player.Ass, mom: player.Mom, positions: player.positions || []
+                    });
+                } else if (currentSeason !== '36' && currentSeason !== '37') {
+                    rows.push({
+                        season: 'T' + seasonLabel.replace(/\D.*$/, ''), team: player.team,
+                        gam: player.Gam, gls: player.Gls, con: player.Con,
+                        ass: player.Ass, mom: player.Mom, positions: player.positions || []
+                    });
+                }
                 let historyHtml = '<div class="history-section-title">Historial</div>';
                 historyHtml += '<table class="history-table">';
                 historyHtml += '<tr><th>Temporada</th><th>Equipo</th><th>PJ</th>';
@@ -2781,7 +2832,7 @@
 
                 let totalGam = 0, totalGls = 0, totalCon = 0, totalAss = 0, totalMom = 0;
 
-                for (const h of history) {
+                for (const h of rows) {
                     const seasonIsGK = h.positions && h.positions.includes('GK');
                     const hBadge = badges[h.team.toLowerCase()] || '';
                     historyHtml += `<tr><td>${h.season}</td><td>${hBadge ? `<img class="history-badge" src="${hBadge}" alt="" onerror="this.style.display='none'" />` : ''}${h.team}</td><td>${formatNumber(h.gam)}</td>`;
@@ -2943,7 +2994,7 @@
             let squadList = '';
             teamPlayers.forEach(p => {
                 const flagCode = p.Nat.toLowerCase();
-                const flagUrl = flags[flagCode] || '';
+                const flagUrl = flagSvgForNat(player.Nat) || flags[flagCode] || '';
                 const inj = parseInt(p.Inj)||0, sus = parseInt(p.Sus)||0;
                 let status = '';
                 if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
@@ -3338,7 +3389,7 @@
                 card.className = 'card';
                 const badgeUrl = badges[player.team.toLowerCase()] || '';
                 const flagCode = player.Nat.toLowerCase();
-                const flagUrl = flags[flagCode] || '';
+                const flagUrl = flagSvgForNat(player.Nat) || flags[flagCode] || '';
                 const formattedName = formatPlayerName(player.Name);
                 const attributes = {'St':parseInt(player.St)||0,'Tk':parseInt(player.Tk)||0,'Ps':parseInt(player.Ps)||0,'Sh':parseInt(player.Sh)||0};
                 const maxValue = Math.max(...Object.values(attributes));
@@ -3361,7 +3412,7 @@
                     <div class="info-block">
                         <img class="badge" src="${badgeUrl}" alt="${player.team} badge" onerror="this.style.display='none'" />
                         <div>
-                            <h3 title="Ver plantilla" data-team="${player.team}">${player.team}</h3>
+                            <h3 title="${player.team}" data-team="${player.team}">${shortTeamName(player.team)}</h3>
                             <h2>${formattedName}${status}</h2>
                             <p>${player.Age} años</p>
                             <div class="nationality">${flagUrl?`<img src="${flagUrl}" alt="${player.Nat} flag" onerror="this.style.display='none'"/>`:''} ${nationalityName}</div>
@@ -3603,6 +3654,58 @@
             setTimeout(() => { this.textContent = 'Copiar enlace'; }, 2000);
         });
 
+
+        /* Búsquedas recientes (guardadas en el navegador del usuario) */
+        function getRecentSearches() {
+            try { return JSON.parse(localStorage.getItem('tsm-busquedas') || '[]'); } catch (e) { return []; }
+        }
+        function saveRecentSearch(term) {
+            term = (term || '').trim();
+            if (term.length < 2) return;
+            const list = [term, ...getRecentSearches().filter(t => t.toLowerCase() !== term.toLowerCase())].slice(0, 8);
+            localStorage.setItem('tsm-busquedas', JSON.stringify(list));
+        }
+        function renderRecentSearches() {
+            const box = document.getElementById('recent-list');
+            const list = getRecentSearches();
+            document.getElementById('recent-clear').style.display = list.length ? '' : 'none';
+            box.innerHTML = list.length
+                ? list.map(t => `<button class="recent-item" data-recent="${t.replace(/"/g, '&quot;')}" type="button">↺ ${t}</button>`).join('')
+                : '<div class="recent-empty">Todavía no hay búsquedas recientes.</div>';
+        }
+        document.getElementById('recent-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            renderRecentSearches();
+            document.getElementById('recent-popover').classList.toggle('open');
+        });
+        document.getElementById('recent-popover').addEventListener('click', function(e) {
+            const item = e.target.closest('[data-recent]');
+            if (item) {
+                const term = item.getAttribute('data-recent');
+                document.getElementById('search').value = term;
+                document.getElementById('search-clear').style.display = 'block';
+                this.classList.remove('open');
+                saveRecentSearch(term);
+                filterPlayers();
+            }
+        });
+        document.getElementById('recent-clear').addEventListener('click', function() {
+            localStorage.removeItem('tsm-busquedas');
+            renderRecentSearches();
+        });
+        document.addEventListener('click', function(e) {
+            const pop = document.getElementById('recent-popover');
+            if (pop.classList.contains('open') && !e.target.closest('#recent-popover') && !e.target.closest('#recent-btn')) {
+                pop.classList.remove('open');
+            }
+        });
+        document.getElementById('search').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') saveRecentSearch(this.value);
+        });
+        document.getElementById('search').addEventListener('blur', function() {
+            saveRecentSearch(this.value);
+        });
+
         document.getElementById('search').addEventListener('input', function() {
             document.getElementById('search-clear').style.display = this.value ? 'block' : 'none';
             scheduleFilter();
@@ -3770,10 +3873,139 @@
             });
             return counts;
         }
+        /* Banderas SVG propias y simplificadas (sin imágenes externas):
+           diseños geométricos básicos dibujados por código para que todos
+           los países de la lista y todas las nacionalidades tengan bandera. */
+        const FLAG_COLORS = { k:'#161616', w:'#ffffff', r:'#d21034', R:'#8a1538', o:'#f77f00',
+            y:'#ffd100', g:'#007a3d', G:'#046a38', b:'#0057b8', B:'#00247d', s:'#74acdf',
+            t:'#00a9ce', n:'#8a1538', p:'#ef3340', m:'#7b2d26', e:'#009b77', a:'#f4c430',
+            c:'#00b2a9', d:'#003da5', i:'#009246', j:'#ce2b37', l:'#78be20', u:'#6cace4' };
+        const FLAG_SPECS = {
+            AFG:'v:krg', ALB:'o:r k', DEU:'h:kry', AGO:'h:rk', ATA:'o:b w', SAU:'o:G w',
+            DZA:'v:gw|*r', ARG:'h:sws|oy', ARM:'h:rbo', AUS:'c:B b|*w', AUT:'h:rwr',
+            AZE:'h:brg|*w', BHS:'t:k tyt', BGD:'o:g r', BHR:'vw:w2r3', BLZ:'hw:b1r1b4r1b1',
+            BEN:'l:g yr', BTN:'d:oy', BLR:'hw:r2g1', MMR:'h:ygr|*w', BOL:'h:ryg',
+            BIH:'t:y bbb', BWA:'hw:s3w1k2w1s3', BRA:'o:g y', BRN:'d:yk', BGR:'h:wgr',
+            BFA:'h:rg|*y', BDI:'s:w rg', BEL:'v:kyr', KHM:'hw:b1r2b1', CMR:'v:gry|*y',
+            CAN:'vw:r1w2r1|*r', QAT:'vw:w2R3', TCD:'v:byr', CZE:'t:b wr', CHL:'c:b wr|*w',
+            CHN:'c:r rrr|*y', CYP:'o:w o', COL:'hw:y2br', COG:'d:gr|/y', PRK:'hw:b1w1r3w1b1',
+            KOR:'o:w r', CRI:'hw:bwr2wb', CIV:'v:owg', HRV:'h:rwb', CUB:'t:r bwbwb|*w',
+            DNK:'n:r w', TLS:'t:k rrr', ECU:'hw:y2br', EGY:'h:r w k', SLV:'h:bwb',
+            ARE:'l:r g w k', ERI:'t:r g b', SCT:'s:b w', SVK:'h:wbr', SVN:'h:wbr',
+            ESP:'hw:r1y2r1', USA:'c:B rwrwrwr', EST:'h:bk w', SWZ:'hw:b1y1r2y1b1',
+            ETH:'h:ygr|og', PHL:'t:w br|*y', FIN:'n:w b', FJI:'c:B sss', FRA:'v:bwr',
+            GAB:'h:gyb', WLS:'h:wg|*r', GMB:'hw:r1w1b2w1g1', GEO:'x:w r', GHA:'h:ryg|*k',
+            GRC:'c:b bwbwbwbwb', GRL:'h:wr|ow', GTM:'v:sws', GIN:'v:ryg', GNQ:'t:b gw r',
+            GNB:'l:r yg|*k', GUY:'t:k ggg', HTI:'h:br', HND:'h:twt|*t', HUN:'h:r w g',
+            IND:'h:owg|ob', IDN:'h:rw', ENG:'x:w r', IRQ:'h:r w k', IRL:'v:gwo',
+            NIR:'x:w r|*r', IRN:'h:g w r', ISL:'n:b w r', FLK:'c:B bbb', SLB:'d:bg|/y',
+            ISR:'hw:b1w3b1|*b', ITA:'v:g w r', JAM:'s:y gk', JPN:'o:w r', JOR:'t:r k w g',
+            KAZ:'o:t y', KEN:'h:k r g', KGZ:'o:r y', KOS:'o:b y', KWT:'t:k g w r',
+            LAO:'hw:r1b2r1|ow', LSO:'h:b w g', LVA:'hw:m2w1m2', LBR:'c:B rwrwrwr|*w',
+            LBY:'hw:r1k2g1|*w', LTU:'h:ygr', LUX:'h:r w s', LBN:'hw:r1w2r1|og',
+            MKD:'o:r y', MDG:'l:w r g', MYS:'c:B rwrwrwr|*y', MWI:'h:k r g|*r',
+            MLI:'v:gyr', MAR:'o:r g', MRT:'hw:r1G3r1|*y', MDA:'v:byr', MNG:'v:rbr|*y',
+            MNE:'o:r y', MOZ:'t:r gky', MEX:'v:g w r', NAM:'d:bg|/r', NPL:'o:b r',
+            NIC:'h:bwb', NGA:'v:g w g', 'X-NorthernCyprus':'hw:w2r1w2r1w2', NOR:'n:r w b',
+            NCL:'h:brg|oy', NZL:'c:B bbb|*r', NER:'h:owg|oo', OMN:'l:r w r g',
+            PAK:'vw:w1G3|*w', PSE:'t:r k w g', PAN:'q:w r b w', PNG:'d:rk|*y',
+            PRY:'h:r w b', NLD:'h:r w b', PER:'v:r w r', POL:'h:w r', PRT:'vw:g2r3|oy',
+            PRI:'t:b rwrwr|*w', COD:'d:s s|/r', CAF:'h:b w g y r', DOM:'x:w br',
+            RWA:'hw:s2yg|oy', ROU:'v:byr', RUS:'h:wbr', SEN:'v:gyr|*g', SRB:'h:r b w',
+            SLE:'h:g w b', SYR:'h:g w k|*r', SOM:'o:s w', 'X-Somaliland':'h:g w r|*k',
+            LKA:'vw:g1o1m4', ZAF:'d:B r|/g', SDN:'t:g r w k', SSD:'t:b k r g|*y',
+            SWE:'n:b y', CHE:'x:r w', SUR:'hw:g2w1r2w1g2|*y', ESH:'t:r k w g',
+            THA:'hw:r1w1b2w1r1', TWN:'c:d rrr|*w', TZA:'d:gb|/k', TJK:'hw:r2w1g2|*y',
+            ATF:'c:B bbb', TGO:'c:r gygyg|*w', TTO:'d:r r|/k', TKM:'o:G w', TUR:'o:r w',
+            TUN:'o:r w', UKR:'h:by', UGA:'h:k y r k y r', URY:'c:w rwrwrwr|oy',
+            UZB:'h:s w g', VUT:'t:k r g', VEN:'h:ybr|*w', VNM:'o:r y', YEM:'h:r w k',
+            DJI:'t:w s g|*r', ZMB:'o:g o', ZWE:'t:k gy r k r y g|*r'
+        };
+        const flagSvgCache = {};
+        function flagSvgUrl(key) {
+            if (flagSvgCache[key]) return flagSvgCache[key];
+            const spec = FLAG_SPECS[key] || 'h:b w r';
+            const [base, overlay] = spec.split('|');
+            const [type, colorsRaw] = base.split(':');
+            const tokens = (colorsRaw || '').trim().split(/\s+/).filter(Boolean);
+            const col = ch => FLAG_COLORS[ch] || '#888';
+            const W = 60, H = 40;
+            let body = '';
+            const stripes = (vertical) => {
+                const parts = [];
+                tokens.join('').replace(/([a-zA-Z])(\d*)/g, (m, ch, w) => { parts.push([ch, parseInt(w) || 1]); return ''; });
+                const total = parts.reduce((a, p) => a + p[1], 0);
+                let pos = 0;
+                parts.forEach(([ch, w]) => {
+                    const size = (vertical ? W : H) * w / total;
+                    body += vertical
+                        ? `<rect x="${pos}" y="0" width="${size + 0.5}" height="${H}" fill="${col(ch)}"/>`
+                        : `<rect x="0" y="${pos}" width="${W}" height="${size + 0.5}" fill="${col(ch)}"/>`;
+                    pos += size;
+                });
+            };
+            if (type === 'h' || type === 'hw') stripes(false);
+            else if (type === 'v' || type === 'vw') stripes(true);
+            else if (type === 'n') { // cruz nórdica
+                const bg = col(tokens[0][0]), cross = col(tokens[1][0]);
+                body = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+                if (tokens[1][1]) body += `<rect x="15" width="12" height="${H}" fill="${col(tokens[1][1])}"/><rect y="14" width="${W}" height="12" fill="${col(tokens[1][1])}"/>`;
+                body += `<rect x="18" width="6" height="${H}" fill="${cross}"/><rect y="17" width="${W}" height="6" fill="${cross}"/>`;
+            } else if (type === 'x') { // cruz centrada
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[0][0])}"/><rect x="26" width="8" height="${H}" fill="${col(tokens[1][0])}"/><rect y="16" width="${W}" height="8" fill="${col(tokens[1][0])}"/>`;
+            } else if (type === 's') { // aspa
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[1][0])}"/><path d="M0 0L60 40M60 0L0 40" stroke="${col(tokens[0][0])}" stroke-width="7"/>`;
+                if (tokens[1][1]) body += `<path d="M30 0L0 20L30 40Z" fill="${col(tokens[1][0])}"/><path d="M30 0L60 20L30 40Z" fill="${col(tokens[1][1])}"/>`;
+            } else if (type === 'd') { // diagonal
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[0][0])}"/><path d="M0 40L60 0L60 40Z" fill="${col(tokens[0][1] || tokens[0][0])}"/>`;
+            } else if (type === 't') { // triángulo al asta + franjas
+                const tri = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                stripes(false);
+                tokens.splice(0, tokens.length, ...saved);
+                body += `<path d="M0 0L26 20L0 40Z" fill="${col(tri)}"/>`;
+            } else if (type === 'c') { // cantón + franjas
+                const canton = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                stripes(false);
+                tokens.splice(0, tokens.length, ...saved);
+                body += `<rect width="28" height="21" fill="${col(canton)}"/>`;
+            } else if (type === 'l') { // franja vertical izquierda + franjas derechas
+                const left = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                body = `<rect width="${W}" height="${H}" fill="${col(left)}"/>`;
+                const parts = rest.join('').split('');
+                parts.forEach((ch, i) => {
+                    body += `<rect x="20" y="${H * i / parts.length}" width="40" height="${H / parts.length + 0.5}" fill="${col(ch)}"/>`;
+                });
+                tokens.splice(0, tokens.length, ...saved);
+            } else if (type === 'q') { // cuartos
+                const cs = tokens.join('').split('');
+                body = `<rect width="30" height="20" fill="${col(cs[0])}"/><rect x="30" width="30" height="20" fill="${col(cs[1])}"/><rect y="20" width="30" height="20" fill="${col(cs[2])}"/><rect x="30" y="20" width="30" height="20" fill="${col(cs[3])}"/>`;
+            } else if (type === 'o') { // fondo + disco
+                const cs = tokens.join('').split('');
+                body = `<rect width="${W}" height="${H}" fill="${col(cs[0])}"/><circle cx="30" cy="20" r="10" fill="${col(cs[1] || 'w')}"/>`;
+            } else {
+                body = `<rect width="${W}" height="${H}" fill="#888"/>`;
+            }
+            if (overlay) {
+                if (overlay[0] === '*') body += `<path d="M30 12l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6-4.1-3.9 5.6-.7Z" fill="${col(overlay[1])}"/>`;
+                else if (overlay[0] === 'o') body += `<circle cx="30" cy="20" r="7" fill="${col(overlay[1])}"/>`;
+                else if (overlay[0] === '/') body += `<path d="M0 40L60 0" stroke="${col(overlay[1])}" stroke-width="7"/>`;
+            }
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">${body}</svg>`;
+            return flagSvgCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+        function flagSvgForNat(nat) {
+            const key = ESMS_TO_GLOBE[(nat || '').toLowerCase()];
+            return key ? flagSvgUrl(key) : '';
+        }
+
         function globeFlagUrl(key) {
-            const codes = GLOBE_TO_CODES[key] || [];
-            for (const code of codes) if (flags[code]) return flags[code];
-            return '';
+            return flagSvgUrl(key);
         }
 
         const globeState = {
