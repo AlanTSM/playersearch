@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Buscador de jugadores - Tu Soccer Manager</title>
+    <title>Buscador de jugadores (prueba) - Tu Soccer Manager</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" />
     <style>
         :root {
@@ -209,21 +209,6 @@
         body.dark .globe-actions button { background: #333; color: #ddd; border-color: #555; }
         .globe-actions button.globe-apply { background: #1a365d; color: #fff; border-color: #1a365d; }
         body.dark .globe-actions button.globe-apply { background: #2c5282; border-color: #2c5282; }
-        .search-note {
-            max-width: 600px;
-            margin: -10px auto 20px;
-            font-size: 12px;
-            color: #666;
-            text-align: center;
-            transition: color 0.3s;
-            display: none;
-        }
-        body.dark .search-note {
-            color: #aaa;
-        }
-        .search-note.show {
-            display: block;
-        }
         #results {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -495,7 +480,6 @@
             color: #a8c3e6;
         }
         .team-selector,
-        .nationality-selector,
         .value-selector,
         .season-selector,
         .filter-number-input {
@@ -506,7 +490,6 @@
             transition: border-color 0.3s, background-color 0.3s, color 0.3s;
         }
         body.dark .team-selector,
-        body.dark .nationality-selector,
         body.dark .value-selector,
         body.dark .season-selector,
         body.dark .filter-number-input {
@@ -578,9 +561,6 @@
         }
         .team-selector {
             width: auto;
-        }
-        .nationality-selector {
-            width: 180px;
         }
         .value-selector {
             width: 180px;
@@ -734,6 +714,14 @@
         }
         .position-option input {
             margin: 0;
+            flex: none;
+            vertical-align: middle;
+        }
+        .position-option label {
+            margin: 0;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
         }
         .position-option:first-child input[type="checkbox"] {
             appearance: none;
@@ -1433,7 +1421,10 @@
         body.dark th, body.dark td { border-bottom-color: #444; }
         th { background-color: #f2f2f2; }
         body.dark th { background-color: #333; }
-        .squad-table { width: 100%; border-collapse: collapse; }
+        .squad-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+        .squad-attrs span, .squad-exp span { display: inline-block; text-align: right; }
+        .squad-attrs span { min-width: 2.2em; }
+        .squad-exp span { min-width: 3.4em; }
         .squad-table th, .squad-table td { padding: 8px; text-align: left; border-bottom: 1px solid #ddd; }
         body.dark .squad-table th, body.dark .squad-table td { border-bottom-color: #444; }
         .squad-table th { background-color: #f2f2f2; }
@@ -1469,7 +1460,7 @@
             .sidebar-toggle { min-height: 44px; height: 44px; }
             .sidebar-link, #season-select { min-height: 44px; font-size: 16px; }
             .advanced-search-toggle { min-height: 44px; }
-            .team-selector, .nationality-selector, .value-selector, .filter-number-input,
+            .team-selector, .value-selector, .filter-number-input,
             .modal-season-select { min-height: 44px; font-size: 16px; }
             .reset-button { min-width: 44px; width: 44px; min-height: 44px; height: 44px; font-size: 18px; }
             .position-option { min-height: 44px; padding-top: 0; padding-bottom: 0; }
@@ -1500,7 +1491,7 @@
         @media (max-width: 600px) {
             body { padding: 12px; padding-left: calc(var(--sidebar-width) + 8px); }
             h1 { font-size: 1.6rem; }
-            .search-container, .search-note, .advanced-search-container, #results { max-width: 100%; box-sizing: border-box; }
+            .search-container, .advanced-search-container, #results { max-width: 100%; box-sizing: border-box; }
             #search { box-sizing: border-box; }
             .search-container { margin-bottom: 34px; }
             .update-date { position: absolute; top: 100%; right: 4px; margin-top: 6px; }
@@ -1516,6 +1507,406 @@
             .team-stats p { font-size: 14px; }
             .team-stats { grid-template-columns: 1fr; }
             .reset-button::after { left: auto; right: 0; transform: none; }
+        }
+
+        /* ============================================================
+           TEMA TSM (versión de prueba)
+           Morado noche, paneles con borde sutil, acentos verde
+           neón / cian / magenta. Es el aspecto por defecto;
+           body.dark es la variante aún más oscura.
+           ============================================================ */
+        :root {
+            --fm-bg: #17102b;
+            --fm-bg-2: #1e1438;
+            --fm-panel: #241845;
+            --fm-panel-2: #2b1d52;
+            --fm-border: rgba(150, 120, 255, 0.22);
+            --fm-text: #f2eefc;
+            --fm-muted: #b9aede;
+            --fm-green: #00e58a;
+            --fm-cyan: #22d3ee;
+            --fm-pink: #ff3d8a;
+            --fm-scroll-thumb: #00c98a;
+            --fm-scroll-track: #1c1236;
+        }
+        body.dark {
+            --fm-bg: #100a20;
+            --fm-bg-2: #150e2a;
+            --fm-panel: #1b1236;
+            --fm-panel-2: #221747;
+            --fm-border: rgba(150, 120, 255, 0.16);
+            --fm-scroll-thumb: #00a873;
+            --fm-scroll-track: #140c28;
+        }
+        body, body.dark {
+            background:
+                radial-gradient(900px 500px at 85% -10%, rgba(255, 61, 138, 0.14), transparent 60%),
+                radial-gradient(1000px 600px at -10% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
+                linear-gradient(180deg, var(--fm-bg-2), var(--fm-bg) 320px);
+            background-color: var(--fm-bg);
+            color: var(--fm-text);
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+        }
+        h1, body.dark h1 {
+            background: linear-gradient(92deg, #ffffff 0%, var(--fm-cyan) 42%, var(--fm-green) 72%, var(--fm-pink) 115%);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: #fff;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        h1::after, body.dark h1::after {
+            background: linear-gradient(90deg, var(--fm-green), var(--fm-cyan), var(--fm-pink));
+            width: 120px; height: 4px;
+        }
+        .update-info, body.dark .update-info, .update-date, body.dark .update-date { color: var(--fm-muted); }
+        #search, body.dark #search {
+            background: var(--fm-panel); color: var(--fm-text);
+            border: 1px solid var(--fm-border); border-radius: 12px;
+            padding: 13px 20px 13px 40px; font-weight: 600;
+        }
+        #search::placeholder { color: var(--fm-muted); opacity: 0.8; }
+        #search:focus, body.dark #search:focus {
+            border-color: var(--fm-green);
+            box-shadow: 0 0 0 3px rgba(0, 229, 138, 0.18), 0 6px 22px rgba(0,0,0,0.35);
+        }
+        .search-clear, body.dark .search-clear { color: var(--fm-muted); }
+        .globe-btn, body.dark .globe-btn {
+            background: var(--fm-panel); color: var(--fm-cyan);
+            border: 1px solid var(--fm-border); border-radius: 12px;
+        }
+        .globe-btn:hover { border-color: var(--fm-green); color: var(--fm-green); }
+        .globe-badge { background: var(--fm-pink); }
+        .sidebar, body.dark .sidebar {
+            background: linear-gradient(180deg, var(--fm-panel-2), var(--fm-panel));
+            border-right: 1px solid var(--fm-border); box-shadow: 2px 0 18px rgba(0,0,0,0.4);
+        }
+        .sidebar-toggle, body.dark .sidebar-toggle,
+        .sidebar-section-title, body.dark .sidebar-section-title,
+        .sidebar-link, body.dark .sidebar-link { color: var(--fm-text); }
+        .sidebar-link:hover, body.dark .sidebar-link:hover { color: var(--fm-green); }
+        #season-select, body.dark #season-select {
+            background: var(--fm-bg-2); color: var(--fm-text);
+            border: 1px solid var(--fm-border); border-radius: 10px; box-shadow: none;
+        }
+        .advanced-search-toggle, body.dark .advanced-search-toggle {
+            background: linear-gradient(90deg, var(--fm-panel-2), var(--fm-panel));
+            color: var(--fm-text); border: 1px solid var(--fm-border);
+            border-radius: 12px; text-transform: uppercase; letter-spacing: 0.6px; font-size: 13px;
+        }
+        .advanced-search-toggle:hover, body.dark .advanced-search-toggle:hover { background: var(--fm-panel-2); color: var(--fm-green); }
+        .advanced-search-content, body.dark .advanced-search-content {
+            background: var(--fm-panel); border: 1px solid var(--fm-border);
+            border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,0.35);
+        }
+        .filter-row label, body.dark .filter-row label,
+        .position-filter label, body.dark .position-filter label,
+        .age-filter label, body.dark .age-filter label,
+        .attribute-section-title, body.dark .attribute-section-title,
+        .attribute-filter label, body.dark .attribute-filter label { color: var(--fm-text); }
+        .team-selector, .value-selector, .season-selector, .filter-number-input,
+        body.dark .team-selector, body.dark .value-selector, body.dark .season-selector, body.dark .filter-number-input,
+        .experience-input, body.dark .experience-input,
+        .modal-season-select, body.dark .modal-season-select {
+            background: var(--fm-bg-2); color: var(--fm-text);
+            border: 1px solid var(--fm-border); border-radius: 10px;
+        }
+        select option, body.dark select option,
+        select option:nth-child(even), body.dark select option:nth-child(even),
+        select option:nth-child(odd), body.dark select option:nth-child(odd) {
+            background: var(--fm-panel); color: var(--fm-text);
+        }
+        .position-option, body.dark .position-option { color: var(--fm-text); }
+        .position-option input[type="checkbox"] { accent-color: var(--fm-green); }
+        .position-option:first-child input[type="checkbox"], body.dark .position-option:first-child input[type="checkbox"] { border-color: var(--fm-border); }
+        .position-option:first-child input[type="checkbox"]:checked,
+        body.dark .position-option:first-child input[type="checkbox"]:checked {
+            background-color: var(--fm-green); border-color: var(--fm-green);
+        }
+        .age-filter, body.dark .age-filter,
+        .attribute-filter, body.dark .attribute-filter {
+            background: var(--fm-bg-2); border: 1px solid var(--fm-border); border-radius: 12px;
+        }
+        .slider-track, body.dark .slider-track,
+        .attribute-slider-track, body.dark .attribute-slider-track { background: rgba(185,174,222,0.25); }
+        .slider-range, body.dark .slider-range { background: linear-gradient(90deg, var(--fm-cyan), var(--fm-green)); }
+        .slider-thumb, body.dark .slider-thumb { background: var(--fm-green); box-shadow: 0 0 0 3px rgba(0,229,138,0.2); }
+        .age-values, body.dark .age-values, .attribute-values, body.dark .attribute-values { color: var(--fm-muted); }
+        .tick-mark, body.dark .tick-mark, .attr-tick-mark, body.dark .attr-tick-mark { background: rgba(185,174,222,0.4); }
+        .tick-label, body.dark .tick-label, .attr-tick-label, body.dark .attr-tick-label { color: var(--fm-muted); }
+        .reset-button { background: var(--fm-pink); }
+        .reset-button:hover { background: #e02a73; }
+        .reset-all-button, body.dark .reset-all-button {
+            background: transparent; color: var(--fm-pink);
+            border: 1px solid var(--fm-pink); border-radius: 10px;
+        }
+        .reset-all-button:hover, body.dark .reset-all-button:hover { background: rgba(255,61,138,0.12); }
+        .player-counter, body.dark .player-counter {
+            background: linear-gradient(90deg, rgba(0,229,138,0.16), rgba(34,211,238,0.16));
+            color: var(--fm-green); border: 1px solid rgba(0,229,138,0.4); border-radius: 999px;
+        }
+        /* Tarjetas de jugador */
+        .card, body.dark .card {
+            background: linear-gradient(165deg, var(--fm-panel-2), var(--fm-panel) 55%);
+            border: 1px solid var(--fm-border); border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.38);
+            overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--fm-green), var(--fm-cyan), var(--fm-pink));
+        }
+        .card img.face {
+            border-radius: 16px; border: 2px solid rgba(0,229,138,0.55);
+            background: var(--fm-bg-2); object-fit: cover;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.4);
+        }
+        .card h3, body.dark .card h3 { color: var(--fm-cyan); text-transform: uppercase; font-size: 15px; letter-spacing: 0.4px; }
+        .card h2, body.dark .card h2 { color: #fff; font-weight: 800; }
+        .card p, body.dark .card p { color: var(--fm-muted); }
+        .nationality, body.dark .nationality { color: var(--fm-text); font-weight: 600; }
+        .estimated-value, body.dark .estimated-value {
+            background: linear-gradient(90deg, #00b873, var(--fm-green)); color: #06281a;
+            border-radius: 999px; font-weight: 800;
+        }
+        .salary, body.dark .salary {
+            background: rgba(255,61,138,0.16); color: #ff8fbb;
+            border: 1px solid rgba(255,61,138,0.45); border-radius: 999px; font-weight: 800;
+        }
+        .card-menu-icon { color: var(--fm-muted); }
+        .card-menu-icon:hover { color: var(--fm-green); }
+        .attributes { gap: 8px; }
+        .attr {
+            background: rgba(23,16,43,0.55); border: 1px solid var(--fm-border);
+            border-radius: 12px; padding: 8px 10px; margin: 0; min-width: 52px;
+        }
+        .attr label, body.dark .attr label { color: var(--fm-muted); font-weight: 700; letter-spacing: 0.6px; }
+        .attr span { font-weight: 800; font-size: 18px; color: #fff; }
+        .attr .experience, body.dark .attr .experience { color: var(--fm-muted); }
+        .highlight { color: var(--fm-green) !important; }
+        .card-radar { margin-top: 12px; display: flex; justify-content: center; }
+        .radar-svg { display: block; }
+        .player-radar-wrap { text-align: center; margin: 6px 0 4px; }
+        .player-radar-wrap .radar-svg-big { max-width: 100%; height: auto; margin: 0 auto; }
+        .radar-label { fill: var(--fm-text); font-size: 13px; font-weight: 700; font-family: inherit; }
+        .radar-label-small { fill: var(--fm-muted); font-size: 8.5px; font-weight: 700; font-family: inherit; letter-spacing: 0.4px; }
+        .radar-value { fill: var(--fm-green); font-size: 13px; font-weight: 800; font-family: inherit; }
+        .no-results, body.dark .no-results { color: var(--fm-muted); }
+        #loading, body.dark #loading { color: var(--fm-cyan); font-weight: 700; }
+        #loading::after, body.dark #loading::after { border-color: var(--fm-green); border-top-color: transparent; }
+        .results-loader, body.dark .results-loader { background: rgba(23,16,43,0.72); }
+        .loader-spinner, body.dark .loader-spinner { border-color: var(--fm-green); border-top-color: transparent; }
+        .back-to-top, body.dark .back-to-top {
+            background: var(--fm-panel-2); color: var(--fm-green);
+            border: 1px solid var(--fm-border);
+        }
+        .back-to-top:hover, body.dark .back-to-top:hover { background: var(--fm-panel); }
+        /* Modales (jugador / equipo / globo) */
+        .modal, body.dark .modal, .globe-modal { background: rgba(10, 6, 24, 0.72); }
+        .modal-content, body.dark .modal-content,
+        .globe-content, body.dark .globe-content {
+            background: linear-gradient(170deg, var(--fm-panel-2), var(--fm-panel));
+            color: var(--fm-text); border: 1px solid var(--fm-border);
+            border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+        }
+        .close, body.dark .close { color: var(--fm-muted); }
+        .close:hover, body.dark .close:hover { color: var(--fm-pink); }
+        .globe-head h2, body.dark .globe-head h2 { color: #fff; text-transform: uppercase; letter-spacing: 0.5px; font-size: 1rem; }
+        .globe-hint, body.dark .globe-hint { color: var(--fm-muted); }
+        .globe-hover, body.dark .globe-hover { color: var(--fm-cyan); }
+        .globe-chip, body.dark .globe-chip {
+            background: rgba(0,229,138,0.14); color: var(--fm-green);
+            border: 1px solid rgba(0,229,138,0.45);
+        }
+        .globe-list-search, body.dark .globe-list-search {
+            background: var(--fm-bg-2); color: var(--fm-text);
+            border: 1px solid var(--fm-border); border-radius: 10px;
+        }
+        .globe-list, body.dark .globe-list { border: 1px solid var(--fm-border); background: rgba(23,16,43,0.4); }
+        .globe-list-item:hover, body.dark .globe-list-item:hover { background: rgba(34,211,238,0.1); }
+        .globe-list-item.selected, body.dark .globe-list-item.selected { background: rgba(255,61,138,0.16); }
+        .globe-list-item .globe-count, body.dark .globe-list-item .globe-count { color: var(--fm-muted); }
+        .globe-list-item .globe-check { color: var(--fm-pink); }
+        .globe-actions button, body.dark .globe-actions button {
+            background: transparent; color: var(--fm-text);
+            border: 1px solid var(--fm-border); border-radius: 10px;
+        }
+        .globe-actions button.globe-apply, body.dark .globe-actions button.globe-apply {
+            background: linear-gradient(90deg, #00b873, var(--fm-green)); color: #06281a; border: none;
+        }
+        .player-header .player-face, body.dark .player-header .player-face {
+            border-radius: 16px; border: 2px solid rgba(0,229,138,0.55); background: var(--fm-bg-2);
+        }
+        .player-header-name-row h2, body.dark .player-header-name-row h2 { color: #fff; }
+        .player-position-label, body.dark .player-position-label { color: var(--fm-cyan); text-transform: uppercase; letter-spacing: 0.6px; }
+        .stats-section-title, body.dark .stats-section-title,
+        .history-section-title, body.dark .history-section-title {
+            color: var(--fm-text); text-transform: uppercase; letter-spacing: 0.6px; font-size: 13px;
+        }
+        th, body.dark th { background: rgba(34,211,238,0.12); color: var(--fm-cyan); }
+        th, td, body.dark th, body.dark td { border-bottom: 1px solid var(--fm-border); }
+        .history-table th, body.dark .history-table th { background: rgba(34,211,238,0.12); color: var(--fm-cyan); }
+        .history-table td, body.dark .history-table td { border-bottom-color: var(--fm-border); color: var(--fm-text); }
+        .history-table tr.history-total td, body.dark .history-table tr.history-total td {
+            background: rgba(0,229,138,0.12); color: var(--fm-green); border-top: 2px solid var(--fm-green);
+        }
+        .team-header img[alt*="stadium"], body.dark .team-header img[alt*="stadium"] { border-color: var(--fm-border); }
+        /* Scrollbar común: modal de equipo/jugador y pop-up del globo
+           (contenido y lista de países), fina, mismo criterio visual */
+        .modal-content, .globe-content, .globe-list {
+            scrollbar-width: thin;
+            scrollbar-color: var(--fm-scroll-thumb) var(--fm-scroll-track);
+        }
+        .modal-content::-webkit-scrollbar,
+        .globe-content::-webkit-scrollbar,
+        .globe-list::-webkit-scrollbar { width: 8px; }
+        .modal-content::-webkit-scrollbar-track,
+        .globe-content::-webkit-scrollbar-track,
+        .globe-list::-webkit-scrollbar-track {
+            background: var(--fm-scroll-track); border-radius: 4px;
+        }
+        .modal-content::-webkit-scrollbar-thumb,
+        .globe-content::-webkit-scrollbar-thumb,
+        .globe-list::-webkit-scrollbar-thumb {
+            background: var(--fm-scroll-thumb); border-radius: 4px;
+        }
+        .modal-content::-webkit-scrollbar-thumb:hover,
+        .globe-content::-webkit-scrollbar-thumb:hover,
+        .globe-list::-webkit-scrollbar-thumb:hover { background: var(--fm-green); }
+
+        /* Mejoras: barra de herramientas, favoritos, comparador, similares, evolución */
+        .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:center; margin:14px auto 4px; max-width:1100px; padding:0 12px; }
+        .toolbar label { color:var(--fm-muted); font-weight:700; font-size:13px; text-transform:uppercase; letter-spacing:.5px; }
+        .toolbar select, .tool-btn { background:var(--fm-panel); color:var(--fm-text); border:1px solid var(--fm-border); border-radius:10px; padding:9px 14px; font-weight:700; font-family:inherit; cursor:pointer; transition:border-color .2s, color .2s, background .2s; }
+        .toolbar select:focus { outline:none; border-color:var(--fm-green); }
+        .tool-btn:hover { border-color:var(--fm-green); color:var(--fm-green); }
+        .tool-btn.active { background:rgba(0,229,138,.14); border-color:var(--fm-green); color:var(--fm-green); }
+        .tool-btn .tool-count { background:var(--fm-pink); color:#fff; border-radius:999px; padding:0 7px; margin-left:6px; font-size:12px; }
+        .card-actions { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+        .card-action-btn { background:var(--fm-bg-2); color:var(--fm-muted); border:1px solid var(--fm-border); border-radius:999px; padding:5px 12px; font-size:12px; font-weight:700; font-family:inherit; cursor:pointer; transition:all .2s; }
+        .card-action-btn:hover { color:var(--fm-green); border-color:var(--fm-green); }
+        .card-action-btn.active { color:#ffd54a; border-color:#ffd54a; background:rgba(255,213,74,.10); }
+        .card-action-btn.compare-active { color:var(--fm-cyan); border-color:var(--fm-cyan); background:rgba(34,211,238,.10); }
+        .similar-list { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:8px 0 4px; }
+        .similar-btn { background:var(--fm-bg-2); color:var(--fm-text); border:1px solid var(--fm-border); border-radius:999px; padding:6px 13px; font-size:13px; font-weight:600; font-family:inherit; cursor:pointer; }
+        .similar-btn:hover { border-color:var(--fm-green); color:var(--fm-green); }
+        .similar-btn small { color:var(--fm-muted); font-weight:700; margin-left:5px; }
+        .compare-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; margin-top:10px; }
+        .compare-table th, .compare-table td { padding:8px; text-align:center; border-bottom:1px solid var(--fm-border); }
+        .compare-table td:first-child { color:var(--fm-muted); font-weight:700; text-align:left; }
+        .compare-win { color:var(--fm-green); font-weight:800; }
+        .evolution-wrap { text-align:center; margin:6px 0 2px; }
+        .player-tools { display:flex; gap:8px; justify-content:center; margin:10px 0 2px; flex-wrap:wrap; }
+
+        .card-action-btn.danger, .tool-btn.danger { color:#ff5c7a; border-color:rgba(255,92,122,.65); background:rgba(255,61,90,.10); }
+        .card-action-btn.danger:hover, .tool-btn.danger:hover { color:#fff; background:rgba(255,61,90,.35); border-color:#ff5c7a; }
+        .evo-tabs { display:flex; gap:8px; justify-content:center; margin:8px 0 2px; }
+        .evo-tab { background:var(--fm-bg-2); color:var(--fm-muted); border:1px solid var(--fm-border); border-radius:999px; padding:5px 16px; font-weight:800; font-family:inherit; cursor:pointer; }
+        .evo-tab.active { color:var(--fm-green); border-color:var(--fm-green); background:rgba(0,229,138,.12); }
+        .history-badge { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:6px; }
+        /* Globo ancho: globo a la izquierda, controles a la derecha */
+        .globe-content { width:min(96vw, 980px); }
+        .globe-layout { display:grid; grid-template-columns:minmax(300px, 520px) 1fr; gap:18px; align-items:start; }
+        .globe-side { display:flex; flex-direction:column; min-width:0; }
+        .globe-side .globe-list { max-height:min(52vh, 430px); }
+        @media (max-width: 800px) {
+            .globe-content { width:min(92vw, 520px); }
+            .globe-layout { grid-template-columns:1fr; }
+            .globe-side .globe-list { max-height:176px; }
+        }
+
+        .history-btn { position:relative; flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+            border:1px solid var(--fm-border); background:var(--fm-panel); color:var(--fm-muted);
+            cursor:pointer; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+        .history-btn:hover { border-color:var(--fm-green); color:var(--fm-green); transform:scale(1.06); }
+        .history-btn svg { width:23px; height:23px; }
+        .recent-popover { position:absolute; top:calc(100% + 8px); left:0; z-index:60; width:min(320px, 86vw);
+            background:linear-gradient(170deg, var(--fm-panel-2), var(--fm-panel)); color:var(--fm-text);
+            border:1px solid var(--fm-border); border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.5);
+            padding:10px; display:none; }
+        .recent-popover.open { display:block; }
+        .recent-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--fm-muted); margin:2px 6px 8px; }
+        .recent-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left; background:none; border:none;
+            color:var(--fm-text); font-family:inherit; font-size:14px; padding:8px; border-radius:8px; cursor:pointer; }
+        .recent-item:hover { background:rgba(0,229,138,.10); color:var(--fm-green); }
+        .recent-empty { color:var(--fm-muted); font-size:13px; padding:4px 8px 8px; }
+        .recent-clear { display:block; text-align:center; margin-top:8px; padding-top:9px; border-top:1px solid var(--fm-border);
+            color:#ff5c7a; font-size:13px; font-weight:700; text-decoration:none; cursor:pointer; background:none; border-left:none; border-right:none; border-bottom:none; width:100%; font-family:inherit; }
+        .recent-clear:hover { text-decoration:underline; }
+        .card h3 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .player-charts { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:start; }
+        @media (max-width: 640px) { .player-charts { grid-template-columns:1fr; } }
+
+        .player-header { flex-wrap:wrap; }
+        .player-header .player-tools { margin-left:auto; margin-top:0; justify-content:flex-end; padding-right:34px; }
+        @media (max-width: 640px) { .player-header .player-tools { margin-left:99px; justify-content:flex-start; padding-right:0; } }
+        .globe-content { display:flex; flex-direction:column; overflow:hidden; }
+        .globe-layout { overflow-y:auto; min-height:0; padding-right:2px; }
+        .globe-actions { flex:0 0 auto; margin-top:12px; padding-top:12px; border-top:1px solid var(--fm-border); }
+        .compare-wrap { position:relative; display:inline-flex; }
+        .compare-clear { position:absolute; top:-8px; right:-8px; z-index:2; width:19px; height:19px; border-radius:50%;
+            border:1px solid rgba(255,92,122,.8); background:#2a1230; color:#ff8fa5; font-size:12px; line-height:1;
+            cursor:pointer; display:none; align-items:center; justify-content:center; padding:0; }
+        .compare-clear:hover { background:rgba(255,61,90,.45); color:#fff; }
+        .compare-picker { position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center;
+            background:rgba(10,6,24,.72); padding:16px; box-sizing:border-box; }
+        .compare-picker.open { display:flex; }
+        .compare-picker-box { width:min(760px, 96vw); max-height:92vh; display:flex; flex-direction:column;
+            background:linear-gradient(170deg, var(--fm-panel-2), var(--fm-panel)); color:var(--fm-text);
+            border:1px solid var(--fm-border); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.55); padding:18px; box-sizing:border-box; }
+        .compare-picker-head { display:flex; align-items:flex-start; gap:12px; }
+        .compare-picker-head h2 { margin:0; font-size:1.05rem; text-transform:uppercase; letter-spacing:.5px; }
+        .compare-picker-sub { color:var(--fm-muted); font-size:13px; margin:4px 0 12px; }
+        .compare-picker-close { margin-left:auto; background:none; border:none; color:var(--fm-muted); font-size:26px; cursor:pointer; line-height:1; }
+        .compare-picker-close:hover { color:var(--fm-pink); }
+        .compare-picker-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; min-height:0; }
+        .compare-col-title { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.6px; color:var(--fm-muted); margin-bottom:8px; }
+        .compare-team-list, .compare-player-list { overflow-y:auto; max-height:46vh; border:1px solid var(--fm-border);
+            border-radius:12px; padding:5px; background:rgba(23,16,43,.4); scrollbar-width:thin;
+            scrollbar-color:var(--fm-scroll-thumb) var(--fm-scroll-track); }
+        .compare-team-item, .compare-player-item { display:flex; align-items:center; gap:8px; width:100%; text-align:left;
+            background:none; border:none; color:var(--fm-text); font-family:inherit; font-size:14px;
+            padding:8px 9px; border-radius:8px; cursor:pointer; box-sizing:border-box; }
+        .compare-team-item:hover, .compare-team-item.active, .compare-player-item:hover { background:rgba(0,229,138,.12); color:var(--fm-green); }
+        .compare-team-item.own { background:rgba(255,61,138,.14); font-weight:800; }
+        .compare-team-item .own-tag { margin-left:auto; font-size:10px; font-weight:800; text-transform:uppercase;
+            color:var(--fm-pink); border:1px solid rgba(255,61,138,.55); border-radius:999px; padding:2px 7px; }
+        .compare-player-item small { margin-left:auto; color:var(--fm-muted); font-weight:700; }
+        .compare-picker-search { margin-top:14px; width:100%; box-sizing:border-box; padding:11px 15px; font-size:14px;
+            font-family:inherit; background:var(--fm-bg-2); color:var(--fm-text);
+            border:1px solid var(--fm-border); border-radius:11px; }
+        .compare-picker-search:focus { outline:none; border-color:var(--fm-green); }
+        .compare-search-results { margin-top:8px; max-height:180px; }
+        @media (max-width: 640px) { .compare-picker-grid { grid-template-columns:1fr; }
+            .compare-team-list, .compare-player-list { max-height:24vh; } }
+
+        .advanced-search-container { margin-bottom:0; }
+        .toolbar { margin:24px auto; }
+        .search-field { position:relative; flex:1; min-width:0; }
+        .search-field #search { padding-right:38px; }
+        .search-field .search-clear { left:auto; right:12px; font-size:18px; color:var(--fm-muted); opacity:.75; }
+        .search-field .search-clear:hover { color:var(--fm-pink); opacity:1; }
+        .player-header .card-action-btn { font-size:11px; padding:4px 9px; }
+        .team-top { display:flex; gap:16px; align-items:stretch; margin:4px 0 12px; flex-wrap:wrap; }
+        .team-top .team-stadium { width:min(300px,100%); height:120px; object-fit:cover; border-radius:12px; border:1px solid var(--fm-border); }
+        .team-top .team-stats { flex:1; min-width:190px; grid-template-columns:1fr; gap:4px; margin:0; align-content:center; }
+        .team-top .team-stats p { font-size:13px; margin:1px 0; color:var(--fm-muted); }
+        .team-top .team-stats strong { color:var(--fm-text); }
+        .compare-face-row { display:flex; align-items:center; justify-content:center; gap:18px; }
+        .compare-face { text-align:center; width:104px; flex:0 0 auto; }
+        .compare-face img { width:84px; height:84px; border-radius:50%; object-fit:cover; background:var(--fm-bg-2); }
+        .compare-face.face-a img { border:2px solid #00e58a; }
+        .compare-face.face-b img { border:2px solid #ff3d8a; }
+        .compare-face-name { font-weight:800; font-size:13px; margin-top:6px; line-height:1.25; }
+        .face-a .compare-face-name { color:#00e58a; }
+        .face-b .compare-face-name { color:#ff3d8a; }
+        @media (max-width: 640px) {
+            .compare-face-row { gap:6px; }
+            .compare-face { width:72px; }
+            .compare-face img { width:60px; height:60px; }
+            .compare-face-row .radar-svg-big { width:210px; }
+        }
+        @media (max-width: 600px) {
+            .card-radar .radar-svg { width: 104px; height: 104px; }
+            .attr { min-width: 44px; padding: 7px 6px; }
         }
     </style>
 </head>
@@ -1557,15 +1948,24 @@
     <h1>Buscador de jugadores</h1>
 
     <div class="search-container">
-        <input placeholder="Buscar jugador por nombre..." id="search" type="text" />
-        <button id="search-clear" class="search-clear">×</button>
+        <button id="recent-btn" class="history-btn" type="button" title="Búsquedas recientes" aria-label="Ver búsquedas recientes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H7M3.5 12l1-3.5"/><path d="M12 7.5V12l3 2"/></svg>
+        </button>
+        <div id="recent-popover" class="recent-popover" role="dialog" aria-label="Búsquedas recientes">
+            <div class="recent-title">Búsquedas recientes</div>
+            <div id="recent-list"></div>
+            <button id="recent-clear" class="recent-clear" type="button">Limpiar historial</button>
+        </div>
+        <div class="search-field">
+            <input placeholder="Buscar jugador por nombre..." id="search" type="text" />
+            <button id="search-clear" class="search-clear" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">×</button>
+        </div>
         <button id="globe-btn" class="globe-btn" type="button" title="Filtrar por país en el globo terráqueo" aria-label="Abrir globo terráqueo para filtrar por país">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.2 9h17.6M3.2 15h17.6"/></svg>
             <span id="globe-badge" class="globe-badge"></span>
         </button>
         <span id="update-date" class="update-date"></span>
     </div>
-    <div id="search-note" class="search-note">💻 Para una carga más fiable y completa, se recomienda usar un PC</div>
 
     <div id="update-info" class="update-info"></div>
 
@@ -1580,17 +1980,14 @@
                 <select class="team-selector" id="team-select"><option value="">Todos los equipos</option></select>
                 <button title="Reiniciar selección" id="reset-team" class="reset-button">×</button>
 
-                <label for="nationality-select">País:</label>
-                <select class="nationality-selector" id="nationality-select"><option value="">Todos los países</option></select>
-                <button title="Reiniciar selección" id="reset-nationality" class="reset-button">×</button>
-
                 <label for="value-select">Valor:</label>
                 <select class="value-selector" id="value-select">
                     <option value="">Todos los valores</option>
                     <option value="0-10">0-10M</option>
                     <option value="11-20">11-20M</option>
                     <option value="21-30">21-30M</option>
-                    <option value=">30">Más de 30M</option>
+                    <option value="31-40">31-40M</option>
+                    <option value=">40">Más de 40M</option>
                 </select>
                 <button title="Reiniciar selección" id="reset-value" class="reset-button">×</button>
 
@@ -1746,6 +2143,23 @@
         </div>
     </div>
 
+
+    <div class="toolbar">
+        <label for="sort-select">Ordenar</label>
+        <select id="sort-select">
+            <option value="value">Valor</option>
+            <option value="attr">Atributo principal</option>
+            <option value="age-asc">Edad: menor a mayor</option>
+            <option value="age-desc">Edad: mayor a menor</option>
+            <option value="exp">Experiencia</option>
+            <option value="name">Nombre</option>
+        </select>
+        <button id="fav-toggle" class="tool-btn" type="button" title="Mostrar solo favoritos">★ Favoritos</button>
+        <button id="fav-clear" class="tool-btn danger" type="button" title="Eliminar todos los favoritos" style="display:none">Eliminar todos</button>
+        <span class="compare-wrap"><button id="compare-open" class="tool-btn" type="button" title="Comparar los dos jugadores elegidos">Comparar<span id="compare-count" class="tool-count" style="display:none">0</span></button><button id="compare-clear" class="compare-clear" type="button" title="Quitar jugadores del comparador" aria-label="Quitar jugadores del comparador">×</button></span>
+        <button id="share-link" class="tool-btn" type="button" title="Copiar enlace con los filtros actuales">Copiar enlace</button>
+        <button id="sound-toggle" class="tool-btn" type="button" title="Sonidos de la página">Sonido: sí</button>
+    </div>
     <div id="loading">Cargando base de datos... puede tardar más de 30 segundos</div>
 
     <div id="results">
@@ -1768,17 +2182,48 @@
                 <button id="globe-close" class="globe-close" type="button" aria-label="Cerrar">×</button>
             </div>
             <p class="globe-hint">Gira el globo arrastrando, amplía con la rueda o pellizcando y toca los países que quieras. Puedes elegir varios a la vez.</p>
-            <div class="globe-canvas-wrap"><canvas id="globe-canvas"></canvas></div>
-            <div id="globe-hover" class="globe-hover"></div>
-            <div id="globe-chips" class="globe-chips"></div>
-            <input id="globe-list-search" class="globe-list-search" type="text" placeholder="Buscar país en la lista..." />
-            <div id="globe-list" class="globe-list"></div>
-            <p id="globe-warning" class="globe-warning"></p>
+            <div class="globe-layout">
+                <div class="globe-main">
+                    <div class="globe-canvas-wrap"><canvas id="globe-canvas"></canvas></div>
+                    <div id="globe-hover" class="globe-hover"></div>
+                </div>
+                <div class="globe-side">
+                    <div id="globe-chips" class="globe-chips"></div>
+                    <input id="globe-list-search" class="globe-list-search" type="text" placeholder="Buscar país en la lista..." />
+                    <div id="globe-list" class="globe-list"></div>
+                    <p id="globe-warning" class="globe-warning"></p>
+                </div>
+            </div>
             <div class="globe-actions">
                 <button id="globe-clear" type="button">Limpiar</button>
                 <button id="globe-cancel" type="button">Cerrar</button>
                 <button id="globe-apply" class="globe-apply" type="button">Aplicar</button>
             </div>
+        </div>
+    </div>
+
+
+    <div id="compare-picker" class="compare-picker" role="dialog" aria-modal="true" aria-label="Elegir jugador para comparar">
+        <div class="compare-picker-box">
+            <div class="compare-picker-head">
+                <div>
+                    <h2>Comparar con…</h2>
+                    <div id="compare-picker-sub" class="compare-picker-sub"></div>
+                </div>
+                <button id="compare-picker-close" class="compare-picker-close" type="button" aria-label="Cerrar">×</button>
+            </div>
+            <div class="compare-picker-grid">
+                <div>
+                    <div class="compare-col-title">Equipos</div>
+                    <div id="compare-team-list" class="compare-team-list"></div>
+                </div>
+                <div>
+                    <div class="compare-col-title">Jugadores</div>
+                    <div id="compare-player-list" class="compare-player-list"></div>
+                </div>
+            </div>
+            <input id="compare-picker-search" class="compare-picker-search" type="text" placeholder="Buscar jugador para comparar..." />
+            <div id="compare-search-results" class="compare-player-list compare-search-results" style="display:none"></div>
         </div>
     </div>
 
@@ -1788,6 +2233,12 @@
             'Gam', 'Sub', 'Min', 'Mom', 'Sav', 'Con', 'Ktk', 'Kps', 'Sht', 'Gls', 'Ass', 'DP', 'Inj', 'Sus', 'Fit'
         ];
         let players = [];
+        let favorites = new Set(JSON.parse(localStorage.getItem('tsm-favoritos') || '[]'));
+        let favOnly = false;
+        let compareSelection = [];
+        function saveFavorites() { localStorage.setItem('tsm-favoritos', JSON.stringify([...favorites])); }
+        function mainAttrValue(pl) { return Math.max(parseInt(pl.St)||0, parseInt(pl.Tk)||0, parseInt(pl.Ps)||0, parseInt(pl.Sh)||0); }
+        function totalExp(pl) { return (parseInt(pl.KAb)||0)+(parseInt(pl.TAb)||0)+(parseInt(pl.PAb)||0)+(parseInt(pl.SAb)||0); }
         let globeSelected = new Set(); // claves de país aplicadas desde el globo
         let badges = {};
         let flags = {};
@@ -1797,7 +2248,6 @@
         let facesLoaded = false;
         let stadia = {};
         let teams = [];
-        let nationalities = [];
         let lastUpdateDate = '';
 
         const FIXED_UPDATE_DATE = '07/10/2026';
@@ -1821,16 +2271,7 @@
             return parts.join(',');
         }
 
-        function isMobileDevice() {
-            return (window.innerWidth <= 768) || ('ontouchstart' in window);
-        }
-        function updateMobileNote() {
-            const note = document.getElementById('search-note');
-            if (note) note.classList.toggle('show', isMobileDevice());
-        }
-        window.addEventListener('resize', updateMobileNote);
-
-        function calculatePlayerValue(player) {
+        function calculatePlayerValue(player, teamBonus = 1) {
             const st = parseInt(player.St) || 0;
             const tk = parseInt(player.Tk) || 0;
             const ps = parseInt(player.Ps) || 0;
@@ -1868,9 +2309,34 @@
             const agePenalty = age > 35 ? -ageGt35Penalty : (age > 30 ? -ageGt30Penalty : 0);
             let totalValue = base + ageBonus + secAttrBonus + expBonus + secExpTotalBonus + agePenalty;
             if (maxAttr >= 25) totalValue += (maxAttr - 24) * 10;
-            // Handicap para porteros: el valor se multiplica por 0,6 y se redondea a entero o ,5
-            if (positionIndex === 0) totalValue = Math.round(totalValue * 0.6 * 2) / 2;
+            // Multiplicador por demarcación: GK x0,5, DF x1, MF x1,10, FW x1,20
+            const positionMultiplier = [0.5, 1, 1.10, 1.20][positionIndex];
+            // Bonus de juventud sobre el valor final: 25 años x1,02 ... 18 o menos x1,16
+            const youthMultiplier = age <= 18 ? 1.16 : (age <= 25 ? 1 + (26 - age) * 0.02 : 1);
+            totalValue = totalValue * positionMultiplier * youthMultiplier * teamBonus;
+            // Redondeo a entero o ,5, como hasta ahora
+            totalValue = Math.round(totalValue * 2) / 2;
             return Math.max(totalValue, 0);
+        }
+
+
+        // Bonus por nivel de plantilla: ranking de equipos por la media del
+        // atributo principal de sus jugadores. Top 20% x1,2; 21-40% x1,1;
+        // 41-60% x1,05; resto sin bonus. Recalcula el valor de cada jugador.
+        function applyTeamValueBonuses(list) {
+            if (!list || !list.length) return list;
+            const byTeam = {};
+            list.forEach(pl => { (byTeam[pl.team] = byTeam[pl.team] || []).push(pl); });
+            const ranking = Object.entries(byTeam)
+                .map(([team, squad]) => ({ team, avg: squad.reduce((a, pl) => a + mainAttrValue(pl), 0) / squad.length }))
+                .sort((a, b) => b.avg - a.avg || a.team.localeCompare(b.team));
+            const bonus = {};
+            ranking.forEach((entry, i) => {
+                const frac = (i + 1) / ranking.length;
+                bonus[entry.team] = frac <= 0.20 ? 1.2 : frac <= 0.40 ? 1.1 : frac <= 0.60 ? 1.05 : 1;
+            });
+            list.forEach(pl => { pl.value = calculatePlayerValue(pl, bonus[pl.team] || 1); });
+            return list;
         }
 
         function calculateSalary(player) {
@@ -1881,6 +2347,12 @@
             return salaryTable[maxAttr] || 0;
         }
 
+        function shortTeamName(team) {
+            if (!team || team.length <= 14) return team;
+            const parts = team.split(' ');
+            if (parts.length < 2 || parts[0].length < 2) return team;
+            return parts[0][0] + '. ' + parts.slice(1).join(' ');
+        }
         function formatPlayerName(name) {
             if (!name.includes('_')) return name;
             if (name.split('_').length === 3) {
@@ -1894,6 +2366,117 @@
             else if (firstPart.length >= 4) return `${firstPart} ${secondPart}`;
             else if (firstPart.length >= 2 && firstPart.length <= 3) return `${firstPart} ${secondPart}`;
             else return `${firstPart}. ${secondPart}`;
+        }
+
+
+        /* ============================================================
+           RADAR DE CALIDAD (rombo FM, SVG propio, sin librerías)
+           8 ejes en orden horario desde arriba:
+           Defending, Physical, Speed, Vision,
+           Attacking, Technical, Aerial, Mental.
+           Valores 0-100 derivados de los datos ESMS:
+           - attr(v): atributo 1-28 -> 0-100 ((v-6)/18*100).
+             24+ = 100, 21 = 83, 18 = 67, 15 = 50, 12 = 33.
+           - exp(e): experiencia 0-1000 -> raíz cuadrada
+             (900 = 95, 500 = 71, 100 = 32).
+           - Defending: Tk (o St en porteros) 72% + su experiencia 28%.
+           - Physical: curva de edad (pico 24-29) 40% + Fit 25%
+             + mejor atributo 35%. (Ag es constante 30 en la base,
+             por eso no se usa.)
+           - Speed: ESTIMADA, no hay dato directo en ESMS: base por
+             posición (FW 78, MF 68, DF 60, GK 45) + juventud
+             (27-edad, máx ±12) + Fit + nivel general.
+           - Vision: Ps 70% + PAb 30% (porteros: Ps/KAb/St).
+           - Attacking: Sh 72% + SAb 28%.
+           - Technical: Ps 45% + Sh 35% + PAb 20%
+             (porteros: St 50% + KAb 30% + Ps 20%).
+           - Aerial: mejor de St/Tk/Sh 65% + edad física 20%
+             + mejor experiencia asociada 15%.
+           - Mental: mejor experiencia 45% + madurez por edad 25%
+             + MVP (Mom, máx 3) 20% + disciplina (DP) 10%,
+             menos lesión/sanción.
+           ============================================================ */
+        const RADAR_LABELS = ['GK','DF','MF','FW'];
+        // Eje de 4 atributos (St/Tk/Ps/Sh). El atributo principal
+        // llena el eje con 25; los demás tienen topes según la
+        // posición principal del jugador (definidos por Alan):
+        //   GK: DF/MF/FW -> 2
+        //   DF: GK 2, MF 12, FW 3
+        //   MF: GK 2, DF 12, FW 12
+        //   FW: GK 2, DF 3, MF 12
+        const RADAR_CAPS = {
+            GK: { GK: 25, DF: 2,  MF: 2,  FW: 2 },
+            DF: { GK: 2,  DF: 25, MF: 12, FW: 3 },
+            MF: { GK: 2,  DF: 12, MF: 25, FW: 12 },
+            FW: { GK: 2,  DF: 3,  MF: 12, FW: 25 }
+        };
+        function radarRawValues(player) {
+            const n = k => parseInt(player[k]) || 0;
+            return [n('St'), n('Tk'), n('Ps'), n('Sh')];
+        }
+        function playerRadarValues(player) {
+            if (player._radar) return player._radar;
+            const raw = radarRawValues(player);
+            const main = (player.positions || [])[0]
+                || RADAR_LABELS[raw.indexOf(Math.max(...raw))];
+            const caps = RADAR_CAPS[main] || RADAR_CAPS.MF;
+            const values = raw.map((v, i) => {
+                const cap = caps[RADAR_LABELS[i]];
+                // El atributo principal se escala de 14 a 25 para
+                // que un 24 no parezca prácticamente lleno.
+                const frac = RADAR_LABELS[i] === main
+                    ? (v - 14) / (25 - 14)
+                    : v / cap;
+                return Math.max(0, Math.min(100, Math.round(frac * 100)));
+            });
+            player._radar = values;
+            return values;
+        }
+        function radarPoints(cx, cy, r, values) {
+            return values.map((v, i) => {
+                const a = (-90 + i * 90) * Math.PI / 180;
+                const d = r * (v == null ? 1 : v / 100);
+                return (cx + d * Math.cos(a)).toFixed(1) + ',' + (cy + d * Math.sin(a)).toFixed(1);
+            }).join(' ');
+        }
+        function radarSVG(player, size, withLabels) {
+            const values = playerRadarValues(player);
+            const raw = radarRawValues(player);
+            const rings = [
+                [1.00, '#00c853'], [0.75, '#fdd835'], [0.50, '#fb8c00'], [0.25, '#e53935']
+            ];
+            if (!withLabels) {
+                const c = 60, r = 44;
+                let svg = '<svg class="radar-svg" viewBox="0 0 120 120" width="' + size + '" height="' + size + '" role="img" aria-label="Eje de atributos GK DF MF FW">';
+                rings.forEach(([f, col]) => {
+                    svg += '<polygon points="' + radarPoints(c, c, r * f, [null,null,null,null]) + '" fill="' + col + '"/>';
+                });
+                svg += '<polygon points="' + radarPoints(c, c, r, values) + '" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>';
+                RADAR_LABELS.forEach((label, i) => {
+                    const a = (-90 + i * 90) * Math.PI / 180;
+                    const lx = c + (r + 9) * Math.cos(a), ly = c + (r + 9) * Math.sin(a) + 3;
+                    svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" class="radar-label-small">' + label + '</text>';
+                });
+                svg += '</svg>';
+                return svg;
+            }
+            const cx = 170, cy = 158, r = 104;
+            let svg = '<svg class="radar-svg radar-svg-big" viewBox="0 0 340 316" width="' + size + '" role="img" aria-label="Eje de atributos GK DF MF FW">';
+            rings.forEach(([f, col]) => {
+                svg += '<polygon points="' + radarPoints(cx, cy, r * f, [null,null,null,null]) + '" fill="' + col + '"/>';
+            });
+            svg += '<polygon points="' + radarPoints(cx, cy, r, values) + '" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>';
+            values.forEach((v, i) => {
+                const a = (-90 + i * 90) * Math.PI / 180;
+                const px = cx + r * v / 100 * Math.cos(a), py = cy + r * v / 100 * Math.sin(a);
+                svg += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.2" fill="#ffffff"/>';
+                const lx = cx + (r + 26) * Math.cos(a), ly = cy + (r + 20) * Math.sin(a);
+                const anchor = Math.cos(a) > 0.35 ? 'start' : Math.cos(a) < -0.35 ? 'end' : 'middle';
+                svg += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" class="radar-label">' + RADAR_LABELS[i] + '</text>';
+                svg += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 15).toFixed(1) + '" text-anchor="' + anchor + '" class="radar-value">' + raw[i] + '</text>';
+            });
+            svg += '</svg>';
+            return svg;
         }
 
         function getPlayerPosition(player) {
@@ -2106,7 +2689,6 @@
             document.getElementById('search').value = '';
             document.getElementById('search-clear').style.display = 'none';
             document.getElementById('team-select').value = '';
-            document.getElementById('nationality-select').value = '';
             clearGlobeSelection();
             document.getElementById('value-select').value = '';
             document.getElementById('goals-filter').value = '';
@@ -2190,6 +2772,7 @@
             else if (season === '36') newPlayers = await loadSeason36();
             lastUpdateDate = savedDate;
             if (newPlayers.length) {
+                applyTeamValueBonuses(newPlayers);
                 await loadFacesOnce();
                 newPlayers.forEach(p => { p.face = assignFace(p); });
                 seasonData[season] = newPlayers;
@@ -2199,8 +2782,8 @@
 
         async function getPlayerHistory(playerName) {
             const finalSeasons = [
-                { id: '37', label: 'T37' },
-                { id: '36', label: 'T36' }
+                { id: '36', label: 'T36' },
+                { id: '37', label: 'T37' }
             ];
 
             for (const s of finalSeasons) {
@@ -2222,6 +2805,7 @@
                         con: p.Con,
                         ass: p.Ass,
                         mom: p.Mom,
+                        st: p.St, tk: p.Tk, ps: p.Ps, sh: p.Sh,
                         positions: p.positions || []
                     });
                 }
@@ -2285,7 +2869,7 @@
             const faceUrl = player.face || assignFace(player);
 
             const flagCode = player.Nat.toLowerCase();
-            const flagUrl = flags[flagCode] || '';
+            const flagUrl = flagSvgForNat(player.Nat) || flags[flagCode] || '';
             const positionLabel = getPositionLabel(player.positions);
 
             document.getElementById('modalBody').innerHTML = `
@@ -2298,19 +2882,46 @@
                         </div>
                         ${positionLabel ? `<div class="player-position-label">${positionLabel}</div>` : ''}
                     </div>
+                    <div class="player-tools">
+                        <button class="card-action-btn ${favorites.has(player.Name)?'active':''}" data-fav="${player.Name}" type="button">${favorites.has(player.Name)?'★ Favorito':'☆ Aña. a favoritos'}</button>
+                        <button class="card-action-btn ${compareSelection.includes(player.Name)?'compare-active':''}" data-compare="${player.Name}" type="button">Comparar</button>
+                    </div>
                 </div>
-                <div class="stats-section-title">Estadísticas temporada ${seasonLabel}</div>
-                <table>${tableHeaders}${tableContent}</table>
+                <div class="player-charts">
+                    <div class="player-radar-wrap">
+                        <div class="stats-section-title">Eje de atributos</div>
+                        ${radarSVG(player, 300, true)}
+                    </div>
+                    <div id="evolutionContainer"></div>
+                </div>
                 <div class="stats-grid">${lowerStats}</div>
                 <div id="historyContainer"></div>
+                <div id="similarContainer"></div>
             `;
             document.getElementById('myModal').style.display = 'flex';
+            renderSimilar(player);
 
             try {
                 const history = await getPlayerHistory(player.Name);
-                if (history.length === 0) return;
+                renderEvolution(player, history);
 
                 const isGK = player.positions.includes('GK');
+                // Temporada actual en el historial: la última cerrada + 1 (T37 -> T38)
+                const rows = [...history];
+                if (currentSeason === 'current') {
+                    const lastNum = history.length ? parseInt(history[history.length - 1].season.replace(/\D/g, '')) : 37;
+                    rows.push({
+                        season: 'T' + (lastNum + 1), team: player.team,
+                        gam: player.Gam, gls: player.Gls, con: player.Con,
+                        ass: player.Ass, mom: player.Mom, positions: player.positions || []
+                    });
+                } else if (currentSeason !== '36' && currentSeason !== '37') {
+                    rows.push({
+                        season: 'T' + seasonLabel.replace(/\D.*$/, ''), team: player.team,
+                        gam: player.Gam, gls: player.Gls, con: player.Con,
+                        ass: player.Ass, mom: player.Mom, positions: player.positions || []
+                    });
+                }
                 let historyHtml = '<div class="history-section-title">Historial</div>';
                 historyHtml += '<table class="history-table">';
                 historyHtml += '<tr><th>Temporada</th><th>Equipo</th><th>PJ</th>';
@@ -2319,9 +2930,10 @@
 
                 let totalGam = 0, totalGls = 0, totalCon = 0, totalAss = 0, totalMom = 0;
 
-                for (const h of history) {
+                for (const h of rows) {
                     const seasonIsGK = h.positions && h.positions.includes('GK');
-                    historyHtml += `<tr><td>${h.season}</td><td>${h.team}</td><td>${formatNumber(h.gam)}</td>`;
+                    const hBadge = badges[h.team.toLowerCase()] || '';
+                    historyHtml += `<tr><td>${h.season}</td><td>${hBadge ? `<img class="history-badge" src="${hBadge}" alt="" onerror="this.style.display='none'" />` : ''}${h.team}</td><td>${formatNumber(h.gam)}</td>`;
                     if (seasonIsGK) {
                         historyHtml += `<td>${formatNumber(h.con)}</td>`;
                         totalCon += parseInt(h.con) || 0;
@@ -2353,6 +2965,244 @@
             }
         }
 
+
+        function renderSimilar(player) {
+            const box = document.getElementById('similarContainer');
+            if (!box) return;
+            const main = (player.positions || [])[0];
+            const raw = radarRawValues(player);
+            const sims = players.filter(p => p.Name !== player.Name && (p.positions || [])[0] === main)
+                .map(p => {
+                    const r = radarRawValues(p);
+                    const dist = r.reduce((acc, v, i) => acc + Math.abs(v - raw[i]) * (i === RADAR_LABELS.indexOf(main) ? 2 : 1), 0)
+                        + Math.abs((parseInt(p.Age)||0) - (parseInt(player.Age)||0)) * 0.5;
+                    return { p, dist };
+                })
+                .sort((a, b) => a.dist - b.dist).slice(0, 5);
+            if (!sims.length) { box.innerHTML = ''; return; }
+            box.innerHTML = '<div class="stats-section-title">Jugadores similares</div><div class="similar-list">'
+                + sims.map(({p}) => `<button class="similar-btn" data-similar="${p.Name}" type="button">${formatPlayerName(p.Name)}<small>${p.team} · ${mainAttrValue(p)}</small></button>`).join('')
+                + '</div>';
+        }
+
+
+        /* Sonidos elegantes sintetizados por código (WebAudio): ningún archivo,
+           ningún sonido con copyright ni atribución. */
+        let soundOn = localStorage.getItem('tsm-sonido') !== '0';
+        let audioCtx = null;
+        function playTone(freq, delay, dur, type, vol) {
+            if (!soundOn) return;
+            try {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const t = audioCtx.currentTime + delay;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, t);
+                gain.gain.setValueAtTime(0, t);
+                gain.gain.linearRampToValueAtTime(vol || 0.045, t + 0.012);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                osc.connect(gain).connect(audioCtx.destination);
+                osc.start(t); osc.stop(t + dur + 0.05);
+            } catch (e) { /* sin sonido */ }
+        }
+        function playSound(kind) {
+            if (kind === 'open') { playTone(523.25, 0, .16); playTone(783.99, .06, .2); }
+            else if (kind === 'select') { playTone(659.25, 0, .14); playTone(987.77, .05, .18); }
+            else if (kind === 'fav') { playTone(880, 0, .12, 'triangle', .05); playTone(1318.5, .05, .16, 'triangle', .04); }
+            else if (kind === 'compare') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i * .07, .22)); }
+            else if (kind === 'apply') { playTone(587.33, 0, .15); playTone(880, .06, .2); }
+            else if (kind === 'close') { playTone(659.25, 0, .12); playTone(440, .05, .16); }
+            else playTone(740, 0, .09, 'sine', .03);
+        }
+        function refreshSoundToggle() {
+            document.getElementById('sound-toggle').textContent = soundOn ? 'Sonido: sí' : 'Sonido: no';
+            document.getElementById('sound-toggle').classList.toggle('active', soundOn);
+        }
+        document.getElementById('sound-toggle').addEventListener('click', function() {
+            soundOn = !soundOn;
+            localStorage.setItem('tsm-sonido', soundOn ? '1' : '0');
+            refreshSoundToggle();
+            if (soundOn) playSound('select');
+        });
+        refreshSoundToggle();
+
+        let evolutionState = null;
+        function renderEvolution(player, history, selectedPos) {
+            const box = document.getElementById('evolutionContainer');
+            if (!box) return;
+            evolutionState = { player, history };
+            const mainPos = (player.positions || [])[0] || 'MF';
+            const isGK = mainPos === 'GK';
+            const main = isGK ? 'GK' : (selectedPos || (['DF','MF','FW'].includes(mainPos) ? mainPos : 'MF'));
+            const key = { GK:'st', DF:'tk', MF:'ps', FW:'sh' }[main];
+            const curKey = { GK:'St', DF:'Tk', MF:'Ps', FW:'Sh' }[main];
+            const points = history.map(h => ({ label: h.season, value: parseInt(h[key]) || 0 }));
+            points.push({ label: SEASON_LABELS[currentSeason] || 'Actual', value: parseInt(player[curKey]) || 0 });
+            if (points.length < 2) { box.innerHTML = ''; return; }
+            const W = 320, H = 120, pad = 26;
+            const vals = points.map(p => p.value);
+            const min = Math.min(...vals) - 1, max = Math.max(...vals) + 1;
+            const x = i => pad + i * (W - 2 * pad) / (points.length - 1);
+            const y = v => H - 22 - (v - min) / Math.max(1, max - min) * (H - 44);
+            let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Evolución del atributo ${main}">`;
+            svg += `<polyline points="${points.map((p,i)=>x(i).toFixed(1)+','+y(p.value).toFixed(1)).join(' ')}" fill="none" stroke="#00e58a" stroke-width="2.5" stroke-linejoin="round"/>`;
+            points.forEach((p, i) => {
+                svg += `<circle cx="${x(i)}" cy="${y(p.value)}" r="4" fill="#ffffff"/>`;
+                svg += `<text x="${x(i)}" y="${y(p.value)-9}" text-anchor="middle" class="radar-value">${p.value}</text>`;
+                svg += `<text x="${x(i)}" y="${H-6}" text-anchor="middle" class="radar-label-small">${p.label}</text>`;
+            });
+            svg += '</svg>';
+            const tabs = isGK ? '' : '<div class="evo-tabs">' + ['DF','MF','FW'].map(pos =>
+                `<button class="evo-tab ${pos === main ? 'active' : ''}" data-evo="${pos}" type="button">${pos}</button>`).join('') + '</div>';
+            box.innerHTML = `<div class="stats-section-title">Evolución</div>${tabs}<div class="evolution-wrap">${svg}</div>`;
+        }
+
+
+        let compareBase = null;
+        function openComparePicker(baseName) {
+            const base = players.find(p => p.Name === baseName);
+            if (!base) return;
+            compareBase = baseName;
+            compareSelection = [baseName];
+            updateCompareButton();
+            document.getElementById('compare-picker-sub').textContent =
+                'Elige el rival de ' + formatPlayerName(base.Name) + ' (' + base.team + '): pasa el cursor por un equipo o busca directamente.';
+            const teamNames = [...new Set(players.map(p => p.team))].sort((a, b) => a.localeCompare(b, 'es'));
+            const ordered = [base.team, ...teamNames.filter(t => t !== base.team)];
+            const list = document.getElementById('compare-team-list');
+            list.innerHTML = ordered.map(team =>
+                `<button class="compare-team-item ${team === base.team ? 'own active' : ''}" data-compare-team="${team}" type="button">${team}${team === base.team ? '<span class="own-tag">Su equipo</span>' : ''}</button>`).join('');
+            list.querySelectorAll('[data-compare-team]').forEach(btn => {
+                const show = () => {
+                    list.querySelectorAll('.compare-team-item').forEach(b => b.classList.toggle('active', b === btn));
+                    renderComparePlayers(btn.getAttribute('data-compare-team'));
+                };
+                btn.addEventListener('mouseenter', show);
+                btn.addEventListener('click', show);
+                btn.addEventListener('focus', show);
+            });
+            renderComparePlayers(base.team);
+            const search = document.getElementById('compare-picker-search');
+            search.value = '';
+            document.getElementById('compare-search-results').style.display = 'none';
+            document.getElementById('compare-picker').classList.add('open');
+            playSound('open');
+        }
+        function comparePlayerItem(p) {
+            return `<button class="compare-player-item" data-compare-pick="${p.Name}" type="button">${formatPlayerName(p.Name)}<small>${p.team} · ${(p.positions || [])[0] || ''} ${mainAttrValue(p)}</small></button>`;
+        }
+        function renderComparePlayers(team) {
+            const box = document.getElementById('compare-player-list');
+            const squad = players.filter(p => p.team === team && p.Name !== compareBase)
+                .sort((a, b) => mainAttrValue(b) - mainAttrValue(a) || a.Name.localeCompare(b.Name));
+            box.innerHTML = squad.length ? squad.map(comparePlayerItem).join('')
+                : '<div class="recent-empty">Sin jugadores disponibles.</div>';
+        }
+        function closeComparePicker() {
+            document.getElementById('compare-picker').classList.remove('open');
+        }
+        function pickCompareOpponent(name) {
+            if (!compareBase || name === compareBase) return;
+            compareSelection = [compareBase, name];
+            updateCompareButton();
+            closeComparePicker();
+            playSound('compare');
+            showCompare();
+            filterPlayers();
+        }
+        document.getElementById('compare-picker-close').addEventListener('click', () => { closeComparePicker(); playSound('close'); });
+        document.getElementById('compare-picker').addEventListener('click', function(e) {
+            if (e.target === this) { closeComparePicker(); playSound('close'); }
+            const pick = e.target.closest('[data-compare-pick]');
+            if (pick) pickCompareOpponent(pick.getAttribute('data-compare-pick'));
+        });
+        document.getElementById('compare-picker-search').addEventListener('input', function() {
+            const q = this.value.trim().toLowerCase();
+            const box = document.getElementById('compare-search-results');
+            if (q.length < 2) { box.style.display = 'none'; box.innerHTML = ''; return; }
+            const qUnd = q.replace(/ /g, '_');
+            const found = players.filter(p => p.Name !== compareBase &&
+                (p.Name.toLowerCase().includes(qUnd) || formatPlayerName(p.Name).toLowerCase().includes(q)))
+                .sort((a, b) => mainAttrValue(b) - mainAttrValue(a)).slice(0, 12);
+            box.innerHTML = found.length ? found.map(comparePlayerItem).join('')
+                : '<div class="recent-empty">Sin resultados.</div>';
+            box.style.display = '';
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeComparePicker();
+        });
+
+        function updateCompareButton() {
+            const badge = document.getElementById('compare-count');
+            if (badge) {
+                badge.textContent = compareSelection.length;
+                badge.style.display = compareSelection.length ? '' : 'none';
+            }
+            document.getElementById('compare-open').classList.toggle('active', compareSelection.length === 2);
+            document.getElementById('compare-clear').style.display = compareSelection.length ? 'flex' : 'none';
+        }
+        function toggleCompare(name) {
+            const i = compareSelection.indexOf(name);
+            if (i >= 0) compareSelection.splice(i, 1);
+            else { compareSelection.push(name); if (compareSelection.length > 2) compareSelection.shift(); }
+            updateCompareButton();
+            if (compareSelection.length === 2) showCompare();
+        }
+        function compareRadarSVG(a, b) {
+            const cx = 170, cy = 158, r = 104;
+            const rings = [[1,'#00c853'],[0.75,'#fdd835'],[0.5,'#fb8c00'],[0.25,'#e53935']];
+            let svg = '<svg class="radar-svg radar-svg-big" viewBox="0 0 340 316" width="280" role="img" aria-label="Comparación de ejes">';
+            rings.forEach(([f,col]) => { svg += `<polygon points="${radarPoints(cx,cy,r*f,[null,null,null,null])}" fill="${col}"/>`; });
+            svg += `<polygon points="${radarPoints(cx,cy,r,playerRadarValues(a))}" fill="rgba(0,229,138,0.25)" stroke="#00e58a" stroke-width="2.6" stroke-linejoin="round"/>`;
+            svg += `<polygon points="${radarPoints(cx,cy,r,playerRadarValues(b))}" fill="rgba(255,61,138,0.25)" stroke="#ff3d8a" stroke-width="2.6" stroke-linejoin="round"/>`;
+            RADAR_LABELS.forEach((label, i) => {
+                const ang = (-90 + i * 90) * Math.PI / 180;
+                const lx = cx + (r + 26) * Math.cos(ang), ly = cy + (r + 20) * Math.sin(ang);
+                const anchor = Math.cos(ang) > 0.35 ? 'start' : Math.cos(ang) < -0.35 ? 'end' : 'middle';
+                svg += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" class="radar-label">${label}</text>`;
+            });
+            return svg + '</svg>';
+        }
+        function showCompare() {
+            const [a, b] = compareSelection.map(n => players.find(p => p.Name === n));
+            if (!a || !b) return;
+            const rows = [
+                ['Equipo', a.team, b.team], ['Edad', a.Age, b.Age],
+                ['GK', a.St, b.St], ['DF', a.Tk, b.Tk], ['MF', a.Ps, b.Ps], ['FW', a.Sh, b.Sh],
+                ['Experiencia total', formatNumber(totalExp(a)), formatNumber(totalExp(b))],
+                ['Valor', formatNumber(a.value.toFixed(2)) + 'M', formatNumber(b.value.toFixed(2)) + 'M'],
+                ['Salario', formatNumber(a.salary) + 'M', formatNumber(b.salary) + 'M'],
+                ['Goles', a.Gls, b.Gls], ['Asistencias', a.Ass, b.Ass]
+            ];
+            const num = v => parseFloat(String(v).replace(/\./g,'').replace(',','.')) || 0;
+            document.getElementById('modalBody').innerHTML = `
+                <div class="stats-section-title">Comparador</div>
+                <div class="compare-face-row">
+                    <div class="compare-face face-a">
+                        <img src="${a.face || assignFace(a)}" alt="${formatPlayerName(a.Name)}" onerror="this.src='https://2img.net/i/imgur.com/7Y9zAkb.png'" />
+                        <div class="compare-face-name">${formatPlayerName(a.Name)}</div>
+                    </div>
+                    <div class="player-radar-wrap">${compareRadarSVG(a, b)}</div>
+                    <div class="compare-face face-b">
+                        <img src="${b.face || assignFace(b)}" alt="${formatPlayerName(b.Name)}" onerror="this.src='https://2img.net/i/imgur.com/7Y9zAkb.png'" />
+                        <div class="compare-face-name">${formatPlayerName(b.Name)}</div>
+                    </div>
+                </div>
+                <table class="compare-table">
+                <tr><th></th><th>${formatPlayerName(a.Name)}</th><th>${formatPlayerName(b.Name)}</th></tr>
+                ${rows.map(([label, va, vb]) => {
+                    const na = num(va), nb = num(vb);
+                    const lowerBetter = label === 'Edad' || label === 'Salario';
+                    const aWin = na !== nb && (lowerBetter ? na < nb : na > nb);
+                    const bWin = na !== nb && (lowerBetter ? nb < na : nb > na);
+                    return `<tr><td>${label}</td><td class="${aWin?'compare-win':''}">${va}</td><td class="${bWin?'compare-win':''}">${vb}</td></tr>`;
+                }).join('')}
+                </table>`;
+            document.getElementById('myModal').style.display = 'flex';
+        }
+
         /* ============================================================
            TEAM SQUAD MODAL
            ============================================================ */
@@ -2369,7 +3219,7 @@
             let squadList = '';
             teamPlayers.forEach(p => {
                 const flagCode = p.Nat.toLowerCase();
-                const flagUrl = flags[flagCode] || '';
+                const flagUrl = flagSvgForNat(p.Nat) || flags[flagCode] || '';
                 const inj = parseInt(p.Inj)||0, sus = parseInt(p.Sus)||0;
                 let status = '';
                 if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
@@ -2378,7 +3228,7 @@
                 const maxValue = Math.max(...Object.values(attributes));
                 const highestAttributes = Object.keys(attributes).filter(attr => attributes[attr] === maxValue);
                 const attrHtml = `<span class="${highestAttributes.includes('St')?'highlight':''}">${p.St}</span> <span class="${highestAttributes.includes('Tk')?'highlight':''}">${p.Tk}</span> <span class="${highestAttributes.includes('Ps')?'highlight':''}">${p.Ps}</span> <span class="${highestAttributes.includes('Sh')?'highlight':''}">${p.Sh}</span>`;
-                squadList += `<tr><td>${flagUrl?`<img src="${flagUrl}" alt="${p.Nat} flag" style="width:20px;height:15px;margin-right:5px;" onerror="this.style.display='none'"/>`:''}<strong>${formatPlayerName(p.Name)}</strong>${status}</td><td>${p.Age}</td><td>${attrHtml}</td><td>${formatNumber(p.KAb)} ${formatNumber(p.TAb)} ${formatNumber(p.PAb)} ${formatNumber(p.SAb)}</td></tr>`;
+                squadList += `<tr><td>${flagUrl?`<img src="${flagUrl}" alt="${p.Nat} flag" style="width:20px;height:15px;margin-right:5px;" onerror="this.style.display='none'"/>`:''}<strong>${formatPlayerName(p.Name)}</strong>${status}</td><td>${p.Age}</td><td class="squad-attrs">${attrHtml}</td><td class="squad-exp"><span>${formatNumber(p.KAb)}</span> <span>${formatNumber(p.TAb)}</span> <span>${formatNumber(p.PAb)}</span> <span>${formatNumber(p.SAb)}</span></td></tr>`;
             });
             const badgeUrl = badges[team.toLowerCase()] || '';
             const stadiumUrl = stadia[team.toLowerCase()] || '';
@@ -2410,13 +3260,15 @@
                     <img class="team-badge" src="${badgeUrl}" alt="${team} badge" onerror="this.style.display='none'" />
                     <h2>${team}</h2>
                     ${seasonOptions}
-                    <img src="${stadiumUrl}" alt="${team} stadium" style="width:300px;height:120px;" onerror="this.style.display='none'" />
                 </div>
-                <div class="team-stats">
-                    <p><span title="Total jugadores">👥</span> Total jugadores: ${formatNumber(teamPlayers.length)}</p>
-                    <p><span title="Edad media">📅</span> Edad media: ${avgAge}</p>
-                    <p><span title="Valor total">💰</span> Valor total: ${formatNumber(totalValue.toFixed(2).replace('.',','))}M</p>
-                    <p><span title="Masa salarial">💵</span> Masa salarial: ${formatNumber(totalSalary.toFixed(2).replace('.',','))}M</p>
+                <div class="team-top">
+                    <img class="team-stadium" src="${stadiumUrl}" alt="${team} stadium" onerror="this.style.display='none'" />
+                    <div class="team-stats">
+                        <p>👥 Total jugadores: <strong>${formatNumber(teamPlayers.length)}</strong></p>
+                        <p>📅 Edad media: <strong>${avgAge}</strong></p>
+                        <p>💰 Valor total: <strong>${formatNumber(totalValue.toFixed(2).replace('.',','))}M</strong></p>
+                        <p>💵 Masa salarial: <strong>${formatNumber(totalSalary.toFixed(2).replace('.',','))}M</strong></p>
+                    </div>
                 </div>
                 <table class="squad-table"><tr><th>Jugador</th><th>Edad</th><th>Atributos</th><th>Experiencia</th></tr>${squadList}</table>`;
             document.getElementById('modal-season-select').addEventListener('change', async function(e) {
@@ -2656,12 +3508,6 @@
                     const teamSelect = document.getElementById('team-select');
                     teamSelect.innerHTML = '<option value="">Todos los equipos</option>';
                     teams.forEach(team => { const opt = document.createElement('option'); opt.value = team; opt.textContent = team; teamSelect.appendChild(opt); });
-                    nationalities = [...new Set(players.map(p => p.Nat.toUpperCase()))].sort();
-                    const nameToCodes = {};
-                    nationalities.forEach(nat => { const name = fullNames[nat.toLowerCase()] || nat; if (!nameToCodes[name]) nameToCodes[name] = []; nameToCodes[name].push(nat); });
-                    const nationalitySelect = document.getElementById('nationality-select');
-                    nationalitySelect.innerHTML = '<option value="">Todos los países</option>';
-                    Object.keys(nameToCodes).sort().forEach(name => { const opt = document.createElement('option'); opt.value = name; opt.textContent = name; opt.setAttribute('data-codes', nameToCodes[name].join(',')); nationalitySelect.appendChild(opt); });
                     document.getElementById('update-date').textContent = `Última actualización: ${seasonDates[season] || FIXED_UPDATE_DATE}`;
                     filterPlayers();
                     document.getElementById('loading').style.display = 'none';
@@ -2684,6 +3530,7 @@
                 else if (season === '30-start') newPlayers = await loadStartSeason('https://www.tusoccermanager.com/h159-playerdbseason30-1-html');
                 else if (OLD_SEASON_DB_URLS[season]) newPlayers = await loadStartSeason(OLD_SEASON_DB_URLS[season]);
 
+                applyTeamValueBonuses(newPlayers);
                 newPlayers.forEach(p => { p.face = assignFace(p); });
 
                 seasonData[season] = newPlayers;
@@ -2711,13 +3558,6 @@
                     const fullNamesLines = fullNamesContent.split('\n');
                     for (const line of fullNamesLines) { const m = line.match(/^(\w+):\s+(.+)$/); if (m) fullNames[m[1].toLowerCase()] = m[2].trim(); }
                 }
-                nationalities = [...new Set(players.map(p => p.Nat.toUpperCase()))].sort();
-                const nameToCodes = {};
-                nationalities.forEach(nat => { const name = fullNames[nat.toLowerCase()] || nat; if (!nameToCodes[name]) nameToCodes[name] = []; nameToCodes[name].push(nat); });
-                const nationalitySelect = document.getElementById('nationality-select');
-                nationalitySelect.innerHTML = '<option value="">Todos los países</option>';
-                Object.keys(nameToCodes).sort().forEach(name => { const opt = document.createElement('option'); opt.value = name; opt.textContent = name; opt.setAttribute('data-codes', nameToCodes[name].join(',')); nationalitySelect.appendChild(opt); });
-
                 if (Object.keys(badges).length === 0) {
                     const badgeResponse = await fetch('https://www.tusoccermanager.com/h63-teambadgesdatabase-html');
                     const badgeText = await badgeResponse.text();
@@ -2776,7 +3616,7 @@
                 card.className = 'card';
                 const badgeUrl = badges[player.team.toLowerCase()] || '';
                 const flagCode = player.Nat.toLowerCase();
-                const flagUrl = flags[flagCode] || '';
+                const flagUrl = flagSvgForNat(player.Nat) || flags[flagCode] || '';
                 const formattedName = formatPlayerName(player.Name);
                 const attributes = {'St':parseInt(player.St)||0,'Tk':parseInt(player.Tk)||0,'Ps':parseInt(player.Ps)||0,'Sh':parseInt(player.Sh)||0};
                 const maxValue = Math.max(...Object.values(attributes));
@@ -2799,7 +3639,7 @@
                     <div class="info-block">
                         <img class="badge" src="${badgeUrl}" alt="${player.team} badge" onerror="this.style.display='none'" />
                         <div>
-                            <h3 title="Ver plantilla" data-team="${player.team}">${player.team}</h3>
+                            <h3 title="${player.team}" data-team="${player.team}">${shortTeamName(player.team)}</h3>
                             <h2>${formattedName}${status}</h2>
                             <p>${player.Age} años</p>
                             <div class="nationality">${flagUrl?`<img src="${flagUrl}" alt="${player.Nat} flag" onerror="this.style.display='none'"/>`:''} ${nationalityName}</div>
@@ -2810,6 +3650,13 @@
                         <div class="attr"><label>DF</label><span class="${highestAttributes.includes('Tk')?'highlight':''}">${player.Tk}</span><div class="experience">${formatNumber(player.TAb)}${tabArrow}</div></div>
                         <div class="attr"><label>MF</label><span class="${highestAttributes.includes('Ps')?'highlight':''}">${player.Ps}</span><div class="experience">${formatNumber(player.PAb)}${pabArrow}</div></div>
                         <div class="attr"><label>FW</label><span class="${highestAttributes.includes('Sh')?'highlight':''}">${player.Sh}</span><div class="experience">${formatNumber(player.SAb)}${sabArrow}</div></div>
+                    </div>
+                    <div class="card-radar" title="Eje de atributos">${radarSVG(player, 118, false)}</div>
+                    <div class="card-actions">
+                        ${favOnly
+                            ? `<button class="card-action-btn danger" data-fav="${player.Name}" type="button" title="Eliminar de favoritos">Eliminar</button>`
+                            : `<button class="card-action-btn ${favorites.has(player.Name)?'active':''}" data-fav="${player.Name}" type="button" title="Favorito">${favorites.has(player.Name)?'★ Favorito':'☆ Favorito'}</button>`}
+                        <button class="card-action-btn ${compareSelection.includes(player.Name)?'compare-active':''}" data-compare="${player.Name}" type="button" title="Añadir al comparador">Comparar</button>
                     </div>`;
                 fragment.appendChild(card);
             });
@@ -2818,6 +3665,29 @@
         }
 
         // Event delegation for card interactions (performance)
+        document.addEventListener('click', function(e) {
+            const favBtn = e.target.closest('[data-fav]');
+            if (favBtn) {
+                const name = favBtn.getAttribute('data-fav');
+                favorites.has(name) ? favorites.delete(name) : favorites.add(name);
+                playSound('fav');
+                saveFavorites(); filterPlayers();
+                return;
+            }
+            const cmpBtn = e.target.closest('[data-compare]');
+            if (cmpBtn) { openComparePicker(cmpBtn.getAttribute('data-compare')); filterPlayers(); return; }
+            const evoBtn = e.target.closest('[data-evo]');
+            if (evoBtn && evolutionState) {
+                renderEvolution(evolutionState.player, evolutionState.history, evoBtn.getAttribute('data-evo'));
+                return;
+            }
+            const simBtn = e.target.closest('[data-similar]');
+            if (simBtn) {
+                const pl = players.find(p => p.Name === simBtn.getAttribute('data-similar'));
+                if (pl) showPlayerStats(pl);
+                return;
+            }
+        });
         document.getElementById('results').addEventListener('click', function(e) {
             const menuIcon = e.target.closest('.card-menu-icon');
             if (menuIcon) {
@@ -2848,7 +3718,6 @@
             const nameQuery = document.getElementById('search').value.toLowerCase();
             if (nameQuery) {
                 document.getElementById('team-select').value = '';
-                document.getElementById('nationality-select').value = '';
                 if (globeSelected.size) clearGlobeSelection();
                 document.getElementById('value-select').value = '';
                 document.getElementById('goals-filter').value = '';
@@ -2870,7 +3739,6 @@
             }
 
             const teamQuery = document.getElementById('team-select').value;
-            const nationalityQuery = document.getElementById('nationality-select').value;
             const valueQuery = document.getElementById('value-select').value;
             const minGoals = parseInt(document.getElementById('goals-filter').value) || 0;
             const minAssists = parseInt(document.getElementById('assists-filter').value) || 0;
@@ -2911,11 +3779,6 @@
                 }
             }
             if (teamQuery) filtered = filtered.filter(p => p.team === teamQuery);
-            if (nationalityQuery) {
-                const selectedOption = document.querySelector(`#nationality-select option[value="${nationalityQuery}"]`);
-                const codes = selectedOption ? selectedOption.getAttribute('data-codes').split(',') : [];
-                if (codes.length) filtered = filtered.filter(p => codes.includes(p.Nat.toUpperCase()));
-            }
             if (globeSelected.size) {
                 const globeCodes = globeCodesForSelection(globeSelected);
                 filtered = filtered.filter(p => globeCodes.has(p.Nat.toLowerCase()));
@@ -2939,16 +3802,148 @@
                     if (valueQuery === '0-10') return v >= 0 && v <= 10;
                     else if (valueQuery === '11-20') return v > 10 && v <= 20;
                     else if (valueQuery === '21-30') return v > 20 && v <= 30;
-                    else if (valueQuery === '>30') return v > 30;
+                    else if (valueQuery === '31-40') return v > 30 && v <= 40;
+                    else if (valueQuery === '>40') return v > 40;
                     return true;
                 });
             }
             if (minGoals > 0) filtered = filtered.filter(p => (parseInt(p.Gls)||0) >= minGoals);
             if (minAssists > 0) filtered = filtered.filter(p => (parseInt(p.Ass)||0) >= minAssists);
+            if (favOnly) filtered = filtered.filter(p => favorites.has(p.Name));
 
-            filtered.sort((a,b) => b.value - a.value || a.Name.localeCompare(b.Name));
+            const sortMode = document.getElementById('sort-select').value;
+            const byName = (a,b) => a.Name.localeCompare(b.Name);
+            if (sortMode === 'attr') filtered.sort((a,b) => mainAttrValue(b) - mainAttrValue(a) || b.value - a.value || byName(a,b));
+            else if (sortMode === 'age-asc') filtered.sort((a,b) => (parseInt(a.Age)||0) - (parseInt(b.Age)||0) || byName(a,b));
+            else if (sortMode === 'age-desc') filtered.sort((a,b) => (parseInt(b.Age)||0) - (parseInt(a.Age)||0) || byName(a,b));
+            else if (sortMode === 'exp') filtered.sort((a,b) => totalExp(b) - totalExp(a) || byName(a,b));
+            else if (sortMode === 'name') filtered.sort(byName);
+            else filtered.sort((a,b) => b.value - a.value || byName(a,b));
             render(filtered);
+            syncUrl();
         }
+
+
+        let urlReady = false;
+        function syncUrl() {
+            if (!urlReady) return;
+            const params = new URLSearchParams();
+            const q = document.getElementById('search').value.trim();
+            if (q) params.set('q', q);
+            const team = document.getElementById('team-select').value;
+            if (team) params.set('equipo', team);
+            const val = document.getElementById('value-select').value;
+            if (val) params.set('valor', val);
+            const pos = ['gk','df','mf','fw'].filter(x => document.getElementById('position-' + x).checked);
+            if (pos.length && !document.getElementById('position-all').checked) params.set('pos', pos.join(','));
+            const sort = document.getElementById('sort-select').value;
+            if (sort !== 'value') params.set('orden', sort);
+            if (favOnly) params.set('favoritos', '1');
+            if (currentSeason !== 'current') params.set('periodo', currentSeason);
+            if (globeSelected.size) params.set('paises', [...globeSelected].join(','));
+            const qs = params.toString();
+            history.replaceState(null, '', qs ? '?' + qs : location.pathname);
+        }
+        function applyUrlParams() {
+            const params = new URLSearchParams(location.search);
+            if (params.get('q')) { document.getElementById('search').value = params.get('q'); document.getElementById('search-clear').style.display = 'block'; }
+            if (params.get('equipo')) document.getElementById('team-select').value = params.get('equipo');
+            if (params.get('valor')) document.getElementById('value-select').value = params.get('valor');
+            if (params.get('pos')) {
+                document.getElementById('position-all').checked = false;
+                params.get('pos').split(',').forEach(x => { const el = document.getElementById('position-' + x); if (el) el.checked = true; });
+            }
+            if (params.get('orden')) document.getElementById('sort-select').value = params.get('orden');
+            if (params.get('favoritos') === '1') { favOnly = true; document.getElementById('fav-toggle').classList.add('active'); document.getElementById('fav-clear').style.display = ''; }
+            if (params.get('paises')) globeSelected = new Set(params.get('paises').split(',').filter(Boolean));
+            urlReady = true;
+        }
+        document.getElementById('sort-select').addEventListener('change', filterPlayers);
+        document.getElementById('fav-toggle').addEventListener('click', function() {
+            favOnly = !favOnly;
+            this.classList.toggle('active', favOnly);
+            document.getElementById('fav-clear').style.display = favOnly ? '' : 'none';
+            filterPlayers();
+        });
+        document.getElementById('fav-clear').addEventListener('click', function() {
+            favorites.clear();
+            saveFavorites();
+            filterPlayers();
+        });
+        document.getElementById('compare-open').addEventListener('click', function() {
+            if (compareSelection.length === 2) { playSound('compare'); showCompare(); }
+            else if (compareSelection.length === 1) openComparePicker(compareSelection[0]);
+            else {
+                this.firstChild.textContent = 'Elige un jugador';
+                setTimeout(() => { this.firstChild.textContent = 'Comparar'; updateCompareButton(); }, 1600);
+            }
+        });
+        document.getElementById('compare-clear').addEventListener('click', function(e) {
+            e.stopPropagation();
+            compareSelection = [];
+            compareBase = null;
+            updateCompareButton();
+            playSound('close');
+            filterPlayers();
+        });
+        document.getElementById('share-link').addEventListener('click', async function() {
+            syncUrl();
+            try { await navigator.clipboard.writeText(location.href); this.textContent = '¡Enlace copiado!'; }
+            catch (e) { this.textContent = location.href; }
+            setTimeout(() => { this.textContent = 'Copiar enlace'; }, 2000);
+        });
+
+
+        /* Búsquedas recientes (guardadas en el navegador del usuario) */
+        function getRecentSearches() {
+            try { return JSON.parse(localStorage.getItem('tsm-busquedas') || '[]'); } catch (e) { return []; }
+        }
+        function saveRecentSearch(term) {
+            term = (term || '').trim();
+            if (term.length < 2) return;
+            const list = [term, ...getRecentSearches().filter(t => t.toLowerCase() !== term.toLowerCase())].slice(0, 8);
+            localStorage.setItem('tsm-busquedas', JSON.stringify(list));
+        }
+        function renderRecentSearches() {
+            const box = document.getElementById('recent-list');
+            const list = getRecentSearches();
+            document.getElementById('recent-clear').style.display = list.length ? '' : 'none';
+            box.innerHTML = list.length
+                ? list.map(t => `<button class="recent-item" data-recent="${t.replace(/"/g, '&quot;')}" type="button">↺ ${t}</button>`).join('')
+                : '<div class="recent-empty">Todavía no hay búsquedas recientes.</div>';
+        }
+        document.getElementById('recent-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            renderRecentSearches();
+            document.getElementById('recent-popover').classList.toggle('open');
+        });
+        document.getElementById('recent-popover').addEventListener('click', function(e) {
+            const item = e.target.closest('[data-recent]');
+            if (item) {
+                const term = item.getAttribute('data-recent');
+                document.getElementById('search').value = term;
+                document.getElementById('search-clear').style.display = 'block';
+                this.classList.remove('open');
+                saveRecentSearch(term);
+                filterPlayers();
+            }
+        });
+        document.getElementById('recent-clear').addEventListener('click', function() {
+            localStorage.removeItem('tsm-busquedas');
+            renderRecentSearches();
+        });
+        document.addEventListener('click', function(e) {
+            const pop = document.getElementById('recent-popover');
+            if (pop.classList.contains('open') && !e.target.closest('#recent-popover') && !e.target.closest('#recent-btn')) {
+                pop.classList.remove('open');
+            }
+        });
+        document.getElementById('search').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') saveRecentSearch(this.value);
+        });
+        document.getElementById('search').addEventListener('blur', function() {
+            saveRecentSearch(this.value);
+        });
 
         document.getElementById('search').addEventListener('input', function() {
             document.getElementById('search-clear').style.display = this.value ? 'block' : 'none';
@@ -2963,11 +3958,6 @@
             document.getElementById('search').value = ''; document.getElementById('search-clear').style.display = 'none';
             scheduleFilter();
         });
-        document.getElementById('nationality-select').addEventListener('change', function() {
-            document.getElementById('search').value = ''; document.getElementById('search-clear').style.display = 'none';
-            clearGlobeSelection();
-            scheduleFilter();
-        });
         document.getElementById('value-select').addEventListener('change', function() {
             document.getElementById('search').value = ''; document.getElementById('search-clear').style.display = 'none';
             scheduleFilter();
@@ -2975,7 +3965,6 @@
         document.getElementById('goals-filter').addEventListener('input', scheduleFilter);
         document.getElementById('assists-filter').addEventListener('input', scheduleFilter);
         document.getElementById('reset-team').addEventListener('click', ()=>{ document.getElementById('team-select').value=''; scheduleFilter(); });
-        document.getElementById('reset-nationality').addEventListener('click', ()=>{ document.getElementById('nationality-select').value=''; clearGlobeSelection(); scheduleFilter(); });
         document.getElementById('reset-value').addEventListener('click', ()=>{ document.getElementById('value-select').value=''; scheduleFilter(); });
 
         document.getElementById('back-to-top').addEventListener('click', ()=> window.scrollTo({top:0,behavior:'smooth'}));
@@ -2989,9 +3978,9 @@
         const darkToggle = document.getElementById('darkModeToggle');
         function updateDarkModeUI() {
             if (document.body.classList.contains('dark')) {
-                darkToggle.textContent = 'Modo claro';
+                darkToggle.textContent = 'Tema TSM';
             } else {
-                darkToggle.textContent = 'Modo oscuro';
+                darkToggle.textContent = 'Tema noche';
             }
         }
         darkToggle.addEventListener('click', () => {
@@ -3123,10 +4112,225 @@
             });
             return counts;
         }
+        /* Banderas SVG propias y simplificadas (sin imágenes externas):
+           diseños geométricos básicos dibujados por código para que todos
+           los países de la lista y todas las nacionalidades tengan bandera. */
+        const FLAG_COLORS = { k:'#161616', w:'#ffffff', r:'#d21034', R:'#8a1538', o:'#f77f00',
+            y:'#ffd100', g:'#007a3d', G:'#046a38', b:'#0057b8', B:'#00247d', s:'#74acdf',
+            t:'#00a9ce', n:'#8a1538', p:'#ef3340', m:'#7b2d26', e:'#009b77', a:'#f4c430',
+            c:'#00b2a9', d:'#003da5', i:'#009246', j:'#ce2b37', l:'#78be20', u:'#6cace4' };
+        const FLAG_SPECS = {
+            AFG:'v:krg', ALB:'o:r k', DEU:'h:kry', AGO:'h:rk', ATA:'o:b w', SAU:'o:G w',
+            DZA:'v:gw|*r', ARG:'h:sws|oy', ARM:'h:rbo', AUS:'c:B b|*w', AUT:'h:rwr',
+            AZE:'h:brg|*w', BHS:'t:k tyt', BGD:'o:g r', BHR:'vw:w2r3', BLZ:'hw:b1r1b4r1b1',
+            BEN:'l:g yr', BTN:'d:oy', BLR:'hw:r2g1', MMR:'h:ygr|*w', BOL:'h:ryg',
+            BIH:'t:y bbb', BWA:'hw:s3w1k2w1s3', BRA:'o:g y', BRN:'d:yk', BGR:'h:wgr',
+            BFA:'h:rg|*y', BDI:'s:w rg', BEL:'v:kyr', KHM:'hw:b1r2b1', CMR:'v:gry|*y',
+            CAN:'vw:r1w2r1|*r', QAT:'vw:w2R3', TCD:'v:byr', CZE:'t:b wr', CHL:'c:b wr|*w',
+            CHN:'c:r rrr|*y', CYP:'o:w o', COL:'hw:y2br', COG:'d:gr|/y', PRK:'hw:b1w1r3w1b1',
+            KOR:'o:w r', CRI:'hw:bwr2wb', CIV:'v:owg', HRV:'h:rwb', CUB:'t:r bwbwb|*w',
+            DNK:'n:r w', TLS:'t:k rrr', ECU:'hw:y2br', EGY:'h:r w k', SLV:'h:bwb',
+            ARE:'l:r g w k', ERI:'t:r g b', SCT:'s:b w', SVK:'h:wbr', SVN:'h:wbr',
+            ESP:'hw:r1y2r1', USA:'c:B rwrwrwr', EST:'h:bk w', SWZ:'hw:b1y1r2y1b1',
+            ETH:'h:ygr|og', PHL:'t:w br|*y', FIN:'n:w b', FJI:'c:B sss', FRA:'v:bwr',
+            GAB:'h:gyb', WLS:'h:wg|*r', GMB:'hw:r1w1b2w1g1', GEO:'x:w r', GHA:'h:ryg|*k',
+            GRC:'c:b bwbwbwbwb', GRL:'h:wr|ow', GTM:'v:sws', GIN:'v:ryg', GNQ:'t:b gw r',
+            GNB:'l:r yg|*k', GUY:'t:k ggg', HTI:'h:br', HND:'h:twt|*t', HUN:'h:r w g',
+            IND:'h:owg|ob', IDN:'h:rw', ENG:'x:w r', IRQ:'h:r w k', IRL:'v:gwo',
+            NIR:'x:w r|*r', IRN:'h:g w r', ISL:'n:b w r', FLK:'c:B bbb', SLB:'d:bg|/y',
+            ISR:'hw:b1w3b1|*b', ITA:'v:g w r', JAM:'s:y gk', JPN:'o:w r', JOR:'t:r k w g',
+            KAZ:'o:t y', KEN:'h:k r g', KGZ:'o:r y', KOS:'o:b y', KWT:'t:k g w r',
+            LAO:'hw:r1b2r1|ow', LSO:'h:b w g', LVA:'hw:m2w1m2', LBR:'c:B rwrwrwr|*w',
+            LBY:'hw:r1k2g1|*w', LTU:'h:ygr', LUX:'h:r w s', LBN:'hw:r1w2r1|og',
+            MKD:'o:r y', MDG:'l:w r g', MYS:'c:B rwrwrwr|*y', MWI:'h:k r g|*r',
+            MLI:'v:gyr', MAR:'o:r g', MRT:'hw:r1G3r1|*y', MDA:'v:byr', MNG:'v:rbr|*y',
+            MNE:'o:r y', MOZ:'t:r gky', MEX:'v:g w r', NAM:'d:bg|/r', NPL:'o:b r',
+            NIC:'h:bwb', NGA:'v:g w g', 'X-NorthernCyprus':'hw:w2r1w2r1w2', NOR:'n:r w b',
+            NCL:'h:brg|oy', NZL:'c:B bbb|*r', NER:'h:owg|oo', OMN:'l:r w r g',
+            PAK:'vw:w1G3|*w', PSE:'t:r k w g', PAN:'q:w r b w', PNG:'d:rk|*y',
+            PRY:'h:r w b', NLD:'h:r w b', PER:'v:r w r', POL:'h:w r', PRT:'vw:g2r3|oy',
+            PRI:'t:b rwrwr|*w', COD:'d:s s|/r', CAF:'h:b w g y r', DOM:'x:w br',
+            RWA:'hw:s2yg|oy', ROU:'v:byr', RUS:'h:wbr', SEN:'v:gyr|*g', SRB:'h:r b w',
+            SLE:'h:g w b', SYR:'h:g w k|*r', SOM:'o:s w', 'X-Somaliland':'h:g w r|*k',
+            LKA:'vw:g1o1m4', ZAF:'d:B r|/g', SDN:'t:g r w k', SSD:'t:b k r g|*y',
+            SWE:'n:b y', CHE:'x:r w', SUR:'hw:g2w1r2w1g2|*y', ESH:'t:r k w g',
+            THA:'hw:r1w1b2w1r1', TWN:'c:d rrr|*w', TZA:'d:gb|/k', TJK:'hw:r2w1g2|*y',
+            ATF:'c:B bbb', TGO:'c:r gygyg|*w', TTO:'d:r r|/k', TKM:'o:G w', TUR:'o:r w',
+            TUN:'o:r w', UKR:'h:by', UGA:'h:k y r k y r', URY:'c:w rwrwrwr|oy',
+            UZB:'h:s w g', VUT:'t:k r g', VEN:'h:ybr|*w', VNM:'o:r y', YEM:'h:r w k',
+            DJI:'t:w s g|*r', ZMB:'o:g o', ZWE:'t:k gy r k r y g|*r'
+        };
+        /* Banderas complejas dibujadas a mano en SVG propio (simplificadas pero reconocibles) */
+        const FLAG_CUSTOM = {
+            NOR: '<rect width="60" height="40" fill="#ba0c2f"/><rect x="14" width="12" height="40" fill="#fff"/><rect y="14" width="60" height="12" fill="#fff"/><rect x="17" width="6" height="40" fill="#00205b"/><rect y="17" width="60" height="6" fill="#00205b"/>',
+            ISL: '<rect width="60" height="40" fill="#02529c"/><rect x="14" width="12" height="40" fill="#fff"/><rect y="14" width="60" height="12" fill="#fff"/><rect x="17" width="6" height="40" fill="#dc1e35"/><rect y="17" width="60" height="6" fill="#dc1e35"/>',
+            FIN: '<rect width="60" height="40" fill="#fff"/><rect x="16" width="10" height="40" fill="#002f6c"/><rect y="15" width="60" height="10" fill="#002f6c"/>',
+            SWE: '<rect width="60" height="40" fill="#006aa7"/><rect x="16" width="9" height="40" fill="#fecc00"/><rect y="15.5" width="60" height="9" fill="#fecc00"/>',
+            DNK: '<rect width="60" height="40" fill="#c8102e"/><rect x="16" width="8" height="40" fill="#fff"/><rect y="16" width="60" height="8" fill="#fff"/>',
+            GBR: '<rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><rect x="24" width="12" height="40" fill="#fff"/><rect y="14" width="60" height="12" fill="#fff"/><rect x="26.5" width="7" height="40" fill="#c8102e"/><rect y="16.5" width="60" height="7" fill="#c8102e"/>',
+            FRO: '<rect width="60" height="40" fill="#fff"/><rect x="14" width="12" height="40" fill="#005eb8"/><rect y="14" width="60" height="12" fill="#005eb8"/><rect x="17" width="6" height="40" fill="#ef3340"/><rect y="17" width="60" height="6" fill="#ef3340"/>',
+            ALA: '<rect width="60" height="40" fill="#005293"/><rect x="14" width="12" height="40" fill="#ffce00"/><rect y="14" width="60" height="12" fill="#ffce00"/><rect x="17" width="6" height="40" fill="#d21034"/><rect y="17" width="60" height="6" fill="#d21034"/>',
+            BRA: '<rect width="60" height="40" fill="#009739"/><polygon points="30,4 54,20 30,36 6,20" fill="#fedD00"/><circle cx="30" cy="20" r="10.5" fill="#012169"/><path d="M20.5 15.5Q31 22 40.5 24.5L39.5 27Q30 24.5 19.8 18Z" fill="#fff"/><circle cx="26" cy="24" r="0.8" fill="#fff"/><circle cx="31" cy="27" r="0.8" fill="#fff"/><circle cx="35" cy="22" r="0.8" fill="#fff"/><circle cx="29" cy="18" r="0.8" fill="#fff"/><circle cx="34" cy="26" r="0.8" fill="#fff"/>',
+            URY: '<rect x="0" y="0.0" width="60" height="4.9" fill="#fff"/><rect x="0" y="4.4" width="60" height="4.9" fill="#0038a8"/><rect x="0" y="8.9" width="60" height="4.9" fill="#fff"/><rect x="0" y="13.3" width="60" height="4.9" fill="#0038a8"/><rect x="0" y="17.8" width="60" height="4.9" fill="#fff"/><rect x="0" y="22.2" width="60" height="4.9" fill="#0038a8"/><rect x="0" y="26.7" width="60" height="4.9" fill="#fff"/><rect x="0" y="31.1" width="60" height="4.9" fill="#0038a8"/><rect x="0" y="35.6" width="60" height="4.9" fill="#fff"/><rect width="24" height="17.8" fill="#fff"/><path d="M12 8.9L19.0 8.9" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L18.5 11.6" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L16.9 13.8" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L14.7 15.4" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L12.0 15.9" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L9.3 15.4" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L7.1 13.8" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L5.5 11.6" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L5.0 8.9" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L5.5 6.2" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L7.1 4.0" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L9.3 2.4" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L12.0 1.9" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L14.7 2.4" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L16.9 4.0" stroke="#fcd116" stroke-width="1.4"/><path d="M12 8.9L18.5 6.2" stroke="#fcd116" stroke-width="1.4"/><circle cx="12" cy="8.9" r="3.4" fill="#fcd116" stroke="#7b3f00" stroke-width=".5"/>',
+            USA: '<rect x="0" y="0.0" width="60" height="3.6" fill="#b22234"/><rect x="0" y="3.1" width="60" height="3.6" fill="#fff"/><rect x="0" y="6.2" width="60" height="3.6" fill="#b22234"/><rect x="0" y="9.2" width="60" height="3.6" fill="#fff"/><rect x="0" y="12.3" width="60" height="3.6" fill="#b22234"/><rect x="0" y="15.4" width="60" height="3.6" fill="#fff"/><rect x="0" y="18.5" width="60" height="3.6" fill="#b22234"/><rect x="0" y="21.5" width="60" height="3.6" fill="#fff"/><rect x="0" y="24.6" width="60" height="3.6" fill="#b22234"/><rect x="0" y="27.7" width="60" height="3.6" fill="#fff"/><rect x="0" y="30.8" width="60" height="3.6" fill="#b22234"/><rect x="0" y="33.8" width="60" height="3.6" fill="#fff"/><rect x="0" y="36.9" width="60" height="3.6" fill="#b22234"/><rect width="26" height="21.5" fill="#3c3b6e"/><circle cx="3.0" cy="3.4" r="1.05" fill="#fff"/><circle cx="7.4" cy="3.4" r="1.05" fill="#fff"/><circle cx="11.8" cy="3.4" r="1.05" fill="#fff"/><circle cx="16.200000000000003" cy="3.4" r="1.05" fill="#fff"/><circle cx="20.6" cy="3.4" r="1.05" fill="#fff"/><circle cx="25.0" cy="3.4" r="1.05" fill="#fff"/><circle cx="3.0" cy="7.6" r="1.05" fill="#fff"/><circle cx="7.4" cy="7.6" r="1.05" fill="#fff"/><circle cx="11.8" cy="7.6" r="1.05" fill="#fff"/><circle cx="16.200000000000003" cy="7.6" r="1.05" fill="#fff"/><circle cx="20.6" cy="7.6" r="1.05" fill="#fff"/><circle cx="25.0" cy="7.6" r="1.05" fill="#fff"/><circle cx="3.0" cy="11.8" r="1.05" fill="#fff"/><circle cx="7.4" cy="11.8" r="1.05" fill="#fff"/><circle cx="11.8" cy="11.8" r="1.05" fill="#fff"/><circle cx="16.200000000000003" cy="11.8" r="1.05" fill="#fff"/><circle cx="20.6" cy="11.8" r="1.05" fill="#fff"/><circle cx="25.0" cy="11.8" r="1.05" fill="#fff"/><circle cx="3.0" cy="16.0" r="1.05" fill="#fff"/><circle cx="7.4" cy="16.0" r="1.05" fill="#fff"/><circle cx="11.8" cy="16.0" r="1.05" fill="#fff"/><circle cx="16.200000000000003" cy="16.0" r="1.05" fill="#fff"/><circle cx="20.6" cy="16.0" r="1.05" fill="#fff"/><circle cx="25.0" cy="16.0" r="1.05" fill="#fff"/><circle cx="3.0" cy="20.2" r="1.05" fill="#fff"/><circle cx="7.4" cy="20.2" r="1.05" fill="#fff"/><circle cx="11.8" cy="20.2" r="1.05" fill="#fff"/><circle cx="16.200000000000003" cy="20.2" r="1.05" fill="#fff"/><circle cx="20.6" cy="20.2" r="1.05" fill="#fff"/><circle cx="25.0" cy="20.2" r="1.05" fill="#fff"/>',
+            AUS: '<rect width="60" height="40" fill="#00247d"/><rect x="0" y="0" width="30" height="20" fill="#00247d"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect x="12.0" y="0" width="6.0" height="20" fill="#fff"/><rect x="0" y="6.8" width="30" height="6.4" fill="#fff"/><rect x="13.2" y="0" width="3.6" height="20" fill="#c8102e"/><rect x="0" y="8.0" width="30" height="4.0" fill="#c8102e"/><polygon points="15.0,26.5 16.1,29.5 19.3,29.6 16.8,31.6 17.6,34.6 15.0,32.9 12.4,34.6 13.2,31.6 10.7,29.6 13.9,29.5" fill="#fff"/><circle cx="46" cy="8" r="1.7" fill="#fff"/><circle cx="52" cy="15" r="1.7" fill="#fff"/><circle cx="43" cy="18" r="1.7" fill="#fff"/><circle cx="49" cy="27" r="1.7" fill="#fff"/><circle cx="46" cy="34" r="1.7" fill="#fff"/>',
+            NZL: '<rect width="60" height="40" fill="#00247d"/><rect x="0" y="0" width="30" height="20" fill="#00247d"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect x="12.0" y="0" width="6.0" height="20" fill="#fff"/><rect x="0" y="6.8" width="30" height="6.4" fill="#fff"/><rect x="13.2" y="0" width="3.6" height="20" fill="#c8102e"/><rect x="0" y="8.0" width="30" height="4.0" fill="#c8102e"/><circle cx="45" cy="9" r="2.1" fill="#cc142b"/><circle cx="50" cy="16" r="2.1" fill="#cc142b"/><circle cx="44" cy="22" r="2.1" fill="#cc142b"/><circle cx="48" cy="30" r="2.1" fill="#cc142b"/>',
+            FJI: '<rect width="60" height="40" fill="#68bfe5"/><rect x="0" y="0" width="30" height="20" fill="#00247d"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect x="12.0" y="0" width="6.0" height="20" fill="#fff"/><rect x="0" y="6.8" width="30" height="6.4" fill="#fff"/><rect x="13.2" y="0" width="3.6" height="20" fill="#c8102e"/><rect x="0" y="8.0" width="30" height="4.0" fill="#c8102e"/><rect x="40" y="11" width="13" height="18" fill="#fff" stroke="#c8102e"/><path d="M40 17h13M46.5 11v18" stroke="#c8102e" stroke-width="2"/>',
+            FLK: '<rect width="60" height="40" fill="#00247d"/><rect x="0" y="0" width="30" height="20" fill="#00247d"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="3.6"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.4"/><rect x="12.0" y="0" width="6.0" height="20" fill="#fff"/><rect x="0" y="6.8" width="30" height="6.4" fill="#fff"/><rect x="13.2" y="0" width="3.6" height="20" fill="#c8102e"/><rect x="0" y="8.0" width="30" height="4.0" fill="#c8102e"/><circle cx="46" cy="20" r="8" fill="#fff"/><path d="M40 24q6-8 12 0q-6 3-12 0" fill="#68bfe5"/>',
+            GRC: '<rect x="0" y="0.0" width="60" height="4.9" fill="#0d5eaf"/><rect x="0" y="4.4" width="60" height="4.9" fill="#fff"/><rect x="0" y="8.9" width="60" height="4.9" fill="#0d5eaf"/><rect x="0" y="13.3" width="60" height="4.9" fill="#fff"/><rect x="0" y="17.8" width="60" height="4.9" fill="#0d5eaf"/><rect x="0" y="22.2" width="60" height="4.9" fill="#fff"/><rect x="0" y="26.7" width="60" height="4.9" fill="#0d5eaf"/><rect x="0" y="31.1" width="60" height="4.9" fill="#fff"/><rect x="0" y="35.6" width="60" height="4.9" fill="#0d5eaf"/><rect width="22.2" height="22.2" fill="#0d5eaf"/><rect x="8.9" width="4.4" height="22.2" fill="#fff"/><rect y="8.9" width="22.2" height="4.4" fill="#fff"/>',
+            CHL: '<rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#d52b1e"/><rect width="20" height="20" fill="#0039a6"/><polygon points="10.0,5.4 11.1,8.4 14.4,8.6 11.8,10.6 12.7,13.7 10.0,11.9 7.3,13.7 8.2,10.6 5.6,8.6 8.9,8.4" fill="#fff"/>',
+            CUB: '<rect x="0" y="0.0" width="60" height="8.5" fill="#002a8f"/><rect x="0" y="8.0" width="60" height="8.5" fill="#fff"/><rect x="0" y="16.0" width="60" height="8.5" fill="#002a8f"/><rect x="0" y="24.0" width="60" height="8.5" fill="#fff"/><rect x="0" y="32.0" width="60" height="8.5" fill="#002a8f"/><polygon points="0,0 24,20 0,40" fill="#cf142b"/><polygon points="8.0,16.4 8.9,18.8 11.4,18.9 9.4,20.5 10.1,22.9 8.0,21.5 5.9,22.9 6.6,20.5 4.6,18.9 7.1,18.8" fill="#fff"/>',
+            PRI: '<rect x="0" y="0.0" width="60" height="8.5" fill="#ed0000"/><rect x="0" y="8.0" width="60" height="8.5" fill="#fff"/><rect x="0" y="16.0" width="60" height="8.5" fill="#ed0000"/><rect x="0" y="24.0" width="60" height="8.5" fill="#fff"/><rect x="0" y="32.0" width="60" height="8.5" fill="#ed0000"/><polygon points="0,0 24,20 0,40" fill="#0050f0"/><polygon points="8.0,16.4 8.9,18.8 11.4,18.9 9.4,20.5 10.1,22.9 8.0,21.5 5.9,22.9 6.6,20.5 4.6,18.9 7.1,18.8" fill="#fff"/>',
+            PHL: '<rect width="60" height="20" fill="#0038a8"/><rect y="20" width="60" height="20" fill="#ce1126"/><polygon points="0,0 26,20 0,40" fill="#fff"/><circle cx="9" cy="20" r="3.2" fill="#fcd116"/><circle cx="3" cy="4" r="1.4" fill="#fcd116"/><circle cx="3" cy="36" r="1.4" fill="#fcd116"/><circle cx="22" cy="20" r="1.4" fill="#fcd116"/>',
+            MEX: '<rect x="0.0" y="0" width="20.5" height="40" fill="#006847"/><rect x="20.0" y="0" width="20.5" height="40" fill="#fff"/><rect x="40.0" y="0" width="20.5" height="40" fill="#ce1126"/><circle cx="30" cy="20" r="5" fill="#8a6d3b"/><path d="M25 23q5-7 10 0q-5 2-10 0" fill="#006847"/>',
+            ARG: '<rect x="0" y="0.0" width="60" height="13.8" fill="#74acdf"/><rect x="0" y="13.3" width="60" height="13.8" fill="#fff"/><rect x="0" y="26.7" width="60" height="13.8" fill="#74acdf"/><circle cx="30" cy="20" r="4.4" fill="#f6b40e" stroke="#853805" stroke-width=".6"/><path d="M30 20L37.0 20.0" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L36.5 22.7" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L34.9 24.9" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L32.7 26.5" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L30.0 27.0" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L27.3 26.5" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L25.1 24.9" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L23.5 22.7" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L23.0 20.0" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L23.5 17.3" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L25.1 15.1" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L27.3 13.5" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L30.0 13.0" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L32.7 13.5" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L34.9 15.1" stroke="#f6b40e" stroke-width="1.2"/><path d="M30 20L36.5 17.3" stroke="#f6b40e" stroke-width="1.2"/>',
+            ESP: '<rect x="0" y="0.0" width="60" height="10.5" fill="#aa151b"/><rect x="0" y="10.0" width="60" height="20.5" fill="#f1bf00"/><rect x="0" y="30.0" width="60" height="10.5" fill="#aa151b"/><rect x="13" y="14" width="7" height="11" fill="#aa151b" stroke="#f1bf00"/><rect x="15" y="16" width="3" height="5" fill="#f1bf00"/>',
+            PRT: '<rect width="24" height="40" fill="#046a38"/><rect x="24" width="36" height="40" fill="#da291c"/><circle cx="24" cy="20" r="8" fill="#ffe900"/><rect x="20" y="14" width="8" height="12" fill="#da291c" stroke="#fff"/>',
+            CAN: '<rect x="0.0" y="0" width="15.5" height="40" fill="#d80621"/><rect x="15.0" y="0" width="30.5" height="40" fill="#fff"/><rect x="45.0" y="0" width="15.5" height="40" fill="#d80621"/><path d="M30 9l2 5 4-2-1.5 4.5L39 15l-3.5 3.5 3 1-4.5 1.5.8 4.5h-9.6l.8-4.5L21.5 19.5l3-1L21 15l4.5 1.5L24 12l4 2Z" fill="#d80621"/><rect x="29" y="25" width="2" height="6" fill="#d80621"/>',
+            KOR: '<rect width="60" height="40" fill="#fff"/><path d="M30 10a10 10 0 0 1 0 20a5 5 0 0 1 0-10a5 5 0 0 0 0-10" fill="#cd2e3a"/><path d="M30 30a10 10 0 0 1 0-20a5 5 0 0 1 0 10a5 5 0 0 0 0 10" fill="#0047a0"/>',
+            TUR: '<rect width="60" height="40" fill="#e30a17"/><circle cx="24" cy="20" r="10" fill="#fff"/><circle cx="27.8" cy="20" r="8.2" fill="#e30a17"/><polygon points="39.0,15.0 40.2,18.3 43.8,18.5 41.0,20.6 41.9,24.0 39.0,22.1 36.1,24.0 37.0,20.6 34.2,18.5 37.8,18.3" fill="#fff"/>',
+            PAK: '<rect width="15" height="40" fill="#fff"/><rect x="15" width="45" height="40" fill="#01411c"/><circle cx="36" cy="20" r="9" fill="#fff"/><circle cx="39.4" cy="20" r="7.4" fill="#01411c"/><polygon points="45.0,9.6 45.8,11.8 48.2,11.9 46.4,13.4 47.0,15.8 45.0,14.4 43.0,15.8 43.6,13.4 41.8,11.9 44.2,11.8" fill="#fff"/>',
+            MYS: '<rect x="0" y="0.0" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="2.9" width="60" height="3.4" fill="#fff"/><rect x="0" y="5.7" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="8.6" width="60" height="3.4" fill="#fff"/><rect x="0" y="11.4" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="14.3" width="60" height="3.4" fill="#fff"/><rect x="0" y="17.1" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="20.0" width="60" height="3.4" fill="#fff"/><rect x="0" y="22.9" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="25.7" width="60" height="3.4" fill="#fff"/><rect x="0" y="28.6" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="31.4" width="60" height="3.4" fill="#fff"/><rect x="0" y="34.3" width="60" height="3.4" fill="#cc0001"/><rect x="0" y="37.1" width="60" height="3.4" fill="#fff"/><rect width="30" height="20" fill="#010066"/><circle cx="12" cy="10" r="6.5" fill="#fc0"/><circle cx="14.5" cy="10" r="5.3" fill="#010066"/><polygon points="22.0,6.0 23.0,8.6 25.8,8.8 23.6,10.5 24.4,13.2 22.0,11.7 19.6,13.2 20.4,10.5 18.2,8.8 21.0,8.6" fill="#fc0"/>',
+            LBR: '<rect x="0" y="0.0" width="60" height="4.1" fill="#bf0a30"/><rect x="0" y="3.6" width="60" height="4.1" fill="#fff"/><rect x="0" y="7.3" width="60" height="4.1" fill="#bf0a30"/><rect x="0" y="10.9" width="60" height="4.1" fill="#fff"/><rect x="0" y="14.5" width="60" height="4.1" fill="#bf0a30"/><rect x="0" y="18.2" width="60" height="4.1" fill="#fff"/><rect x="0" y="21.8" width="60" height="4.1" fill="#bf0a30"/><rect x="0" y="25.5" width="60" height="4.1" fill="#fff"/><rect x="0" y="29.1" width="60" height="4.1" fill="#bf0a30"/><rect x="0" y="32.7" width="60" height="4.1" fill="#fff"/><rect x="0" y="36.4" width="60" height="4.1" fill="#bf0a30"/><rect width="24" height="21.8" fill="#002868"/><polygon points="12.0,6.3 13.1,9.3 16.4,9.5 13.8,11.5 14.7,14.6 12.0,12.8 9.3,14.6 10.2,11.5 7.6,9.5 10.9,9.3" fill="#fff"/>',
+            TWN: '<rect width="60" height="40" fill="#fe0000"/><rect width="30" height="20" fill="#000095"/><circle cx="15" cy="10" r="5.5" fill="#fff"/><circle cx="15" cy="10" r="3.4" fill="#000095"/>',
+            CHN: '<rect width="60" height="40" fill="#de2910"/><polygon points="12.0,4.5 13.4,8.1 17.2,8.3 14.2,10.7 15.2,14.4 12.0,12.3 8.8,14.4 9.8,10.7 6.8,8.3 10.6,8.1" fill="#ffde00"/><circle cx="22" cy="4" r="1.8" fill="#ffde00"/><circle cx="25" cy="9" r="1.8" fill="#ffde00"/><circle cx="25" cy="15" r="1.8" fill="#ffde00"/><circle cx="22" cy="19" r="1.8" fill="#ffde00"/>',
+            VNM: '<rect width="60" height="40" fill="#da251d"/><polygon points="30.0,11.0 32.2,16.9 38.6,17.2 33.6,21.2 35.3,27.3 30.0,23.8 24.7,27.3 26.4,21.2 21.4,17.2 27.8,16.9" fill="#ff0"/>',
+            MAR: '<rect width="60" height="40" fill="#c1272d"/><path d="M30 11l2.7 8.3h8.7l-7 5.1 2.7 8.3-7.1-5.1-7.1 5.1 2.7-8.3-7-5.1h8.7Z" fill="none" stroke="#006233" stroke-width="1.8"/>',
+            ISR: '<rect x="0" y="0.0" width="60" height="8.5" fill="#0038b8"/><rect x="0" y="8.0" width="60" height="24.5" fill="#fff"/><rect x="0" y="32.0" width="60" height="8.5" fill="#0038b8"/><path d="M30 12l7 12H23Z M30 28l-7-12h14Z" fill="none" stroke="#0038b8" stroke-width="1.8"/>',
+            CHE: '<rect width="60" height="40" fill="#da291c"/><rect x="25" y="8" width="10" height="24" fill="#fff"/><rect x="18" y="15" width="24" height="10" fill="#fff"/>',
+            GEO: '<rect width="60" height="40" fill="#fff"/><rect x="26" width="8" height="40" fill="#ff0000"/><rect y="16" width="60" height="8" fill="#ff0000"/><path d="M10 8h6M13 5v6" stroke="#ff0000" stroke-width="2"/><path d="M44 8h6M47 5v6" stroke="#ff0000" stroke-width="2"/><path d="M10 32h6M13 29v6" stroke="#ff0000" stroke-width="2"/><path d="M44 32h6M47 29v6" stroke="#ff0000" stroke-width="2"/>',
+            MKD: '<rect width="60" height="40" fill="#d20000"/><path d="M30 20L64 20" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L54 37" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L30 44" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L6 37" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L-4 20" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L6 3" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L30 -4" stroke="#ffe600" stroke-width="3.4"/><path d="M30 20L54 3" stroke="#ffe600" stroke-width="3.4"/><circle cx="30" cy="20" r="6" fill="#ffe600"/>',
+            KAZ: '<rect width="60" height="40" fill="#00afca"/><rect width="9" height="40" fill="#fec50c"/><circle cx="34" cy="15" r="5" fill="#fec50c"/><path d="M22 29q12-8 24 0q-12 4-24 0" fill="#fec50c"/>',
+            LKA: '<rect width="60" height="40" fill="#8d153a"/><rect width="9" height="40" fill="#00534e"/><rect x="9" width="9" height="40" fill="#eb7400"/><rect x="21" y="4" width="35" height="32" fill="none" stroke="#ffbe29" stroke-width="2.4"/><circle cx="38" cy="20" r="7" fill="#ffbe29"/>',
+            ZAF: '<rect width="60" height="20" fill="#e03c31"/><rect y="20" width="60" height="20" fill="#001489"/><path d="M0 0L24 20L0 40L0 29L13 20L0 11Z" fill="#007749"/><path d="M13 20H60" stroke="#007749" stroke-width="8"/><path d="M0 3L19 20L0 37" fill="none" stroke="#fff" stroke-width="3"/><polygon points="0,7 14,20 0,33" fill="#000"/><polygon points="0,10 10,20 0,30" fill="#ffb612"/>',
+            JAM: '<rect width="60" height="40" fill="#009b3a"/><polygon points="0,40 60,40 30,20" fill="#009b3a"/><polygon points="0,0 30,20 0,40" fill="#000"/><polygon points="60,0 60,40 30,20" fill="#000"/><path d="M0 0L60 40M60 0L0 40" stroke="#fed100" stroke-width="5"/>',
+            BDI: '<rect width="60" height="40" fill="#ce1126"/><polygon points="0,0 30,20 0,40" fill="#1eb53a"/><polygon points="60,0 60,40 30,20" fill="#1eb53a"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="5"/><circle cx="30" cy="20" r="7" fill="#fff"/><circle cx="30" cy="16" r="1.5" fill="#ce1126"/><circle cx="26.5" cy="22" r="1.5" fill="#ce1126"/><circle cx="33.5" cy="22" r="1.5" fill="#ce1126"/>',
+            HRV: '<rect x="0" y="0.0" width="60" height="13.8" fill="#ff0000"/><rect x="0" y="13.3" width="60" height="13.8" fill="#fff"/><rect x="0" y="26.7" width="60" height="13.8" fill="#171796"/><rect x="25" y="13" width="10" height="14" fill="#ff0000" stroke="#171796"/><rect x="25.0" y="13.0" width="2.5" height="3.5" fill="#fff"/><rect x="30.0" y="13.0" width="2.5" height="3.5" fill="#fff"/><rect x="25.0" y="16.5" width="2.5" height="3.5" fill="#fff"/><rect x="30.0" y="16.5" width="2.5" height="3.5" fill="#fff"/><rect x="25.0" y="20.0" width="2.5" height="3.5" fill="#fff"/><rect x="30.0" y="20.0" width="2.5" height="3.5" fill="#fff"/><rect x="25.0" y="23.5" width="2.5" height="3.5" fill="#fff"/><rect x="30.0" y="23.5" width="2.5" height="3.5" fill="#fff"/>',
+            SVK: '<rect x="0" y="0.0" width="60" height="13.8" fill="#fff"/><rect x="0" y="13.3" width="60" height="13.8" fill="#0b4ea2"/><rect x="0" y="26.7" width="60" height="13.8" fill="#ee1c25"/><rect x="10" y="13" width="9" height="14" fill="#ee1c25" stroke="#fff"/><path d="M14.5 15v9M11.5 18h6M12.5 21h4" stroke="#fff" stroke-width="1.8"/>',
+            SVN: '<rect x="0" y="0.0" width="60" height="13.8" fill="#fff"/><rect x="0" y="13.3" width="60" height="13.8" fill="#005da4"/><rect x="0" y="26.7" width="60" height="13.8" fill="#ed1c24"/><rect x="10" y="8" width="9" height="13" fill="#005da4" stroke="#fff"/><polygon points="10,21 14.5,12 19,21" fill="#fff"/>',
+            SRB: '<rect x="0" y="0.0" width="60" height="13.8" fill="#c6363c"/><rect x="0" y="13.3" width="60" height="13.8" fill="#0c4076"/><rect x="0" y="26.7" width="60" height="13.8" fill="#fff"/><rect x="17" y="13" width="9" height="14" fill="#c6363c" stroke="#f5c518"/><circle cx="21.5" cy="20" r="3" fill="#fff"/>',
+            MNE: '<rect width="60" height="40" fill="#c40308"/><rect x="3" y="3" width="54" height="34" fill="none" stroke="#d3ae3b" stroke-width="2.4"/><circle cx="30" cy="20" r="8" fill="none" stroke="#d3ae3b" stroke-width="2.4"/><circle cx="30" cy="20" r="3.4" fill="#d3ae3b"/>',
+            ALB: '<rect width="60" height="40" fill="#e41e20"/><path d="M30 8l4 7 8-4-3 8 7 3-8 3 3 7-8-4-3 6-3-6-8 4 3-7-8-3 7-3-3-8 8 4Z" fill="#000"/>',
+            WLS: '<rect width="60" height="20" fill="#fff"/><rect y="20" width="60" height="20" fill="#00ad36"/><path d="M18 24q8-13 20-8l6-4-2 8q4 7-4 10l5 4-9 1-3 5-3-6q-10 1-13-6l-6 2 4-6Z" fill="#d21034"/>',
+            ENG: '<rect width="60" height="40" fill="#fff"/><rect x="25" width="10" height="40" fill="#ce1124"/><rect y="15" width="60" height="10" fill="#ce1124"/>',
+            SCT: '<rect width="60" height="40" fill="#0065bf"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/>',
+            NIR: '<rect width="60" height="40" fill="#fff"/><rect x="25" width="10" height="40" fill="#ce1124"/><rect y="15" width="60" height="10" fill="#ce1124"/><circle cx="30" cy="20" r="7" fill="#fff"/><polygon points="30.0,15.0 31.2,18.3 34.8,18.5 32.0,20.6 32.9,24.0 30.0,22.1 27.1,24.0 28.0,20.6 25.2,18.5 28.8,18.3" fill="#ce1124"/>',
+            IND: '<rect x="0" y="0.0" width="60" height="13.8" fill="#ff9933"/><rect x="0" y="13.3" width="60" height="13.8" fill="#fff"/><rect x="0" y="26.7" width="60" height="13.8" fill="#138808"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.6"/><path d="M30 20L35.0 20.0" stroke="#000080" stroke-width=".7"/><path d="M30 20L34.3 22.5" stroke="#000080" stroke-width=".7"/><path d="M30 20L32.5 24.3" stroke="#000080" stroke-width=".7"/><path d="M30 20L30.0 25.0" stroke="#000080" stroke-width=".7"/><path d="M30 20L27.5 24.3" stroke="#000080" stroke-width=".7"/><path d="M30 20L25.7 22.5" stroke="#000080" stroke-width=".7"/><path d="M30 20L25.0 20.0" stroke="#000080" stroke-width=".7"/><path d="M30 20L25.7 17.5" stroke="#000080" stroke-width=".7"/><path d="M30 20L27.5 15.7" stroke="#000080" stroke-width=".7"/><path d="M30 20L30.0 15.0" stroke="#000080" stroke-width=".7"/><path d="M30 20L32.5 15.7" stroke="#000080" stroke-width=".7"/><path d="M30 20L34.3 17.5" stroke="#000080" stroke-width=".7"/>',
+            NPL: '<path d="M8 3h34L25 17h22L8 38Z" fill="#dc143c" stroke="#003893" stroke-width="2.4"/><circle cx="19" cy="12" r="3.4" fill="#fff"/><polygon points="18,24 20,29 25,29 21,32 22.5,37 18,34 13.5,37 15,32 11,29 16,29" fill="#fff"/>',
+            BTN: '<rect width="60" height="40" fill="#ff4e12"/><polygon points="0,40 60,0 60,40" fill="#ffd520"/><path d="M20 24q10-12 22-6l4-4-1 8q3 6-5 8l4 4-9-1-4 5-3-6q-8 0-11-5l-5 1 4-4Z" fill="#fff"/>',
+            KHM: '<rect x="0" y="0.0" width="60" height="10.5" fill="#032ea1"/><rect x="0" y="10.0" width="60" height="20.5" fill="#e00025"/><rect x="0" y="30.0" width="60" height="10.5" fill="#032ea1"/><rect x="22" y="17" width="16" height="8" fill="#fff"/><polygon points="25,17 27,12 29,17 31,11 33,17 35,12 37,17" fill="#fff"/>',
+            LAO: '<rect x="0" y="0.0" width="60" height="10.5" fill="#ce1126"/><rect x="0" y="10.0" width="60" height="20.5" fill="#002868"/><rect x="0" y="30.0" width="60" height="10.5" fill="#ce1126"/><circle cx="30" cy="20" r="6.5" fill="#fff"/>',
+            MMR: '<rect x="0" y="0.0" width="60" height="13.8" fill="#fecb00"/><rect x="0" y="13.3" width="60" height="13.8" fill="#34b233"/><rect x="0" y="26.7" width="60" height="13.8" fill="#ea2839"/><polygon points="30.0,12.0 32.0,17.3 37.6,17.5 33.2,21.0 34.7,26.5 30.0,23.4 25.3,26.5 26.8,21.0 22.4,17.5 28.0,17.3" fill="#fff"/>',
+            TLS: '<rect width="60" height="40" fill="#da291c"/><polygon points="0,0 34,20 0,40" fill="#ffc72c"/><polygon points="0,0 24,20 0,40" fill="#000"/><polygon points="8.0,16.6 8.8,18.8 11.2,18.9 9.4,20.4 10.0,22.8 8.0,21.4 6.0,22.8 6.6,20.4 4.8,18.9 7.2,18.8" fill="#fff"/>',
+            PNG: '<polygon points="0,0 60,0 0,40" fill="#000"/><polygon points="60,0 60,40 0,40" fill="#ce1126"/><circle cx="14" cy="10" r="1.8" fill="#fff"/><circle cx="20" cy="17" r="1.8" fill="#fff"/><circle cx="14" cy="24" r="1.8" fill="#fff"/><circle cx="24" cy="27" r="1.8" fill="#fff"/><path d="M38 25q8-12 16-8q-3 8-10 10l5 5-9-2-4 5-1-7q-6 0-8-4Z" fill="#fcd116"/>',
+            GUY: '<rect width="60" height="40" fill="#009e49"/><polygon points="0,0 42,20 0,40" fill="#fff"/><polygon points="0,3 36,20 0,37" fill="#fcd116"/><polygon points="0,8 24,20 0,32" fill="#000"/><polygon points="0,11 19,20 0,29" fill="#ce1126"/>',
+            SUR: '<rect x="0" y="0.0" width="60" height="10.5" fill="#377e3f"/><rect x="0" y="10.0" width="60" height="5.5" fill="#fff"/><rect x="0" y="15.0" width="60" height="10.5" fill="#b40a2d"/><rect x="0" y="25.0" width="60" height="5.5" fill="#fff"/><rect x="0" y="30.0" width="60" height="10.5" fill="#377e3f"/><polygon points="30.0,14.0 31.5,18.0 35.7,18.1 32.4,20.8 33.5,24.9 30.0,22.5 26.5,24.9 27.6,20.8 24.3,18.1 28.5,18.0" fill="#ecc81d"/>',
+            HTI: '<rect width="30" height="40" fill="#00209f"/><rect x="30" width="30" height="40" fill="#d21034"/><rect x="22" y="13" width="16" height="14" fill="#fff"/>',
+            DOM: '<rect width="60" height="40" fill="#fff"/><rect width="26" height="16" fill="#002d62"/><rect x="34" width="26" height="16" fill="#ce1126"/><rect y="24" width="26" height="16" fill="#ce1126"/><rect x="34" y="24" width="26" height="16" fill="#002d62"/><rect x="25" y="15" width="10" height="10" fill="#fff" stroke="#888"/>',
+            CRI: '<rect x="0" y="0.0" width="60" height="7.2" fill="#002b7f"/><rect x="0" y="6.7" width="60" height="7.2" fill="#fff"/><rect x="0" y="13.3" width="60" height="13.8" fill="#ce1126"/><rect x="0" y="26.7" width="60" height="7.2" fill="#fff"/><rect x="0" y="33.3" width="60" height="7.2" fill="#002b7f"/><circle cx="22" cy="20" r="4.6" fill="#fff" stroke="#888"/>',
+            ECU: '<rect x="0" y="0.0" width="60" height="20.5" fill="#ffdd00"/><rect x="0" y="20.0" width="60" height="10.5" fill="#034ea2"/><rect x="0" y="30.0" width="60" height="10.5" fill="#ed1c24"/><circle cx="30" cy="20" r="6" fill="#8a6d3b"/><path d="M24 17q6-6 12 0q-6 3-12 0" fill="#034ea2"/>',
+            VEN: '<rect x="0" y="0.0" width="60" height="13.8" fill="#fcd116"/><rect x="0" y="13.3" width="60" height="13.8" fill="#00247d"/><rect x="0" y="26.7" width="60" height="13.8" fill="#cf142b"/><circle cx="20" cy="20" r="1.5" fill="#fff"/><circle cx="25" cy="17.5" r="1.5" fill="#fff"/><circle cx="30" cy="16.8" r="1.5" fill="#fff"/><circle cx="35" cy="17.5" r="1.5" fill="#fff"/><circle cx="40" cy="20" r="1.5" fill="#fff"/>',
+            BOL: '<rect x="0" y="0.0" width="60" height="13.8" fill="#d52b1e"/><rect x="0" y="13.3" width="60" height="13.8" fill="#f9e300"/><rect x="0" y="26.7" width="60" height="13.8" fill="#007934"/><circle cx="30" cy="20" r="5" fill="#8a6d3b"/>',
+            PRY: '<rect x="0" y="0.0" width="60" height="13.8" fill="#d52b1e"/><rect x="0" y="13.3" width="60" height="13.8" fill="#fff"/><rect x="0" y="26.7" width="60" height="13.8" fill="#0038a8"/><circle cx="30" cy="20" r="5.4" fill="none" stroke="#009b3a" stroke-width="1.6"/><polygon points="30.0,17.0 30.7,19.0 32.9,19.1 31.2,20.4 31.8,22.4 30.0,21.3 28.2,22.4 28.8,20.4 27.1,19.1 29.3,19.0" fill="#fcd116"/>',
+            PER: '<rect x="0.0" y="0" width="20.5" height="40" fill="#d91023"/><rect x="20.0" y="0" width="20.5" height="40" fill="#fff"/><rect x="40.0" y="0" width="20.5" height="40" fill="#d91023"/><rect x="26" y="14" width="8" height="12" fill="#8a6d3b"/>',
+            COL: '<rect x="0" y="0.0" width="60" height="20.5" fill="#fcd116"/><rect x="0" y="20.0" width="60" height="10.5" fill="#003893"/><rect x="0" y="30.0" width="60" height="10.5" fill="#ce1126"/>',
+            CYP: '<rect width="60" height="40" fill="#fff"/><path d="M18 12l14-4 9 6-4 5 5 6-10 2-5 7-4-7-9-2 6-6Z" fill="#d57800"/><path d="M18 30q12 5 24 0" stroke="#4e7a3a" stroke-width="2" fill="none"/>',
+            KOS: '<rect width="60" height="40" fill="#244aa5"/><path d="M22 10l13-3 8 8-5 9-11 6-8-7Z" fill="#d0a650"/><circle cx="18" cy="7" r="1.5" fill="#fff"/><circle cx="25" cy="5.5" r="1.5" fill="#fff"/><circle cx="32" cy="5.5" r="1.5" fill="#fff"/><circle cx="39" cy="7" r="1.5" fill="#fff"/><circle cx="45" cy="10" r="1.5" fill="#fff"/>',
+            MNG: '<rect x="0.0" y="0" width="20.5" height="40" fill="#c4272f"/><rect x="20.0" y="0" width="20.5" height="40" fill="#0066b3"/><rect x="40.0" y="0" width="20.5" height="40" fill="#c4272f"/><circle cx="10" cy="13" r="3.4" fill="#f9cf02"/><rect x="7" y="19" width="6" height="9" fill="#f9cf02"/>',
+            TKM: '<rect width="60" height="40" fill="#00843d"/><rect x="8" width="10" height="40" fill="#7b2d26"/><circle cx="36" cy="14" r="6" fill="#fff"/><circle cx="38.3" cy="14" r="4.9" fill="#00843d"/><circle cx="47" cy="8" r="1.5" fill="#fff"/><circle cx="51" cy="13" r="1.5" fill="#fff"/><circle cx="47" cy="19" r="1.5" fill="#fff"/>',
+            UZB: '<rect x="0" y="0.0" width="60" height="13.8" fill="#0099b5"/><rect x="0" y="13.3" width="60" height="13.8" fill="#fff"/><rect x="0" y="26.7" width="60" height="13.8" fill="#1eb53a"/><rect y="12.4" width="60" height="1.6" fill="#ce1126"/><rect y="26" width="60" height="1.6" fill="#ce1126"/><circle cx="11" cy="6.5" r="4" fill="#fff"/><circle cx="12.5" cy="6.5" r="3.3" fill="#0099b5"/>',
+            KGZ: '<rect width="60" height="40" fill="#e8112d"/><circle cx="30" cy="20" r="8" fill="#ffef00"/><path d="M30 20L43.0 20.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L42.4 24.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L40.5 27.6" stroke="#ffef00" stroke-width="2"/><path d="M30 20L37.6 30.5" stroke="#ffef00" stroke-width="2"/><path d="M30 20L34.0 32.4" stroke="#ffef00" stroke-width="2"/><path d="M30 20L30.0 33.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L26.0 32.4" stroke="#ffef00" stroke-width="2"/><path d="M30 20L22.4 30.5" stroke="#ffef00" stroke-width="2"/><path d="M30 20L19.5 27.6" stroke="#ffef00" stroke-width="2"/><path d="M30 20L17.6 24.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L17.0 20.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L17.6 16.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L19.5 12.4" stroke="#ffef00" stroke-width="2"/><path d="M30 20L22.4 9.5" stroke="#ffef00" stroke-width="2"/><path d="M30 20L26.0 7.6" stroke="#ffef00" stroke-width="2"/><path d="M30 20L30.0 7.0" stroke="#ffef00" stroke-width="2"/><path d="M30 20L34.0 7.6" stroke="#ffef00" stroke-width="2"/><path d="M30 20L37.6 9.5" stroke="#ffef00" stroke-width="2"/><path d="M30 20L40.5 12.4" stroke="#ffef00" stroke-width="2"/><path d="M30 20L42.4 16.0" stroke="#ffef00" stroke-width="2"/><path d="M24 16q6 5 12 0M24 24q6-5 12 0" stroke="#e8112d" stroke-width="1.6" fill="none"/>'
+        };
+
+        const flagSvgCache = {};
+        function flagSvgUrl(key) {
+            if (flagSvgCache[key]) return flagSvgCache[key];
+            if (FLAG_CUSTOM[key]) {
+                const customSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">${FLAG_CUSTOM[key]}</svg>`;
+                return flagSvgCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(customSvg);
+            }
+            const spec = FLAG_SPECS[key] || 'h:b w r';
+            const [base, overlay] = spec.split('|');
+            const [type, colorsRaw] = base.split(':');
+            const tokens = (colorsRaw || '').trim().split(/\s+/).filter(Boolean);
+            const col = ch => FLAG_COLORS[ch] || '#888';
+            const W = 60, H = 40;
+            let body = '';
+            const stripes = (vertical) => {
+                const parts = [];
+                tokens.join('').replace(/([a-zA-Z])(\d*)/g, (m, ch, w) => { parts.push([ch, parseInt(w) || 1]); return ''; });
+                const total = parts.reduce((a, p) => a + p[1], 0);
+                let pos = 0;
+                parts.forEach(([ch, w]) => {
+                    const size = (vertical ? W : H) * w / total;
+                    body += vertical
+                        ? `<rect x="${pos}" y="0" width="${size + 0.5}" height="${H}" fill="${col(ch)}"/>`
+                        : `<rect x="0" y="${pos}" width="${W}" height="${size + 0.5}" fill="${col(ch)}"/>`;
+                    pos += size;
+                });
+            };
+            if (type === 'h' || type === 'hw') stripes(false);
+            else if (type === 'v' || type === 'vw') stripes(true);
+            else if (type === 'n') { // cruz nórdica
+                const bg = col(tokens[0][0]), cross = col(tokens[1][0]);
+                body = `<rect width="${W}" height="${H}" fill="${bg}"/>`;
+                if (tokens[1][1]) body += `<rect x="15" width="12" height="${H}" fill="${col(tokens[1][1])}"/><rect y="14" width="${W}" height="12" fill="${col(tokens[1][1])}"/>`;
+                body += `<rect x="18" width="6" height="${H}" fill="${cross}"/><rect y="17" width="${W}" height="6" fill="${cross}"/>`;
+            } else if (type === 'x') { // cruz centrada
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[0][0])}"/><rect x="26" width="8" height="${H}" fill="${col(tokens[1][0])}"/><rect y="16" width="${W}" height="8" fill="${col(tokens[1][0])}"/>`;
+            } else if (type === 's') { // aspa
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[1][0])}"/><path d="M0 0L60 40M60 0L0 40" stroke="${col(tokens[0][0])}" stroke-width="7"/>`;
+                if (tokens[1][1]) body += `<path d="M30 0L0 20L30 40Z" fill="${col(tokens[1][0])}"/><path d="M30 0L60 20L30 40Z" fill="${col(tokens[1][1])}"/>`;
+            } else if (type === 'd') { // diagonal
+                body = `<rect width="${W}" height="${H}" fill="${col(tokens[0][0])}"/><path d="M0 40L60 0L60 40Z" fill="${col(tokens[0][1] || tokens[0][0])}"/>`;
+            } else if (type === 't') { // triángulo al asta + franjas
+                const tri = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                stripes(false);
+                tokens.splice(0, tokens.length, ...saved);
+                body += `<path d="M0 0L26 20L0 40Z" fill="${col(tri)}"/>`;
+            } else if (type === 'c') { // cantón + franjas
+                const canton = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                stripes(false);
+                tokens.splice(0, tokens.length, ...saved);
+                body += `<rect width="28" height="21" fill="${col(canton)}"/>`;
+            } else if (type === 'l') { // franja vertical izquierda + franjas derechas
+                const left = tokens[0][0];
+                const rest = tokens.slice(1);
+                const saved = tokens.splice(0, tokens.length, ...rest);
+                body = `<rect width="${W}" height="${H}" fill="${col(left)}"/>`;
+                const parts = rest.join('').split('');
+                parts.forEach((ch, i) => {
+                    body += `<rect x="20" y="${H * i / parts.length}" width="40" height="${H / parts.length + 0.5}" fill="${col(ch)}"/>`;
+                });
+                tokens.splice(0, tokens.length, ...saved);
+            } else if (type === 'q') { // cuartos
+                const cs = tokens.join('').split('');
+                body = `<rect width="30" height="20" fill="${col(cs[0])}"/><rect x="30" width="30" height="20" fill="${col(cs[1])}"/><rect y="20" width="30" height="20" fill="${col(cs[2])}"/><rect x="30" y="20" width="30" height="20" fill="${col(cs[3])}"/>`;
+            } else if (type === 'o') { // fondo + disco
+                const cs = tokens.join('').split('');
+                body = `<rect width="${W}" height="${H}" fill="${col(cs[0])}"/><circle cx="30" cy="20" r="10" fill="${col(cs[1] || 'w')}"/>`;
+            } else {
+                body = `<rect width="${W}" height="${H}" fill="#888"/>`;
+            }
+            if (overlay) {
+                if (overlay[0] === '*') body += `<path d="M30 12l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6-4.1-3.9 5.6-.7Z" fill="${col(overlay[1])}"/>`;
+                else if (overlay[0] === 'o') body += `<circle cx="30" cy="20" r="7" fill="${col(overlay[1])}"/>`;
+                else if (overlay[0] === '/') body += `<path d="M0 40L60 0" stroke="${col(overlay[1])}" stroke-width="7"/>`;
+            }
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40">${body}</svg>`;
+            return flagSvgCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+        function flagSvgForNat(nat) {
+            const key = ESMS_TO_GLOBE[(nat || '').toLowerCase()];
+            return key ? flagSvgUrl(key) : '';
+        }
+
         function globeFlagUrl(key) {
-            const codes = GLOBE_TO_CODES[key] || [];
-            for (const code of codes) if (flags[code]) return flags[code];
-            return '';
+            return flagSvgUrl(key);
         }
 
         const globeState = {
@@ -3153,6 +4357,16 @@
                     let sx = 0, sy = 0, n = 0;
                     c.p.forEach(poly => poly[0].forEach(([lon, lat]) => { sx += lon; sy += lat; n++; }));
                     c.center = c.pt || (n ? [sx / n, sy / n] : [0, 0]);
+                    const cla = c.center[1] * Math.PI / 180, clo = c.center[0] * Math.PI / 180;
+                    c.centerVec = [Math.cos(cla) * Math.sin(clo), Math.sin(cla), Math.cos(cla) * Math.cos(clo)];
+                    let minDot = 1;
+                    c.vec.forEach(poly => poly.forEach(ring => ring.forEach(v => {
+                        const d = v[0]*c.centerVec[0] + v[1]*c.centerVec[1] + v[2]*c.centerVec[2];
+                        if (d < minDot) minDot = d;
+                    })));
+                    // Si el centro rotado queda por detrás de este umbral, el país
+                    // entero está en la cara oculta y se puede saltar al dibujar.
+                    c.zMin = minDot <= 0 ? -1 : -Math.sqrt(Math.max(0, 1 - minDot * minDot));
                 });
                 globeState.failed = false;
             } catch (e) {
@@ -3175,6 +4389,7 @@
             globeState.pending = new Set(globeSelected);
             globeState.counts = globePlayerCounts();
             document.getElementById('globe-modal').classList.add('open');
+            playSound('open');
             document.getElementById('globe-list-search').value = '';
             renderGlobeChips();
             renderGlobeList();
@@ -3199,7 +4414,12 @@
             if (globeState.pending.has(key)) globeState.pending.delete(key);
             else globeState.pending.add(key);
             renderGlobeChips();
-            renderGlobeList();
+            const item = document.querySelector('#globe-list .globe-list-item[data-key="' + key + '"]');
+            if (item) {
+                item.classList.toggle('selected', globeState.pending.has(key));
+                const check = item.querySelector('.globe-check');
+                if (check) check.textContent = globeState.pending.has(key) ? '✓' : '';
+            }
             drawGlobe();
             showGlobeHover(key);
         }
@@ -3248,6 +4468,7 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'globe-list-item' + (globeState.pending.has(it.key) ? ' selected' : '');
+                btn.dataset.key = it.key;
                 const check = document.createElement('span');
                 check.className = 'globe-check';
                 check.textContent = globeState.pending.has(it.key) ? '✓' : '';
@@ -3278,10 +4499,29 @@
         function resizeGlobeCanvas() {
             const canvas = document.getElementById('globe-canvas');
             const size = canvas.clientWidth || 320;
-            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.round(size * dpr);
             canvas.height = Math.round(size * dpr);
         }
+
+        const GRATICULE = (() => {
+            const lines = [];
+            const vec = (lon, lat) => {
+                const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+            };
+            for (let lon = -180; lon < 180; lon += 20) {
+                const line = [];
+                for (let lat = -90; lat <= 90; lat += 3) line.push(vec(lon, lat));
+                lines.push(line);
+            }
+            for (let lat = -60; lat <= 60; lat += 20) {
+                const line = [];
+                for (let lon = -180; lon <= 180; lon += 3) line.push(vec(lon, lat));
+                lines.push(line);
+            }
+            return lines;
+        })();
 
         function drawGlobe() {
             const canvas = document.getElementById('globe-canvas');
@@ -3325,31 +4565,21 @@
             ctx.arc(cx, cy, R, 0, Math.PI * 2);
             ctx.clip();
 
-            // Retícula
+            // Retícula (vectores precalculados)
             ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(26,54,93,0.16)';
             ctx.lineWidth = Math.max(1, W / 500);
-            for (let lon = -180; lon < 180; lon += 20) {
+            GRATICULE.forEach(line => {
                 ctx.beginPath();
                 let started = false;
-                for (let lat = -90; lat <= 90; lat += 3) {
-                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
-                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
-                    else started = false;
-                }
+                line.forEach(v => {
+                    const r = rotate(v);
+                    if (r[2] > 0) {
+                        const x = cx + R * r[0], y = cy - R * r[1];
+                        if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
+                    } else started = false;
+                });
                 ctx.stroke();
-            }
-            for (let lat = -60; lat <= 60; lat += 20) {
-                ctx.beginPath();
-                let started = false;
-                for (let lon = -180; lon <= 180; lon += 3) {
-                    const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                    const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
-                    if (p[2] > 0) { if (!started) { ctx.moveTo(p[0], p[1]); started = true; } else ctx.lineTo(p[0], p[1]); }
-                    else started = false;
-                }
-                ctx.stroke();
-            }
+            });
 
             // Países: recorte de cada anillo contra el hemisferio visible (z>=0)
             if (globeState.data) {
@@ -3358,6 +4588,7 @@
                 const fillSelected = '#f59e0b';
                 const stroke = dark ? 'rgba(10,20,35,0.65)' : 'rgba(255,255,255,0.85)';
                 globeState.data.forEach(country => {
+                    if (country.centerVec && rotate(country.centerVec)[2] < country.zMin) return;
                     const selected = globeState.pending.has(country.i);
                     const has = (globeState.counts[country.i] || 0) > 0;
                     ctx.fillStyle = selected ? fillSelected : (has ? fillPlayers : fillEmpty);
@@ -3513,10 +4744,10 @@
             document.getElementById('globe-apply').addEventListener('click', () => {
                 globeSelected = new Set(globeState.pending);
                 updateGlobeBadge();
-                document.getElementById('nationality-select').value = '';
                 document.getElementById('search').value = '';
                 document.getElementById('search-clear').style.display = 'none';
                 closeGlobe();
+                playSound('apply');
                 scheduleFilter();
             });
             document.getElementById('globe-list-search').addEventListener('input', renderGlobeList);
@@ -3540,6 +4771,9 @@
             canvas.addEventListener('pointermove', e => {
                 if (!pointers.has(e.pointerId)) {
                     if (e.pointerType === 'mouse') {
+                        const now = performance.now();
+                        if (now - (globeState.lastPick || 0) < 60) return;
+                        globeState.lastPick = now;
                         const key = globePick(e.clientX, e.clientY);
                         if (key !== globeState.hoverKey) {
                             globeState.hoverKey = key;
@@ -3591,8 +4825,21 @@
         })();
 
 
-        updateMobileNote();
-        loadData(currentSeason);
+        (async function initFromUrl() {
+            const params = new URLSearchParams(location.search);
+            const periodo = params.get('periodo');
+            if (periodo && document.querySelector('#season-select option[value="' + periodo + '"]')) {
+                currentSeason = periodo;
+                document.getElementById('season-select').value = periodo;
+            }
+            await loadData(currentSeason);
+            applyUrlParams();
+            if (typeof renderGlobeChips === 'function') renderGlobeChips();
+            filterPlayers();
+            // Precargar el mapa del globo en reposo para que abrirlo no cuelgue
+            if (window.requestIdleCallback) requestIdleCallback(() => loadGlobeData(), { timeout: 4000 });
+            else setTimeout(() => loadGlobeData(), 2000);
+        })();
     </script>
 </body>
 </html>
