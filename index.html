@@ -3535,6 +3535,7 @@
 
                 seasonData[season] = newPlayers;
                 seasonDates[season] = lastUpdateDate;
+                if (silent) return; // carga solo para el pop-up: no tocar la portada
                 players = newPlayers;
 
                 teams = [...new Set(players.map(p => p.team))].sort();
