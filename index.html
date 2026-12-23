@@ -1412,10 +1412,14 @@
             display: inline-block;
             background-color: #e74c3c; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; margin-left: 5px; cursor: pointer; position: relative;
         }
-        .status-tag:hover::after {
-            content: attr(title); position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%); background: #333; color: white; padding: 5px 10px; border-radius: 4px; font-size: 12px; white-space: nowrap; z-index: 10;
+        #status-tooltip {
+            position: fixed; left: 0; top: 0; z-index: 3000; pointer-events: none;
+            background: #1e293b; color: #fff; padding: 6px 10px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.14);
+            opacity: 0; visibility: hidden; transition: opacity 0.12s ease;
         }
-        body.dark .status-tag:hover::after { background: #555; }
+        #status-tooltip.visible { opacity: 1; visibility: visible; }
         table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
         th, td { padding: 8px; text-align: center; border-bottom: 1px solid #ddd; }
         body.dark th, body.dark td { border-bottom-color: #444; }
@@ -1809,7 +1813,11 @@
         .evo-tabs { display:flex; gap:8px; justify-content:center; margin:8px 0 2px; }
         .evo-tab { background:var(--fm-bg-2); color:var(--fm-muted); border:1px solid var(--fm-border); border-radius:999px; padding:5px 16px; font-weight:800; font-family:inherit; cursor:pointer; }
         .evo-tab.active { color:var(--fm-green); border-color:var(--fm-green); background:rgba(0,229,138,.12); }
-        .history-badge { width:18px; height:18px; object-fit:contain; vertical-align:-4px; margin-right:6px; }
+        .history-table th.history-team-col,
+        .history-table td.history-team-cell { text-align:left; padding-left:12px; }
+        .history-team { display:inline-flex; align-items:center; gap:8px; }
+        .history-badge-wrap { width:20px; height:20px; flex:0 0 20px; display:inline-flex; align-items:center; justify-content:center; }
+        .history-badge { width:100%; height:100%; object-fit:contain; display:block; margin:0; }
         /* Globo ancho: globo a la izquierda, controles a la derecha */
         .globe-content { width:min(96vw, 980px); }
         .globe-layout { display:grid; grid-template-columns:minmax(300px, 520px) 1fr; gap:18px; align-items:start; }
@@ -2934,7 +2942,7 @@
                 }
                 let historyHtml = '<div class="history-section-title">Historial</div>';
                 historyHtml += '<table class="history-table">';
-                historyHtml += '<tr><th>Temporada</th><th>Equipo</th><th>PJ</th>';
+                historyHtml += '<tr><th>Temporada</th><th class="history-team-col">Equipo</th><th>PJ</th>';
                 historyHtml += isGK ? '<th>GE</th>' : '<th>Gls</th>';
                 historyHtml += '<th>Asi</th><th>MVP</th></tr>';
 
@@ -2943,7 +2951,7 @@
                 for (const h of rows) {
                     const seasonIsGK = h.positions && h.positions.includes('GK');
                     const hBadge = badges[h.team.toLowerCase()] || '';
-                    historyHtml += `<tr><td>${h.season}</td><td>${hBadge ? `<img class="history-badge" src="${hBadge}" alt="" onerror="this.style.display='none'" />` : ''}${h.team}</td><td>${formatNumber(h.gam)}</td>`;
+                    historyHtml += `<tr><td>${h.season}</td><td class="history-team-cell"><span class="history-team"><span class="history-badge-wrap">${hBadge ? `<img class="history-badge" src="${hBadge}" alt="" onerror="this.style.visibility='hidden'" />` : ''}</span><span>${h.team}</span></span></td><td>${formatNumber(h.gam)}</td>`;
                     if (seasonIsGK) {
                         historyHtml += `<td>${formatNumber(h.con)}</td>`;
                         totalCon += parseInt(h.con) || 0;
@@ -3232,10 +3240,10 @@
                 const flagUrl = flagSvgForNat(p.Nat) || flags[flagCode] || '';
                 const inj = parseInt(p.Inj)||0, sus = parseInt(p.Sus)||0;
                 let status = '';
-                if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
-                if (sus > 0) status += `<span class="status-tag" title="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
+                if (inj > 0) status += `<span class="status-tag" data-tooltip="Lesionado por ${inj} ${inj===1?'partido':'partidos'}" aria-label="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
+                if (sus > 0) status += `<span class="status-tag" data-tooltip="Sancionado por ${sus} ${sus===1?'partido':'partidos'}" aria-label="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
                 const loanOwner = season === 'current' ? loans[p.Name.toLowerCase()] : '';
-                if (loanOwner) status += `<span class="status-tag loan-tag" title="Cedido por ${loanOwner}">CED</span>`;
+                if (loanOwner) status += `<span class="status-tag loan-tag" data-tooltip="Cedido por ${loanOwner}" aria-label="Cedido por ${loanOwner}">CED</span>`;
                 const attributes = {'St':parseInt(p.St)||0,'Tk':parseInt(p.Tk)||0,'Ps':parseInt(p.Ps)||0,'Sh':parseInt(p.Sh)||0};
                 const maxValue = Math.max(...Object.values(attributes));
                 const highestAttributes = Object.keys(attributes).filter(attr => attributes[attr] === maxValue);
@@ -3657,8 +3665,8 @@
                 const sabArrow = parseInt(player.SAb) >= 900 ? '<span title="A punto de subir" style="color:green;font-size:14px;margin-left:2px;">↑</span>' : '';
                 const inj = parseInt(player.Inj)||0, sus = parseInt(player.Sus)||0;
                 let status = '';
-                if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
-                if (sus > 0) status += `<span class="status-tag" title="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
+                if (inj > 0) status += `<span class="status-tag" data-tooltip="Lesionado por ${inj} ${inj===1?'partido':'partidos'}" aria-label="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
+                if (sus > 0) status += `<span class="status-tag" data-tooltip="Sancionado por ${sus} ${sus===1?'partido':'partidos'}" aria-label="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
                 const loanOwner = currentSeason === 'current' ? loans[player.Name.toLowerCase()] : '';
                 const loanBadge = loanOwner ? `<div class="loan-badge" title="Cedido por ${loanOwner}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 3.5L14 6l-2.5 2.5M14 6H5.5M4.5 12.5L2 10l2.5-2.5M2 10h8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cedido por ${loanOwner}</div>` : '';
 
@@ -4380,22 +4388,54 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const json = await res.json();
                 globeState.data = json.countries || [];
-                // Precalcular vectores 3D y centros para dibujo y clics
+                // Precalcular vectores 3D planos (Float32Array), centros y bounding boxes
                 globeState.data.forEach(c => {
-                    c.vec = c.p.map(poly => poly.map(ring => ring.map(([lon, lat]) => {
-                        const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                        return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
-                    })));
+                    const flatRings = [];
+                    const pBbox = [];
+                    let cMinLon = Infinity, cMaxLon = -Infinity, cMinLat = Infinity, cMaxLat = -Infinity;
                     let sx = 0, sy = 0, n = 0;
-                    c.p.forEach(poly => poly[0].forEach(([lon, lat]) => { sx += lon; sy += lat; n++; }));
+                    c.p.forEach(poly => {
+                        let pMinLon = Infinity, pMaxLon = -Infinity, pMinLat = Infinity, pMaxLat = -Infinity;
+                        poly.forEach((ring, rIdx) => {
+                            const arr = new Float32Array(ring.length * 3);
+                            for (let i = 0; i < ring.length; i++) {
+                                const lon = ring[i][0], lat = ring[i][1];
+                                const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
+                                const cosLa = Math.cos(la);
+                                arr[i * 3] = cosLa * Math.sin(lo);
+                                arr[i * 3 + 1] = Math.sin(la);
+                                arr[i * 3 + 2] = cosLa * Math.cos(lo);
+                                if (rIdx === 0) {
+                                    sx += lon; sy += lat; n++;
+                                    if (lon < pMinLon) pMinLon = lon;
+                                    if (lon > pMaxLon) pMaxLon = lon;
+                                    if (lat < pMinLat) pMinLat = lat;
+                                    if (lat > pMaxLat) pMaxLat = lat;
+                                }
+                            }
+                            flatRings.push(arr);
+                        });
+                        pBbox.push([pMinLon, pMaxLon, pMinLat, pMaxLat]);
+                        if (pMinLon < cMinLon) cMinLon = pMinLon;
+                        if (pMaxLon > cMaxLon) cMaxLon = pMaxLon;
+                        if (pMinLat < cMinLat) cMinLat = pMinLat;
+                        if (pMaxLat > cMaxLat) cMaxLat = pMaxLat;
+                    });
+                    c.flatRings = flatRings;
+                    c.pBbox = pBbox;
+                    c.bbox = [cMinLon, cMaxLon, cMinLat, cMaxLat];
+                    c.isUkNation = (c.i === 'ENG' || c.i === 'SCT' || c.i === 'WLS' || c.i === 'NIR');
                     c.center = c.pt || (n ? [sx / n, sy / n] : [0, 0]);
                     const cla = c.center[1] * Math.PI / 180, clo = c.center[0] * Math.PI / 180;
                     c.centerVec = [Math.cos(cla) * Math.sin(clo), Math.sin(cla), Math.cos(cla) * Math.cos(clo)];
                     let minDot = 1;
-                    c.vec.forEach(poly => poly.forEach(ring => ring.forEach(v => {
-                        const d = v[0]*c.centerVec[0] + v[1]*c.centerVec[1] + v[2]*c.centerVec[2];
-                        if (d < minDot) minDot = d;
-                    })));
+                    for (let r = 0; r < flatRings.length; r++) {
+                        const arr = flatRings[r];
+                        for (let i = 0; i < arr.length; i += 3) {
+                            const d = arr[i]*c.centerVec[0] + arr[i+1]*c.centerVec[1] + arr[i+2]*c.centerVec[2];
+                            if (d < minDot) minDot = d;
+                        }
+                    }
                     // Si el centro rotado queda por detrás de este umbral, el país
                     // entero está en la cara oculta y se puede saltar al dibujar.
                     c.zMin = minDot <= 0 ? -1 : -Math.sqrt(Math.max(0, 1 - minDot * minDot));
@@ -4538,22 +4578,82 @@
 
         const GRATICULE = (() => {
             const lines = [];
-            const vec = (lon, lat) => {
-                const la = lat * Math.PI / 180, lo = lon * Math.PI / 180;
-                return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+            const pushLine = pts => {
+                const arr = new Float32Array(pts.length * 3);
+                for (let i = 0; i < pts.length; i++) {
+                    const la = pts[i][1] * Math.PI / 180, lo = pts[i][0] * Math.PI / 180;
+                    const cosLa = Math.cos(la);
+                    arr[i * 3] = cosLa * Math.sin(lo);
+                    arr[i * 3 + 1] = Math.sin(la);
+                    arr[i * 3 + 2] = cosLa * Math.cos(lo);
+                }
+                lines.push(arr);
             };
             for (let lon = -180; lon < 180; lon += 20) {
-                const line = [];
-                for (let lat = -90; lat <= 90; lat += 3) line.push(vec(lon, lat));
-                lines.push(line);
+                const pts = [];
+                for (let lat = -90; lat <= 90; lat += 4) pts.push([lon, lat]);
+                pushLine(pts);
             }
             for (let lat = -60; lat <= 60; lat += 20) {
-                const line = [];
-                for (let lon = -180; lon <= 180; lon += 3) line.push(vec(lon, lat));
-                lines.push(line);
+                const pts = [];
+                for (let lon = -180; lon <= 180; lon += 4) pts.push([lon, lat]);
+                pushLine(pts);
             }
             return lines;
         })();
+
+        let globeRotBuf = new Float32Array(2048 * 3);
+        let globeClipBuf = new Float32Array(2048 * 2);
+
+        function appendClippedRing(ctx, flat, cosLon, sinLon, cosLat, sinLat, cx, cy, R) {
+            const n = flat.length / 3;
+            if (n < 3) return false;
+            if (globeRotBuf.length < flat.length) globeRotBuf = new Float32Array(flat.length * 2);
+            if (globeClipBuf.length < n * 4) globeClipBuf = new Float32Array(n * 4);
+            let anyVisible = false;
+            for (let i = 0; i < flat.length; i += 3) {
+                const vx = flat[i], vy = flat[i + 1], vz = flat[i + 2];
+                const x1 = vx * cosLon - vz * sinLon;
+                const z1 = vx * sinLon + vz * cosLon;
+                const y2 = vy * cosLat - z1 * sinLat;
+                const z2 = vy * sinLat + z1 * cosLat;
+                globeRotBuf[i] = x1;
+                globeRotBuf[i + 1] = y2;
+                globeRotBuf[i + 2] = z2;
+                if (z2 >= 0) anyVisible = true;
+            }
+            if (!anyVisible) return false;
+            let outLen = 0;
+            let prevOff = (n - 1) * 3;
+            for (let i = 0; i < n; i++) {
+                const curOff = i * 3;
+                const cz = globeRotBuf[curOff + 2], pz = globeRotBuf[prevOff + 2];
+                const curIn = cz >= 0, prevIn = pz >= 0;
+                if (curIn !== prevIn) {
+                    const t = pz / (pz - cz);
+                    globeClipBuf[outLen++] = globeRotBuf[prevOff] + (globeRotBuf[curOff] - globeRotBuf[prevOff]) * t;
+                    globeClipBuf[outLen++] = globeRotBuf[prevOff + 1] + (globeRotBuf[curOff + 1] - globeRotBuf[prevOff + 1]) * t;
+                }
+                if (curIn) {
+                    globeClipBuf[outLen++] = globeRotBuf[curOff];
+                    globeClipBuf[outLen++] = globeRotBuf[curOff + 1];
+                }
+                prevOff = curOff;
+            }
+            if (outLen < 6) return false;
+            let lastX = cx + R * globeClipBuf[0], lastY = cy - R * globeClipBuf[1];
+            ctx.moveTo(lastX, lastY);
+            for (let i = 2; i < outLen; i += 2) {
+                const x = cx + R * globeClipBuf[i], y = cy - R * globeClipBuf[i + 1];
+                const dx = x - lastX, dy = y - lastY;
+                if (dx * dx + dy * dy >= 0.5) {
+                    ctx.lineTo(x, y);
+                    lastX = x; lastY = y;
+                }
+            }
+            ctx.closePath();
+            return true;
+        }
 
         function drawGlobe() {
             const canvas = document.getElementById('globe-canvas');
@@ -4579,99 +4679,103 @@
             const lat0 = globeState.lat0 * Math.PI / 180;
             const cosLon = Math.cos(lon0), sinLon = Math.sin(lon0);
             const cosLat = Math.cos(lat0), sinLat = Math.sin(lat0);
-            // Rota un vector unidad al sistema de vista: x derecha, y arriba, z hacia el espectador
-            function rotate(v) {
-                const x1 = v[0] * cosLon - v[2] * sinLon;
-                const z1 = v[0] * sinLon + v[2] * cosLon;
-                const y2 = v[1] * cosLat - z1 * sinLat;
-                const z2 = v[1] * sinLat + z1 * cosLat;
-                return [x1, y2, z2];
-            }
-            function project(v) {
-                const r = rotate(v);
-                return [cx + R * r[0], cy - R * r[1], r[2]];
-            }
 
             ctx.save();
             ctx.beginPath();
             ctx.arc(cx, cy, R, 0, Math.PI * 2);
             ctx.clip();
 
-            // Retícula (vectores precalculados)
+            // Retícula agrupada en una única llamada stroke()
             ctx.strokeStyle = dark ? 'rgba(255,255,255,0.14)' : 'rgba(26,54,93,0.16)';
             ctx.lineWidth = Math.max(1, W / 500);
-            GRATICULE.forEach(line => {
-                ctx.beginPath();
+            ctx.beginPath();
+            for (let l = 0; l < GRATICULE.length; l++) {
+                const line = GRATICULE[l];
                 let started = false;
-                line.forEach(v => {
-                    const r = rotate(v);
-                    if (r[2] > 0) {
-                        const x = cx + R * r[0], y = cy - R * r[1];
+                for (let i = 0; i < line.length; i += 3) {
+                    const vx = line[i], vy = line[i + 1], vz = line[i + 2];
+                    const x1 = vx * cosLon - vz * sinLon;
+                    const z1 = vx * sinLon + vz * cosLon;
+                    const y2 = vy * cosLat - z1 * sinLat;
+                    const z2 = vy * sinLat + z1 * cosLat;
+                    if (z2 > 0) {
+                        const x = cx + R * x1, y = cy - R * y2;
                         if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
                     } else started = false;
-                });
-                ctx.stroke();
-            });
+                }
+            }
+            ctx.stroke();
 
-            // Países: recorte de cada anillo contra el hemisferio visible (z>=0)
+            // Países: agrupados por color/estilo para reducir ~1000 llamadas a <10 por fotograma
             if (globeState.data) {
                 const fillPlayers = dark ? '#4a7fb5' : '#90c2e8';
                 const fillEmpty = dark ? '#3a3a3a' : '#d7dee6';
                 const fillSelected = '#f59e0b';
                 const stroke = dark ? 'rgba(10,20,35,0.65)' : 'rgba(255,255,255,0.85)';
-                globeState.data.forEach(country => {
-                    if (country.centerVec && rotate(country.centerVec)[2] < country.zMin) return;
-                    const selected = globeState.pending.has(country.i);
-                    const has = (globeState.counts[country.i] || 0) > 0;
-                    ctx.fillStyle = selected ? fillSelected : (has ? fillPlayers : fillEmpty);
-                    // Naciones FIFA: son muchos condados; borde del mismo color
-                    // para que se vean como un solo territorio.
-                    const isUkNation = ['ENG', 'SCT', 'WLS', 'NIR'].includes(country.i);
-                    ctx.strokeStyle = isUkNation ? ctx.fillStyle : stroke;
-                    ctx.lineWidth = isUkNation ? Math.max(1.2, W / 300) : Math.max(0.6, W / 700);
-                    country.vec.forEach(poly => {
-                        poly.forEach(ring => {
-                            const rotated = ring.map(rotate);
-                            const clipped = [];
-                            for (let i = 0; i < rotated.length; i++) {
-                                const cur = rotated[i];
-                                const prev = rotated[(i + rotated.length - 1) % rotated.length];
-                                const curIn = cur[2] >= 0, prevIn = prev[2] >= 0;
-                                if (curIn !== prevIn) {
-                                    const t = prev[2] / (prev[2] - cur[2]);
-                                    clipped.push([
-                                        prev[0] + (cur[0] - prev[0]) * t,
-                                        prev[1] + (cur[1] - prev[1]) * t,
-                                        0
-                                    ]);
-                                }
-                                if (curIn) clipped.push(cur);
-                            }
-                            if (clipped.length < 3) return;
-                            ctx.beginPath();
-                            clipped.forEach((v, i) => {
-                                const x = cx + R * v[0], y = cy - R * v[1];
-                                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-                            });
-                            ctx.closePath();
-                            ctx.fill();
-                            ctx.stroke();
-                        });
-                    });
-                    // Marcador puntual (Baréin)
-                    if (country.pt) {
-                        const la = country.pt[1] * Math.PI / 180, lo = country.pt[0] * Math.PI / 180;
-                        const p = project([Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]);
-                        if (p[2] > 0) {
-                            ctx.beginPath();
-                            ctx.arc(p[0], p[1], Math.max(3, W / 110), 0, Math.PI * 2);
-                            ctx.fillStyle = selected ? fillSelected : fillPlayers;
-                            ctx.fill();
-                            ctx.strokeStyle = stroke;
-                            ctx.stroke();
+                const normalBuckets = [[], [], []];
+                const ukBuckets = [[], [], []];
+                const pointMarkers = [];
+
+                for (let ci = 0; ci < globeState.data.length; ci++) {
+                    const country = globeState.data[ci];
+                    if (country.centerVec) {
+                        const cv = country.centerVec;
+                        const z1 = cv[0] * sinLon + cv[2] * cosLon;
+                        const z2 = cv[1] * sinLat + z1 * cosLat;
+                        if (z2 < country.zMin) continue;
+                    }
+                    const bucketIdx = globeState.pending.has(country.i) ? 2 : ((globeState.counts[country.i] || 0) > 0 ? 1 : 0);
+                    if (country.isUkNation) ukBuckets[bucketIdx].push(country);
+                    else normalBuckets[bucketIdx].push(country);
+                    if (country.pt) pointMarkers.push(country);
+                }
+
+                const fills = [fillEmpty, fillPlayers, fillSelected];
+                const drawBucket = (bucket, fill, strokeColor, lineWidth) => {
+                    if (!bucket.length) return;
+                    ctx.beginPath();
+                    let drew = false;
+                    for (let b = 0; b < bucket.length; b++) {
+                        const rings = bucket[b].flatRings;
+                        for (let r = 0; r < rings.length; r++) {
+                            if (appendClippedRing(ctx, rings[r], cosLon, sinLon, cosLat, sinLat, cx, cy, R)) drew = true;
                         }
                     }
-                });
+                    if (!drew) return;
+                    ctx.fillStyle = fill;
+                    ctx.fill();
+                    ctx.strokeStyle = strokeColor;
+                    ctx.lineWidth = lineWidth;
+                    ctx.stroke();
+                };
+
+                const normalLw = Math.max(0.6, W / 700);
+                const ukLw = Math.max(1.2, W / 300);
+                for (let k = 0; k < 3; k++) {
+                    drawBucket(normalBuckets[k], fills[k], stroke, normalLw);
+                    drawBucket(ukBuckets[k], fills[k], fills[k], ukLw);
+                }
+
+                // Marcadores puntuales (Baréin)
+                for (let m = 0; m < pointMarkers.length; m++) {
+                    const country = pointMarkers[m];
+                    const la = country.pt[1] * Math.PI / 180, lo = country.pt[0] * Math.PI / 180;
+                    const cosLa = Math.cos(la);
+                    const vx = cosLa * Math.sin(lo), vy = Math.sin(la), vz = cosLa * Math.cos(lo);
+                    const x1 = vx * cosLon - vz * sinLon;
+                    const z1 = vx * sinLon + vz * cosLon;
+                    const y2 = vy * cosLat - z1 * sinLat;
+                    const z2 = vy * sinLat + z1 * cosLat;
+                    if (z2 > 0) {
+                        ctx.beginPath();
+                        ctx.arc(cx + R * x1, cy - R * y2, Math.max(3, W / 110), 0, Math.PI * 2);
+                        ctx.fillStyle = globeState.pending.has(country.i) ? fillSelected : fillPlayers;
+                        ctx.fill();
+                        ctx.strokeStyle = stroke;
+                        ctx.lineWidth = normalLw;
+                        ctx.stroke();
+                    }
+                }
             } else {
                 ctx.fillStyle = dark ? '#ddd' : '#1a365d';
                 ctx.font = '600 ' + Math.round(W / 22) + 'px Montserrat, Arial, sans-serif';
@@ -4727,10 +4831,17 @@
                 return inside;
             }
             for (const country of globeState.data) {
-                for (const poly of country.p) {
+                const cb = country.bbox;
+                if (cb && (lat < cb[2] || lat > cb[3])) continue;
+                for (let pi = 0; pi < country.p.length; pi++) {
+                    const pb = country.pBbox && country.pBbox[pi];
+                    if (pb && (lat < pb[2] || lat > pb[3])) continue;
+                    const poly = country.p[pi];
                     for (const shift of [0, 360, -360]) {
-                        if (inRing(poly[0], lon + shift) &&
-                            !poly.slice(1).some(hole => inRing(hole, lon + shift))) {
+                        const testLon = lon + shift;
+                        if (pb && (testLon < pb[0] || testLon > pb[1])) continue;
+                        if (inRing(poly[0], testLon) &&
+                            !poly.slice(1).some(hole => inRing(hole, testLon))) {
                             return country.i;
                         }
                     }
@@ -4856,6 +4967,51 @@
             }, { passive: false });
         })();
 
+
+        (function setupStatusTooltip() {
+            const tip = document.createElement('div');
+            tip.id = 'status-tooltip';
+            tip.setAttribute('role', 'tooltip');
+            document.body.appendChild(tip);
+            let activeTag = null;
+
+            function showTip(tag) {
+                const text = tag && tag.getAttribute('data-tooltip');
+                if (!text) { hideTip(); return; }
+                activeTag = tag;
+                tip.textContent = text;
+                tip.classList.add('visible');
+                const rect = tag.getBoundingClientRect();
+                const tipRect = tip.getBoundingClientRect();
+                const margin = 8;
+                let left = rect.left + rect.width / 2 - tipRect.width / 2;
+                left = Math.max(margin, Math.min(window.innerWidth - tipRect.width - margin, left));
+                let top = rect.top - tipRect.height - 8;
+                if (top < margin) top = rect.bottom + 8;
+                tip.style.left = Math.round(left) + 'px';
+                tip.style.top = Math.round(top) + 'px';
+            }
+            function hideTip() {
+                activeTag = null;
+                tip.classList.remove('visible');
+            }
+
+            document.addEventListener('pointerover', e => {
+                const tag = e.target.closest && e.target.closest('.status-tag[data-tooltip]');
+                if (tag && tag !== activeTag) showTip(tag);
+            });
+            document.addEventListener('pointerout', e => {
+                if (!activeTag) return;
+                const related = e.relatedTarget;
+                if (!related || !activeTag.contains(related)) {
+                    const nextTag = related && related.closest && related.closest('.status-tag[data-tooltip]');
+                    if (nextTag) showTip(nextTag);
+                    else hideTip();
+                }
+            });
+            window.addEventListener('scroll', hideTip, true);
+            window.addEventListener('resize', hideTip);
+        })();
 
         (async function initFromUrl() {
             const params = new URLSearchParams(location.search);
