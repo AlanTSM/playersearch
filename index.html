@@ -1753,6 +1753,12 @@
         .history-section-title, body.dark .history-section-title {
             color: var(--fm-text); text-transform: uppercase; letter-spacing: 0.6px; font-size: 13px;
         }
+        .palmares-list{display:flex;flex-direction:column;gap:8px;margin:8px 0 4px}
+        .palmares-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--fm-border);border-radius:12px;background:linear-gradient(135deg,rgba(212,175,55,.14),rgba(34,211,238,.06))}
+        .palmares-trophy{font-size:20px}
+        .palmares-item b{color:var(--fm-text)}
+        .palmares-item small{display:block;color:var(--fm-muted)}
+        .palmares-empty{padding:12px;border:1px dashed var(--fm-border);border-radius:12px;color:var(--fm-muted);text-align:center}
         th, body.dark th { background: rgba(34,211,238,0.12); color: var(--fm-cyan); }
         th, td, body.dark th, body.dark td { border-bottom: 1px solid var(--fm-border); }
         .history-table th, body.dark .history-table th { background: rgba(34,211,238,0.12); color: var(--fm-cyan); }
@@ -2914,6 +2920,7 @@
                 </div>
                 <div class="stats-grid">${lowerStats}</div>
                 <div id="historyContainer"></div>
+                <div id="palmaresContainer"></div>
                 <div id="similarContainer"></div>
             `;
             document.getElementById('myModal').style.display = 'flex';
@@ -2978,9 +2985,48 @@
 
                 const container = document.getElementById('historyContainer');
                 if (container) container.innerHTML = historyHtml;
+                renderPalmares(rows);
             } catch (err) {
                 console.warn('No se pudo cargar el historial:', err);
             }
+        }
+
+        let honoursCache=null;
+        async function loadHonours(){
+            if(honoursCache) return honoursCache;
+            const r=await fetch('https://www.tusoccermanager.com/h157-alltimehonoursdb-html');
+            const t=await r.text();
+            const pre=t.match(/<pre[^>]*>([\s\S]*?)<\/pre>/i);
+            const raw=(pre?pre[1]:t).replace(/<[^>]+>/g,'').replace(/&amp;/g,'&');
+            const comps=[];let cur=null;
+            for(const line of raw.split('\n')){const l=line.replace(/\r$/,'');
+                if(/^\*+$/.test(l.trim())){if(cur&&cur.rows.length){comps.push(cur);cur={name:'',rows:[]}}else if(!cur)cur={name:'',rows:[]};continue}
+                if(!cur)continue;
+                if(!cur.name&&l.trim()){cur.name=l.trim();continue}
+                if(/Ediciones disputadas:/.test(l)||/^\[b\]/.test(l)||/^=+$/.test(l.trim())||!l.trim())continue;
+                const f=l.split('\t').map(x=>x.trim()).filter(Boolean);
+                if(f.length>=3){const sm=f[0].match(/^(\d+)\s*(?:\((\d+)\))?\s*(.*)$/);
+                    if(sm){const champ=(sm[3]||'')||f[1];cur.rows.push({season:+sm[1],champ})}}}
+            if(cur&&cur.name)comps.push(cur);
+            honoursCache=comps.filter(c=>c.rows.length);return honoursCache;
+        }
+        const normTeam=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+        async function renderPalmares(rows){
+            const box=document.getElementById('palmaresContainer');if(!box)return;
+            box.innerHTML='<div class="history-section-title">Palmarés</div><div class="palmares-empty">Cargando títulos…</div>';
+            try{
+                const honours=await loadHonours();const titles=[];
+                for(const h of rows){const season=parseInt(String(h.season).replace(/\D/g,''));
+                    for(const c of honours)for(const r of c.rows)
+                        if(r.season===season&&normTeam(r.champ)===normTeam(h.team))
+                            titles.push({season,team:h.team,comp:c.name});}
+                titles.sort((a,b)=>b.season-a.season);
+                box.innerHTML='<div class="history-section-title">Palmarés'+(titles.length?' · '+titles.length+(titles.length===1?' título':' títulos'):'')+'</div>'
+                    +(titles.length?'<div class="palmares-list">'+titles.map(t=>{
+                        const b=badges[t.team.toLowerCase()]||'';
+                        return `<div class="palmares-item"><span class="palmares-trophy">🏆</span>${b?`<img class="history-badge" src="${b}" alt="" onerror="this.style.display='none'"/>`:''}<span><b>${t.comp}</b><small>T${t.season} · ${t.team}</small></span></div>`}).join('')+'</div>'
+                    :'<div class="palmares-empty">Aún sin títulos de club en su historial. La vitrina espera su primer trofeo.</div>');
+            }catch(e){box.innerHTML='<div class="history-section-title">Palmarés</div><div class="palmares-empty">No se pudo cargar el palmarés ahora mismo.</div>'}
         }
 
 
