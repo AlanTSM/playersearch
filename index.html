@@ -1663,6 +1663,14 @@
         .card h2, body.dark .card h2 { color: #fff; font-weight: 800; }
         .card p, body.dark .card p { color: var(--fm-muted); }
         .nationality, body.dark .nationality { color: var(--fm-text); font-weight: 600; }
+        .loan-badge {
+            display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 8px;
+            border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
+            background: rgba(0, 208, 255, 0.14); color: var(--fm-cyan);
+            border: 1px solid rgba(0, 208, 255, 0.42);
+        }
+        .loan-badge svg { width: 12px; height: 12px; flex-shrink: 0; }
+        .status-tag.loan-tag { background-color: #0284c7; }
         .estimated-value, body.dark .estimated-value {
             background: linear-gradient(90deg, #00b873, var(--fm-green)); color: #06281a;
             border-radius: 999px; font-weight: 800;
@@ -2243,6 +2251,8 @@
         let badges = {};
         let flags = {};
         let fullNames = {};
+        let loans = {};
+        let loansLoaded = false;
         let faces = {};
         let facesLower = {};
         let facesLoaded = false;
@@ -3224,6 +3234,8 @@
                 let status = '';
                 if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
                 if (sus > 0) status += `<span class="status-tag" title="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
+                const loanOwner = season === 'current' ? loans[p.Name.toLowerCase()] : '';
+                if (loanOwner) status += `<span class="status-tag loan-tag" title="Cedido por ${loanOwner}">CED</span>`;
                 const attributes = {'St':parseInt(p.St)||0,'Tk':parseInt(p.Tk)||0,'Ps':parseInt(p.Ps)||0,'Sh':parseInt(p.Sh)||0};
                 const maxValue = Math.max(...Object.values(attributes));
                 const highestAttributes = Object.keys(attributes).filter(attr => attributes[attr] === maxValue);
@@ -3559,6 +3571,22 @@
                     const fullNamesLines = fullNamesContent.split('\n');
                     for (const line of fullNamesLines) { const m = line.match(/^(\w+):\s+(.+)$/); if (m) fullNames[m[1].toLowerCase()] = m[2].trim(); }
                 }
+                if (!loansLoaded) {
+                    try {
+                        const loansResponse = await fetch('https://www.tusoccermanager.com/h199-loandb-html', { cache: 'no-store' });
+                        if (loansResponse.ok) {
+                            const loansText = await loansResponse.text();
+                            const loansDoc = new DOMParser().parseFromString(loansText, 'text/html');
+                            const loansPre = loansDoc.querySelector('pre');
+                            const loansContent = loansPre ? loansPre.textContent : loansText;
+                            for (const line of loansContent.split('\n')) {
+                                const m = line.match(/^([^:#]+?):\s+(.+)$/);
+                                if (m && m[1].trim().toLowerCase() !== 'first line') loans[m[1].trim().toLowerCase()] = m[2].trim();
+                            }
+                        }
+                    } catch (e) { console.warn('No se pudo cargar la base de datos de cesiones:', e); }
+                    loansLoaded = true;
+                }
                 if (Object.keys(badges).length === 0) {
                     const badgeResponse = await fetch('https://www.tusoccermanager.com/h63-teambadgesdatabase-html');
                     const badgeText = await badgeResponse.text();
@@ -3622,7 +3650,7 @@
                 const attributes = {'St':parseInt(player.St)||0,'Tk':parseInt(player.Tk)||0,'Ps':parseInt(player.Ps)||0,'Sh':parseInt(player.Sh)||0};
                 const maxValue = Math.max(...Object.values(attributes));
                 const highestAttributes = Object.keys(attributes).filter(attr => attributes[attr] === maxValue);
-                const nationalityName = fullNames[flagCode] || player.Nat;
+                const nationalityName = fullNames[flagCode] || GLOBE_NAMES[ESMS_TO_GLOBE[flagCode]] || player.Nat;
                 const kabArrow = parseInt(player.KAb) >= 900 ? '<span title="A punto de subir" style="color:green;font-size:14px;margin-left:2px;">↑</span>' : '';
                 const tabArrow = parseInt(player.TAb) >= 900 ? '<span title="A punto de subir" style="color:green;font-size:14px;margin-left:2px;">↑</span>' : '';
                 const pabArrow = parseInt(player.PAb) >= 900 ? '<span title="A punto de subir" style="color:green;font-size:14px;margin-left:2px;">↑</span>' : '';
@@ -3631,6 +3659,8 @@
                 let status = '';
                 if (inj > 0) status += `<span class="status-tag" title="Lesionado por ${inj} ${inj===1?'partido':'partidos'}">LES</span>`;
                 if (sus > 0) status += `<span class="status-tag" title="Sancionado por ${sus} ${sus===1?'partido':'partidos'}">SAN</span>`;
+                const loanOwner = currentSeason === 'current' ? loans[player.Name.toLowerCase()] : '';
+                const loanBadge = loanOwner ? `<div class="loan-badge" title="Cedido por ${loanOwner}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.5 3.5L14 6l-2.5 2.5M14 6H5.5M4.5 12.5L2 10l2.5-2.5M2 10h8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cedido por ${loanOwner}</div>` : '';
 
                 card.innerHTML = `
                     <div class="card-menu-icon" data-index="${index}" title="Ver más">☰</div>
@@ -3644,6 +3674,7 @@
                             <h2>${formattedName}${status}</h2>
                             <p>${player.Age} años</p>
                             <div class="nationality">${flagUrl?`<img src="${flagUrl}" alt="${player.Nat} flag" onerror="this.style.display='none'"/>`:''} ${nationalityName}</div>
+                            ${loanBadge}
                         </div>
                     </div>
                     <div class="attributes">
@@ -4049,17 +4080,17 @@
             alb:'ALB', ale:'DEU', ger:'DEU', bel:'BEL', bul:'BGR', cro:'HRV',
             cze:'CZE', rch:'CZE', den:'DNK', din:'DNK', esl:'SVN', esp:'ESP',
             esq:'SVK', fra:'FRA', geo:'GEO', gre:'GRC', hol:'NLD', ned:'NLD',
-            hun:'HUN', irl:'IRL', ita:'ITA', mac:'MKD', mon:'MNE', nor:'NOR',
-            pol:'POL', por:'PRT', rum:'ROU', rus:'RUS', ser:'SRB', srb:'SRB',
-            sue:'SWE', sui:'CHE', tur:'TUR', ucr:'UKR',
+            hun:'HUN', irl:'IRL', ita:'ITA', mac:'MKD', mkd:'MKD', mon:'MNE', mne:'MNE', nor:'NOR',
+            pol:'POL', por:'PRT', rum:'ROU', rou:'ROU', rus:'RUS', ser:'SRB', srb:'SRB',
+            sue:'SWE', swe:'SWE', sui:'CHE', tur:'TUR', ucr:'UKR', ukr:'UKR',
             arg:'ARG', bra:'BRA', can:'CAN', chi:'CHL', col:'COL', dom:'DOM',
             ecu:'ECU', hon:'HND', jam:'JAM', mex:'MEX', pan:'PAN', par:'PRY',
             per:'PER', uru:'URY', usa:'USA', ven:'VEN',
-            alg:'DZA', bur:'BFA', cam:'CMR', cdm:'CIV', civ:'CIV', cma:'CIV',
-            egi:'EGY', gha:'GHA', gui:'GIN', mal:'MLI', mar:'MAR', moz:'MOZ',
+            alg:'DZA', bur:'BFA', bfa:'BFA', cam:'CMR', cmr:'CMR', cdm:'CIV', civ:'CIV', cma:'CIV',
+            egi:'EGY', egy:'EGY', gha:'GHA', gui:'GIN', mal:'MLI', mli:'MLI', mar:'MAR', moz:'MOZ',
             nga:'NGA', nig:'NGA', sen:'SEN', tun:'TUN',
-            bar:'BHR', jap:'JPN', jpn:'JPN', kor:'KOR', uzb:'UZB',
-            ing:'ENG', eng:'ENG', esc:'SCT', sco:'SCT', gal:'WLS', nir:'NIR',
+            bar:'BHR', bhr:'BHR', jap:'JPN', jpn:'JPN', kor:'KOR', uzb:'UZB',
+            ing:'ENG', eng:'ENG', esc:'SCT', sco:'SCT', gal:'WLS', wal:'WLS', nir:'NIR',
             arm:'ARM', bih:'BIH', bos:'BIH', crc:'CRI', gab:'GAB', kos:'KOS',
             rca:'CAF', rdc:'COD', svk:'SVK', svn:'SVN',
             // Austria/Australia: los jugadores aus/aut de la base son
