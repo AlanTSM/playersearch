@@ -62,6 +62,50 @@
       var a=row.querySelector('a.cattitle');
       if(a&&!row.id)row.id='tsm-'+slug(a.textContent.trim());
     });
+
+    // Info (i) en la esquina de cada tarjeta: descripcion en tooltip.
+    document.querySelectorAll('tr.tsm-forumrow').forEach(function(row){
+      if(row._tsmInfo)return; row._tsmInfo=true;
+      var desc=row.querySelector('.tsm-desc');
+      var texto=desc?desc.textContent.replace(/\s+/g,' ').trim():'';
+      if(!texto)return;
+      row.classList.add('tsm-has-info');
+      var wrap=document.createElement('span'); wrap.className='tsm-info';
+      var btn=document.createElement('button'); btn.type='button'; btn.className='tsm-info-btn';
+      btn.textContent='i'; btn.setAttribute('aria-label',texto);
+      var tip=document.createElement('span'); tip.className='tsm-tooltip'; tip.textContent=texto;
+      wrap.appendChild(btn); wrap.appendChild(tip); (row.querySelector('td.tsm-main')||row).appendChild(wrap);
+    });
+    // Quien esta en linea: 4 recuadros con cifras nativas (sin inventar).
+    var statsEl=document.querySelector('.tsm-stats');
+    if(statsEl&&!document.querySelector('.tsm-statboxes')){
+      var txt=statsEl.textContent.replace(/\s+/g,' ');
+      function num(re){var m=txt.match(re);return m?m[1]:'\u2014';}
+      var mensajes=num(/publicado\s+([\d.]+)\s+mensajes/i);
+      var usuarios=num(/Tenemos\s+([\d.]+)\s+usuarios registrados/i);
+      var enlinea=num(/Hay\s+([\d.]+)\s+usuarios en l\u00ednea/i);
+      var record=num(/r\u00e9cord[^0-9]*([\d.]+)/i);
+      var titulo=(statsEl.querySelector('.cattitle')||{}).textContent||'\u00bfQui\u00e9n est\u00e1 en l\u00ednea?';
+      var sec=document.createElement('section'); sec.className='tsm-statboxes'; sec.id='tsm-cifras';
+      var h=document.createElement('h2'); h.textContent=titulo.trim(); sec.appendChild(h);
+      var grid=document.createElement('div'); grid.className='tsm-statgrid';
+      [[mensajes,'Mensajes publicados'],[usuarios,'Usuarios registrados'],['\u25cf '+enlinea,'Usuarios en l\u00ednea'],[record,'R\u00e9cord en l\u00ednea']].forEach(function(x){
+        var box=document.createElement('div'); box.className='tsm-statbox';
+        var n=document.createElement('div'); n.className='tsm-statnum'; n.textContent=x[0];
+        var l=document.createElement('div'); l.className='tsm-statlab'; l.textContent=x[1];
+        box.appendChild(n); box.appendChild(l); grid.appendChild(box);
+      });
+      sec.appendChild(grid);
+      var extra=document.createElement('div'); extra.className='tsm-statextra';
+      var nuevo=txt.match(/El \u00faltimo usuario registrado es\s+(.+?)(?:Hay\s+\d|El r\u00e9cord|$)/i);
+      if(nuevo)extra.textContent='\u00daltimo usuario registrado: '+nuevo[1].trim();
+      var nombres=[]; statsEl.querySelectorAll('a[href*="/u"]').forEach(function(a){
+        var t=a.textContent.trim(); if(t&&nombres.indexOf(t)<0)nombres.push(t);
+      });
+      if(nombres.length)extra.textContent+=(extra.textContent?' \u00b7 ':'')+'En l\u00ednea: '+nombres.join(', ');
+      if(extra.textContent)sec.appendChild(extra);
+      statsEl.parentNode.insertBefore(sec,statsEl);
+    }
     var stats=document.querySelector('.tsm-stats');
     if(stats&&!stats.id)stats.id='tsm-cifras';
     return true;

@@ -85,7 +85,7 @@
 .tsm-portada.vista-web .tsm-login{background:#22c55e!important;border-color:#86efac!important;color:#052e16!important}
 .tsm-portada.vista-web .tsm-register{background:transparent!important;border-color:#22d3ee!important}
 .tsm-portada.vista-web .tsm-sidebar{display:none}
-@media(min-width:1280px){.tsm-portada.vista-web{padding-left:198px}.tsm-portada.vista-web .tsm-sidebar{display:block;position:fixed;left:0;top:0;bottom:0;width:180px;background:rgba(8,20,40,.97);border-right:1px solid #1e3a5f;padding:86px 14px 20px;z-index:25;text-align:left}
+@media(min-width:1280px){.tsm-portada.vista-web{padding-left:198px}.tsm-portada.vista-web .tsm-sidebar{display:block;position:absolute;left:14px;top:58px;bottom:18px;width:166px;background:rgba(8,20,40,.97);border:1px solid #1e3a5f;border-radius:16px;padding:18px 10px;z-index:25;text-align:left}
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-head{color:#22d3ee;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;padding:0 10px 10px}
 .tsm-portada.vista-web .tsm-sidebar a{display:block;color:#bcd6f5;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
 .tsm-portada.vista-web .tsm-sidebar a:hover,.tsm-portada.vista-web .tsm-sidebar a.tsm-active{background:#16406e;color:#fff}}
@@ -111,6 +111,28 @@
 .tsm-portada.vista-web .tsm-icon .tsm-dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#22c55e;border:2px solid #0a1931}
 @media(max-width:900px){.tsm-portada.vista-web .tsm-nav{flex-wrap:wrap;justify-content:flex-start}}
 @media(max-width:560px){.tsm-portada.vista-web .tsm-icon{width:52px;height:52px}.tsm-portada.vista-web .tsm-icon svg{width:40px;height:40px}.tsm-portada.vista-web .tsm-calgrid>div{min-height:40px;font-size:12px}}
+
+.tsm-portada.vista-web{position:relative}
+.tsm-portada.vista-web .tsm-login-footer{display:none!important}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow.tsm-has-info .tsm-desc{display:none}
+.tsm-portada .tsm-info{display:none}
+.tsm-portada.vista-web .tsm-info{display:block;position:absolute;top:8px;left:8px;z-index:12}
+.tsm-portada.vista-web .tsm-info-btn{width:22px;height:22px;border-radius:50%;border:1px solid #22d3ee;background:rgba(7,18,36,.9);color:#22d3ee;font:italic 800 14px Georgia,serif;line-height:1;cursor:help;padding:0}
+.tsm-portada.vista-web .tsm-info-btn:hover,.tsm-portada.vista-web .tsm-info-btn:focus{background:#22d3ee;color:#04202b;outline:none}
+.tsm-portada.vista-web .tsm-tooltip{position:absolute;top:28px;left:0;width:220px;max-width:72vw;background:#eef4ff;color:#0a1931;border:1px solid #22d3ee;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 14px 32px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.tsm-portada.vista-web .tsm-info:hover .tsm-tooltip,.tsm-portada.vista-web .tsm-info:focus-within .tsm-tooltip{opacity:1;visibility:visible;transform:none}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:hover{z-index:20}
+.tsm-portada .tsm-statboxes{display:none}
+.tsm-portada.vista-web .tsm-stats{display:none}
+.tsm-portada.vista-web .tsm-statboxes{display:block;margin-top:34px;border:1px solid #1e3a5f;border-radius:18px;background:linear-gradient(180deg,#0e2142,#0a1931);padding:22px}
+.tsm-portada.vista-web .tsm-statboxes h2{margin:0 0 16px;color:#22d3ee;font-size:15px;text-transform:uppercase;letter-spacing:2px;text-align:left}
+.tsm-portada.vista-web .tsm-statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tsm-portada.vista-web .tsm-statbox{text-align:center;padding:18px 10px;background:rgba(7,18,36,.55);border:1px solid #1e3a5f;border-radius:14px}
+.tsm-portada.vista-web .tsm-statnum{font-size:30px;font-weight:900;color:#22d3ee;line-height:1.1;overflow-wrap:break-word}
+.tsm-portada.vista-web .tsm-statlab{color:#a9c2e2;font-size:13px;margin-top:5px}
+.tsm-portada.vista-web .tsm-statextra{margin-top:16px;color:#bcd6f5;font-size:13.5px;line-height:1.6;text-align:center}
+.tsm-portada.vista-web .tsm-statextra a{color:#fff;font-weight:700;text-decoration:none}
+@media(max-width:760px){.tsm-portada.vista-web .tsm-statgrid{grid-template-columns:1fr 1fr}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
@@ -120,7 +142,7 @@
 <a class="tsm-live" href="https://www.tusoccermanager.com/">&#9679; TSM TV</a>
 <span class="tsm-dd"><button type="button">P&#225;ginas &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h37-directory-html">Directorio</a><a href="https://www.tusoccermanager.com/h56">Minijuegos</a></span></span>
 <a href="https://alantsm.github.io/playersearch/">Buscar jugadores</a>
-<span class="tsm-dd"><button type="button">Clasificaciones y datos &#9662;</button><span class="tsm-menu"><span class="tsm-head">Clasificaciones</span><a href="https://www.tusoccermanager.com/f234-primera-division">Primera Divisi&#243;n</a><a href="https://www.tusoccermanager.com/f240-segunda-division">Segunda Divisi&#243;n</a><a href="https://www.tusoccermanager.com/f66-superliga-de-las-americas">Superliga de las Am&#233;ricas</a><a href="https://www.tusoccermanager.com/f158-competiciones-europeas">Copas y Europa</a><span class="tsm-sep"></span><span class="tsm-head">Datos e hist&#243;rico</span><a href="https://alantsm.github.io/datacentre/">Central de datos</a><a href="https://alantsm.github.io/tsmhistoricalarchive/">Archivo Hist&#243;rico</a><a href="https://www.tusoccermanager.com/t45563">Quinielas: clasificaci&#243;n</a></span></span>
+<span class="tsm-dd"><button type="button">Clasificaciones y datos &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h100-primeradivision-html" target="_blank" rel="noopener">Primera Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h102-segundadivision-html" target="_blank" rel="noopener">Segunda Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h182-superligaamericanacast38-html" target="_blank" rel="noopener">Superliga americana</a><a href="https://www.tusoccermanager.com/h180-championsleaguet38-html" target="_blank" rel="noopener">UEFA Champions League</a><a href="https://www.tusoccermanager.com/h181-europaleaguet38-html" target="_blank" rel="noopener">UEFA Europa League</a><a href="https://www.tusoccermanager.com/h183-libertadorest38-html" target="_blank" rel="noopener">Copa Libertadores</a><a href="https://www.tusoccermanager.com/h188-copatsmt38-html" target="_blank" rel="noopener">Copa TSM</a><span class="tsm-sep"></span><span class="tsm-head">Datos e hist&#243;rico</span><a href="https://alantsm.github.io/datacentre/" target="_blank" rel="noopener">Central de datos</a><a href="https://alantsm.github.io/tsmhistoricalarchive/" target="_blank" rel="noopener">Archivo Hist&#243;rico</a></span></span>
 <!-- BEGIN switch_user_logged_in -->
 <span class="tsm-dd"><button type="button">Tu Presupuesto &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/f233-economia">Ver mi presupuesto</a><a href="https://www.tusoccermanager.com/f233-economia">Movimientos</a><a href="https://www.tusoccermanager.com/f354-objetivos">Objetivos y marketing</a></span></span>
 <!-- END switch_user_logged_in -->
@@ -233,7 +255,7 @@
 
 <!-- BEGIN switch_user_login_form_footer -->
 <form action="{S_LOGIN_ACTION}" method="post" name="form_login">
-	<table width="100%" border="0" cellspacing="0" cellpadding="0" class="user_login_form forumline">
+	<table width="100%" border="0" cellspacing="0" cellpadding="0" class="user_login_form forumline tsm-login-footer">
 		<tr>
 			<td width="50%" valign="top" align="right" class="row1">
 				<table>
