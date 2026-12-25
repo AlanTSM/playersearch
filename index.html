@@ -1542,12 +1542,21 @@
             --fm-scroll-thumb: #00a873;
             --fm-scroll-track: #140c28;
         }
+        /* Fondo uniforme también mientras carga: el lienzo (html) lleva el
+           mismo color base y el degradado del body no se repite en mosaico
+           al terminar el contenido corto de la pantalla de carga. */
+        html { background-color: var(--fm-bg); }
+        html:has(> body.dark) { background-color: #100a20; }
         body, body.dark {
             background:
                 radial-gradient(900px 500px at 85% -10%, rgba(255, 61, 138, 0.14), transparent 60%),
                 radial-gradient(1000px 600px at -10% 0%, rgba(34, 211, 238, 0.12), transparent 55%),
                 linear-gradient(180deg, var(--fm-bg-2), var(--fm-bg) 320px);
             background-color: var(--fm-bg);
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            box-sizing: border-box;
             color: var(--fm-text);
             font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
         }
@@ -3022,9 +3031,8 @@
                             titles.push({season,team:h.team,comp:c.name});}
                 titles.sort((a,b)=>b.season-a.season);
                 box.innerHTML='<div class="history-section-title">Palmarés'+(titles.length?' · '+titles.length+(titles.length===1?' título':' títulos'):'')+'</div>'
-                    +(titles.length?'<div class="palmares-list">'+titles.map(t=>{
-                        const b=badges[t.team.toLowerCase()]||'';
-                        return `<div class="palmares-item"><span class="palmares-trophy">🏆</span>${b?`<img class="history-badge" src="${b}" alt="" onerror="this.style.display='none'"/>`:''}<span><b>${t.comp}</b><small>T${t.season} · ${t.team}</small></span></div>`}).join('')+'</div>'
+                    +(titles.length?'<div class="palmares-list">'+titles.map(t=>
+                        `<div class="palmares-item"><span class="palmares-trophy">🏆</span><span><b>${t.comp}</b><small>T${t.season} · ${t.team}</small></span></div>`).join('')+'</div>'
                     :'<div class="palmares-empty">Aún sin títulos de club en su historial. La vitrina espera su primer trofeo.</div>');
             }catch(e){box.innerHTML='<div class="history-section-title">Palmarés</div><div class="palmares-empty">No se pudo cargar el palmarés ahora mismo.</div>'}
         }
