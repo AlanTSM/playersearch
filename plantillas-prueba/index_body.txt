@@ -1,70 +1,70 @@
 <!-- TSM portada web (prueba): index_body.
      Bloques y variables nativos intactos; se anade envoltorio .tsm-portada,
-     cabecera propia con logo EXTERNO y CSS encapsulado bajo .tsm-portada.
+     cabecera propia con logo EXTERNO y CSS encapsulado bajo .tsm-portada.vista-web.
+     Vista foro = sin clase vista-web: ningun CSS del skin se aplica y el
+     diseno es el original exacto (solo queda la barra del boton). La
+     eleccion se guarda en localStorage (tsm-vista) y persiste al recargar.
      overall_header no se toca: sesion, MP y notificaciones siguen nativos.
      Vuelta atras: borrar la personalizacion / restaurar valor por defecto. -->
 <style>
-.tsm-portada{box-sizing:border-box;background:#071224;color:#eef4ff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;border-radius:18px;padding:0 18px 34px;margin:0 auto;max-width:1180px}
-.tsm-portada *{box-sizing:border-box}
-.tsm-portada a{color:#bcd6f5}
-.tsm-portada .tsm-hero{padding:22px 10px 26px;text-align:center;background:radial-gradient(circle at 50% -20%,#1d5c8a,#0a1931 62%);border-radius:0 0 18px 18px}
-.tsm-portada .tsm-hero-logo{display:block;width:min(920px,100%);height:auto;margin:0 auto 18px;border-radius:22px;border:1px solid rgba(34,211,238,.4);box-shadow:0 22px 55px rgba(0,0,0,.65)}
-.tsm-portada .tsm-hero-title{display:none;font-size:clamp(32px,6vw,56px);font-weight:900;margin:6px 0 18px}
-.tsm-portada .tsm-hero-title b{color:#22d3ee}
-.tsm-portada .tsm-hero-title small{display:block;font-size:16px;letter-spacing:3px;color:#bcd6f5;text-transform:uppercase;margin-top:6px}
-.tsm-portada .tsm-quick{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.tsm-portada .tsm-quick a{background:#22d3ee;color:#04202b;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px}
-.tsm-portada .tsm-quick a.tsm-alt{background:transparent;color:#eef4ff;border:1px solid #5b83b4}
-.tsm-portada .tsm-toggle{display:block;margin:16px auto 0;background:#16406e;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700;font-family:inherit}
-.tsm-portada .tsm-index-top{margin-top:14px}
-.tsm-portada .tsm-index-top .gensmall,.tsm-portada .tsm-index-top .nav{color:#7d97b8}
-.tsm-portada table.tsm-index{display:block;width:100%;border:0;background:transparent;border-collapse:separate}
-.tsm-portada table.tsm-index>tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:stretch}
-.tsm-portada table.tsm-index tr.tsm-tablehead{display:none}
-.tsm-portada table.tsm-index tr.tsm-catfoot{display:none}
-.tsm-portada table.tsm-index tr.tsm-cathead{display:block;grid-column:1/-1;margin-top:22px}
-.tsm-portada table.tsm-index tr.tsm-cathead>td{display:block;width:auto;background:transparent!important;background-image:none!important;border:0;border-bottom:1px solid #1e3a5f;padding:0 2px 8px}
-.tsm-portada table.tsm-index tr.tsm-cathead>td:last-child{display:none}
-.tsm-portada .tsm-cat-title .cattitle,.tsm-portada .tsm-cat-title a.cattitle{color:#22d3ee!important;font-size:15px;text-transform:uppercase;letter-spacing:2px;text-decoration:none}
-.tsm-portada .tsm-cat-title h2,.tsm-portada .tsm-cat-title h3{margin:0}
-.tsm-portada table.tsm-index tr.tsm-forumrow{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;background:linear-gradient(180deg,#0e2142,#0a1931);border:1px solid #1e3a5f;border-radius:15px;padding:16px 14px 14px;transition:border-color .15s,transform .15s}
-.tsm-portada table.tsm-index tr.tsm-forumrow:hover{border-color:#22d3ee;transform:translateY(-3px)}
-.tsm-portada table.tsm-index tr.tsm-forumrow>td{display:block;width:auto;height:auto;background:transparent!important;border:0;padding:0}
-.tsm-portada .tsm-folder img{max-width:46px;max-height:46px}
-.tsm-portada .tsm-main .forumlink,.tsm-portada .tsm-main a.forumlink{color:#eef4ff!important;font-weight:800;font-size:16px;text-decoration:none}
-.tsm-portada .tsm-main h2,.tsm-portada .tsm-main h3{margin:0}
-.tsm-portada .tsm-desc{display:block;color:#a9c2e2;font-size:12.5px;line-height:1.4}
-.tsm-portada .tsm-desc img{max-width:100%;height:auto;border-radius:10px}
-.tsm-portada .tsm-topics,.tsm-portada .tsm-posts{display:inline-block!important;color:#7d97b8;font-size:11.5px}
-.tsm-portada .tsm-topics .gensmall,.tsm-portada .tsm-posts .gensmall{color:#7d97b8}
-.tsm-portada .tsm-topics::after{content:" temas"}
-.tsm-portada .tsm-posts::after{content:" mensajes"}
-.tsm-portada .tsm-last{margin-top:auto;padding-top:9px!important;border-top:1px solid #1e3a5f!important;width:100%!important;color:#7d97b8;font-size:11.5px;line-height:1.4}
-.tsm-portada .tsm-last .gensmall{color:#7d97b8}
-.tsm-portada .tsm-last a{color:#bcd6f5;text-decoration:none}
-.tsm-portada .tsm-last .lastpost-avatar img{width:28px;height:28px;border-radius:50%;vertical-align:middle}
-.tsm-portada .tsm-stats{display:block;width:100%;border:1px solid #1e3a5f;border-radius:18px;background:linear-gradient(180deg,#0e2142,#0a1931);margin-top:34px;overflow:hidden}
-.tsm-portada .tsm-stats>tbody{display:block}
-.tsm-portada .tsm-stats tr{display:block}
-.tsm-portada .tsm-stats td{display:block;width:auto;background:transparent!important;border:0;padding:10px 18px;color:#bcd6f5}
-.tsm-portada .tsm-stats .cattitle,.tsm-portada .tsm-stats a.cattitle{color:#22d3ee!important;font-size:15px;text-transform:uppercase;letter-spacing:2px;text-decoration:none}
-.tsm-portada .tsm-stats .gensmall{color:#bcd6f5;font-size:13.5px;line-height:1.6}
-.tsm-portada .tsm-stats #i_whosonline{max-width:120px;height:auto}
-.tsm-portada .user_login_form{margin-top:18px;border-radius:14px;overflow:hidden}
-.tsm-portada.vista-foro{background:transparent;color:inherit;padding:0}
-.tsm-portada.vista-foro .tsm-hero{display:none}
-.tsm-portada.vista-foro table.tsm-index{display:table}
-.tsm-portada.vista-foro table.tsm-index>tbody{display:table-row-group}
-.tsm-portada.vista-foro table.tsm-index tr.tsm-tablehead{display:table-row}
-.tsm-portada.vista-foro table.tsm-index tr.tsm-catfoot{display:table-row}
-.tsm-portada.vista-foro table.tsm-index tr.tsm-cathead{display:table-row}
-.tsm-portada.vista-foro table.tsm-index tr.tsm-forumrow{display:table-row;background:none;border:0;transform:none}
-.tsm-portada.vista-foro table.tsm-index tr.tsm-forumrow>td{display:table-cell}
-.tsm-portada.vista-foro .tsm-topics::after,.tsm-portada.vista-foro .tsm-posts::after{content:""}
-.tsm-portada.vista-foro .tsm-last{border-top:0!important}
-@media(max-width:560px){.tsm-portada{padding:0 10px 26px}.tsm-portada table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:10px}.tsm-portada .tsm-desc{display:none}.tsm-portada .tsm-main a.forumlink{font-size:14px}}
+.tsm-portada.vista-web{box-sizing:border-box;background:#071224;color:#eef4ff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;border-radius:18px;padding:0 18px 34px;margin:0 auto;max-width:1180px}
+.tsm-portada.vista-web *{box-sizing:border-box}
+.tsm-portada.vista-web a{color:#bcd6f5}
+.tsm-portada.vista-web .tsm-hero{padding:22px 10px 26px;text-align:center;background:radial-gradient(circle at 50% -20%,#1d5c8a,#0a1931 62%);border-radius:0 0 18px 18px}
+.tsm-portada.vista-web .tsm-hero-logo{display:block;width:min(920px,100%);height:auto;margin:0 auto 18px;border-radius:22px;border:1px solid rgba(34,211,238,.4);box-shadow:0 22px 55px rgba(0,0,0,.65)}
+.tsm-portada.vista-web .tsm-hero-title{display:none;font-size:clamp(32px,6vw,56px);font-weight:900;margin:6px 0 18px}
+.tsm-portada.vista-web .tsm-hero-title b{color:#22d3ee}
+.tsm-portada.vista-web .tsm-hero-title small{display:block;font-size:16px;letter-spacing:3px;color:#bcd6f5;text-transform:uppercase;margin-top:6px}
+.tsm-portada.vista-web .tsm-quick{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.tsm-portada.vista-web .tsm-quick a{background:#22d3ee;color:#04202b;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:12px}
+.tsm-portada.vista-web .tsm-quick a.tsm-alt{background:transparent;color:#eef4ff;border:1px solid #5b83b4}
+.tsm-portada.vista-web .tsm-index-top{margin-top:14px}
+.tsm-portada.vista-web .tsm-index-top .gensmall,.tsm-portada.vista-web .tsm-index-top .nav{color:#7d97b8}
+.tsm-portada.vista-web table.tsm-index{display:block;width:100%;border:0;background:transparent;border-collapse:separate}
+.tsm-portada.vista-web table.tsm-index>tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:stretch}
+.tsm-portada.vista-web table.tsm-index tr.tsm-tablehead{display:none}
+.tsm-portada.vista-web table.tsm-index tr.tsm-catfoot{display:none}
+.tsm-portada.vista-web table.tsm-index tr.tsm-cathead{display:block;grid-column:1/-1;margin-top:22px}
+.tsm-portada.vista-web table.tsm-index tr.tsm-cathead>td{display:block;width:auto;background:transparent!important;background-image:none!important;border:0;border-bottom:1px solid #1e3a5f;padding:0 2px 8px}
+.tsm-portada.vista-web table.tsm-index tr.tsm-cathead>td:last-child{display:none}
+.tsm-portada.vista-web .tsm-cat-title .cattitle,.tsm-portada.vista-web .tsm-cat-title a.cattitle{color:#22d3ee!important;font-size:15px;text-transform:uppercase;letter-spacing:2px;text-decoration:none}
+.tsm-portada.vista-web .tsm-cat-title h2,.tsm-portada.vista-web .tsm-cat-title h3{margin:0}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;background:linear-gradient(180deg,#0e2142,#0a1931);border:1px solid #1e3a5f;border-radius:15px;padding:16px 14px 14px;transition:border-color .15s,transform .15s}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:hover{border-color:#22d3ee;transform:translateY(-3px)}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow>td{display:block;width:auto;height:auto;background:transparent!important;border:0;padding:0}
+.tsm-portada.vista-web .tsm-folder img{max-width:46px;max-height:46px}
+.tsm-portada.vista-web .tsm-main .forumlink,.tsm-portada.vista-web .tsm-main a.forumlink{color:#eef4ff!important;font-weight:800;font-size:16px;text-decoration:none}
+.tsm-portada.vista-web .tsm-main h2,.tsm-portada.vista-web .tsm-main h3{margin:0}
+.tsm-portada.vista-web .tsm-desc{display:block;color:#a9c2e2;font-size:12.5px;line-height:1.4}
+.tsm-portada.vista-web .tsm-desc img{max-width:100%;height:auto;border-radius:10px}
+.tsm-portada.vista-web .tsm-topics,.tsm-portada.vista-web .tsm-posts{display:inline-block!important;color:#7d97b8;font-size:11.5px}
+.tsm-portada.vista-web .tsm-topics .gensmall,.tsm-portada.vista-web .tsm-posts .gensmall{color:#7d97b8}
+.tsm-portada.vista-web .tsm-topics::after{content:" temas"}
+.tsm-portada.vista-web .tsm-posts::after{content:" mensajes"}
+.tsm-portada.vista-web .tsm-last{margin-top:auto;padding-top:9px!important;border-top:1px solid #1e3a5f!important;width:100%!important;color:#7d97b8;font-size:11.5px;line-height:1.4}
+.tsm-portada.vista-web .tsm-last .gensmall{color:#7d97b8}
+.tsm-portada.vista-web .tsm-last a{color:#bcd6f5;text-decoration:none}
+.tsm-portada.vista-web .tsm-last .lastpost-avatar img{width:28px;height:28px;border-radius:50%;vertical-align:middle}
+.tsm-portada.vista-web .tsm-stats{display:block;width:100%;border:1px solid #1e3a5f;border-radius:18px;background:linear-gradient(180deg,#0e2142,#0a1931);margin-top:34px;overflow:hidden}
+.tsm-portada.vista-web .tsm-stats>tbody{display:block}
+.tsm-portada.vista-web .tsm-stats tr{display:block}
+.tsm-portada.vista-web .tsm-stats td{display:block;width:auto;background:transparent!important;border:0;padding:10px 18px;color:#bcd6f5}
+.tsm-portada.vista-web .tsm-stats .cattitle,.tsm-portada.vista-web .tsm-stats a.cattitle{color:#22d3ee!important;font-size:15px;text-transform:uppercase;letter-spacing:2px;text-decoration:none}
+.tsm-portada.vista-web .tsm-stats .gensmall{color:#bcd6f5;font-size:13.5px;line-height:1.6}
+.tsm-portada.vista-web .tsm-stats #i_whosonline{max-width:120px;height:auto}
+.tsm-portada.vista-web .user_login_form{margin-top:18px;border-radius:14px;overflow:hidden}
+@media(max-width:560px){.tsm-portada.vista-web{padding:0 10px 26px}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:10px}.tsm-portada.vista-web .tsm-desc{display:none}.tsm-portada.vista-web .tsm-main a.forumlink{font-size:14px}}
+.tsm-portada .tsm-togglebar{text-align:right;padding:6px 2px}
+.tsm-portada .tsm-toggle{cursor:pointer;font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid #5b83b4;background:#16406e;color:#fff}
+.tsm-portada:not(.vista-web) .tsm-hero{display:none}
 </style>
 <div class="tsm-portada" id="tsm-portada">
+<div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="tsmCambiarVista()">Vista foro</button></div>
+<script type="text/javascript">
+function tsmAplicarVista(v){var p=document.getElementById('tsm-portada');if(v==='foro'){p.classList.remove('vista-web');}else{p.classList.add('vista-web');}document.getElementById('tsm-toggle').textContent=(v==='foro')?'Vista web':'Vista foro';try{localStorage.setItem('tsm-vista',v);}catch(e){}}
+function tsmCambiarVista(){var p=document.getElementById('tsm-portada');tsmAplicarVista(p.classList.contains('vista-web')?'foro':'web');}
+(function(){var v='web';try{v=localStorage.getItem('tsm-vista')||'web';}catch(e){}tsmAplicarVista(v);})();
+</script>
 <div class="tsm-hero">
 <img class="tsm-hero-logo" src="https://alantsm.github.io/playersearch/logo-tsm.webp" alt="TSM · TuSoccerManager · Desde 2010" width="1100" height="518" onerror="this.style.display='none';document.getElementById('tsm-hero-title').style.display='block';" />
 <div class="tsm-hero-title" id="tsm-hero-title">TSM <b>·</b> TuSoccerManager<small>Desde 2010</small></div>
@@ -74,7 +74,6 @@
 <a class="tsm-alt" href="https://alantsm.github.io/datacentre/">Central de datos</a>
 <a class="tsm-alt" href="https://alantsm.github.io/tsmhistoricalarchive/">Archivo Histórico</a>
 </div>
-<button type="button" class="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');p.classList.toggle('vista-foro');this.textContent=p.classList.contains('vista-foro')?'Vista web':'Vista foro';">Vista foro</button>
 </div>
 {JAVASCRIPT}
 <!-- BEGIN message_admin_index -->
