@@ -2,8 +2,11 @@
      Bloques y variables nativos intactos; se anade envoltorio .tsm-portada,
      cabecera propia con logo EXTERNO y CSS encapsulado bajo .tsm-portada.vista-web.
      Vista foro = sin clase vista-web: ningun CSS del skin se aplica y el
-     diseno es el original exacto (solo queda la barra del boton). La
-     eleccion se guarda en localStorage (tsm-vista) y persiste al recargar.
+     diseno es el original exacto (solo queda la barra del boton). Sin
+     script inline (ForoActivo no lo ejecuta en plantillas): el boton usa
+     onclick puro y la persistencia al cargar la hace toggle-vista.js,
+     pegado en Modulos -> Gestion de los codigos Javascript (En el indice).
+     Eleccion en localStorage (tsm-vista); por defecto Vista web.
      overall_header no se toca: sesion, MP y notificaciones siguen nativos.
      Vuelta atras: borrar la personalizacion / restaurar valor por defecto. -->
 <style>
@@ -58,13 +61,8 @@
 .tsm-portada .tsm-toggle{cursor:pointer;font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid #5b83b4;background:#16406e;color:#fff}
 .tsm-portada:not(.vista-web) .tsm-hero{display:none}
 </style>
-<div class="tsm-portada" id="tsm-portada">
-<div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="tsmCambiarVista()">Vista foro</button></div>
-<script type="text/javascript">
-function tsmAplicarVista(v){var p=document.getElementById('tsm-portada');if(v==='foro'){p.classList.remove('vista-web');}else{p.classList.add('vista-web');}document.getElementById('tsm-toggle').textContent=(v==='foro')?'Vista web':'Vista foro';try{localStorage.setItem('tsm-vista',v);}catch(e){}}
-function tsmCambiarVista(){var p=document.getElementById('tsm-portada');tsmAplicarVista(p.classList.contains('vista-web')?'foro':'web');}
-(function(){var v='web';try{v=localStorage.getItem('tsm-vista')||'web';}catch(e){}tsmAplicarVista(v);})();
-</script>
+<div class="tsm-portada vista-web" id="tsm-portada">
+<div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
 <div class="tsm-hero">
 <img class="tsm-hero-logo" src="https://alantsm.github.io/playersearch/logo-tsm.webp" alt="TSM · TuSoccerManager · Desde 2010" width="1100" height="518" onerror="this.style.display='none';document.getElementById('tsm-hero-title').style.display='block';" />
 <div class="tsm-hero-title" id="tsm-hero-title">TSM <b>·</b> TuSoccerManager<small>Desde 2010</small></div>
