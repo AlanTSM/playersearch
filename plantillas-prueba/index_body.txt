@@ -206,14 +206,14 @@
    ninguna regla anterior de .tsm-stats la reabra; en Vista foro
    (sin .vista-web) ambas tablas vuelven tal cual, originales. */
 .tsm-portada.vista-web .tsm-stats,.tsm-portada.vista-web .tsm-legend,#tsm-portada.vista-web>table.tsm-stats,#tsm-portada.vista-web>table.tsm-legend{display:none!important;visibility:hidden!important}
-/* Secciones mas abajo + puntito rojo (Gary, 26/12/2026): el lateral
+/* Secciones mas abajo + puntito verde (Gary, 26/12/2026): el lateral
    arranca un poco mas abajo y al hacer scroll se pega a 50px del
    borde superior, para que el titulo SECCIONES no quede cortado bajo
-   la barra de ForoActivo. El puntito rojo lo pone toggle-vista.js
+   la barra de ForoActivo. El puntito verde lo pone toggle-vista.js
    junto al nombre de la seccion si algun subforo suyo tiene mensajes
    nuevos; su title muestra "Mensajes nuevos" al pasar el cursor. */
 @media(min-width:1280px){.tsm-portada.vista-web .tsm-sidebar{top:50px;max-height:calc(100vh - 62px);margin-top:50px}}
-.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.28);vertical-align:middle;cursor:help;transition:transform .15s}
+.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 2px rgba(34,197,94,.30);vertical-align:middle;cursor:help;transition:transform .15s}
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-dot:hover{transform:scale(1.3)}
 /* Moderador fuera + subforos + restos nativos (Gary, 26/12/2026):
    en Vista web no se muestra "Moderador: ..." (ahorra espacio en la
@@ -231,7 +231,7 @@
 .tsm-portada.vista-web .tsm-index-top,.tsm-portada.vista-web .tsm-admin-msg,.tsm-portada.vista-web .tsm-login-header,.tsm-portada.vista-web .tsm-login-footer,.tsm-portada.vista-web .tsm-native-links,.tsm-portada.vista-web .tsm-forum-images{display:none!important;visibility:hidden!important}
 /* Puntito lateral alineado a la derecha del nombre de seccion. */
 .tsm-portada.vista-web .tsm-sidebar a{display:flex;align-items:center;gap:6px}
-.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{flex:0 0 auto;margin-left:auto;width:10px;height:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 3px rgba(239,68,68,.25),0 2px 6px rgba(0,0,0,.45)}
+.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{flex:0 0 auto;margin-left:auto;width:10px;height:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 3px rgba(34,197,94,.30),0 2px 6px rgba(0,0,0,.45)}
 .tsm-portada.vista-web .tsm-sidebar a.tsm-has-new{color:#fff}
 /* Vista foro = original exacto: nada del skin ni de lo inyectado por
    JS se ve, y lo nativo oculto en Vista web se restaura. Solo queda
@@ -262,6 +262,20 @@
 .tsm-portada.vista-web .tsm-menu .tsm-sep{display:block;margin:8px 2px 2px}
 .tsm-portada.vista-web .tsm-menu .tsm-head{display:block;padding:8px 8px 6px}
 .tsm-portada.vista-web .tsm-hero-title .tsm-accent{color:#22d3ee}
+/* Tarjeta con mensajes nuevos + puntito lateral verde (Gary, 26/12/2026):
+   la tarjeta del subforo con novedades toma una tonalidad verdosa
+   claramente distinta de las demas, con borde verde y textos en tonos
+   claros para que todo se siga leyendo comodamente. El puntito del
+   lateral pasa de rojo a verde, a juego con el del icono. Solo Vista
+   web: en Vista foro la tabla original no lleva ninguna de estas
+   reglas (la clase tsm-new no pinta nada sin .vista-web). */
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow.tsm-new{background:linear-gradient(180deg,#14532d,#0c3524);border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.45),0 10px 26px rgba(0,0,0,.35)}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow.tsm-new:hover{border-color:#4ade80}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-main a.forumlink{color:#f0fdf4!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-desc,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-topics,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-posts,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-topics .gensmall,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-posts .gensmall,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last .gensmall{color:#bbf7d0}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last{border-top-color:rgba(74,222,128,.45)!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last a,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{color:#dcfce7}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks{color:#86efac}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend').forEach(function(el){el.hidden=w;if(w){el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>

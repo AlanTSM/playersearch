@@ -99,6 +99,7 @@
       row._tsmIcon=true;
       var img=cell.querySelector('img');
       var nuevo=esNuevo(img);
+      if(nuevo)row.classList.add('tsm-new');
       var span=document.createElement('span');
       span.className='tsm-icon'; span.style.background=icono[0];
       span.setAttribute('role','img'); span.setAttribute('aria-label',nombre);
@@ -145,7 +146,7 @@
         try{history.replaceState(null,'',a.getAttribute('href'));}catch(e){}
       });
     });
-    // Puntito rojo en el lateral: si algun subforo de la seccion tiene
+    // Puntito verde en el lateral: si algun subforo de la seccion tiene
     // mensajes nuevos, punto junto al nombre con title "Mensajes
     // nuevos" (tooltip al pasar el cursor). Se recorre en orden del
     // documento: cada foro cuenta para la ultima seccion conocida del
@@ -163,9 +164,10 @@
         if(enlaces[row.id])seccion=row.id;
         return;
       }
-      if(!seccion)return;
       var img=row.querySelector('td.tsm-folder img');
-      if(!esNuevo(img)&&!row.querySelector('.tsm-icon .tsm-dot'))return;
+      var hayNuevo=esNuevo(img)||!!row.querySelector('.tsm-icon .tsm-dot');
+      row.classList.toggle('tsm-new',hayNuevo);
+      if(!seccion||!hayNuevo)return;
       var enlace=enlaces[seccion];
       if(!enlace||enlace.querySelector('.tsm-side-dot'))return;
       var punto=document.createElement('span');
