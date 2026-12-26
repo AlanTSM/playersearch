@@ -132,3 +132,25 @@ En produccion, solo con OK explicito de Gary y copia previa.
   completo, ese override ya no hace falta (el contenedor verde
   era el cesped del tema asomando; ahora asoma a proposito fuera
   del marco, nunca dentro).
+
+## Pulidos Relevito + Gary, 26/12/2026 (noche)
+- Barra superior propia #tsm-web-topbar inyectada en subforos,
+  temas, perfil y MP (TSM TV, Paginas, Buscar jugadores,
+  Clasificaciones y datos, Tu Presupuesto horizontal entre
+  Clasificaciones y Tutorial, Tutorial, MP/Mi cuenta o Iniciar
+  sesion/Registrarse segun sesion nativa detectada). Cabecera
+  nativa Foroactivo/enlaces clasicos oculta solo en Vista web;
+  Vista foro original exacto y sin barra propia.
+- Estilo pagina web, no solo azul marino: filas forumline como
+  tarjetas separadas con esquinas redondeadas y hover, migas y
+  paginacion en pastillas, perfil del autor como tarjeta,
+  postbody mas grande/legible, fuente system-ui como la portada.
+- Iconos BBCode respuesta rapida visibles: barra SCEditor clara
+  (#eef4ff) y botones con fondo claro, sin filtro/opacidad.
+- Movil ~400px: overflow-x oculto, marco con margenes pequenos,
+  tablas con scroll horizontal propio, menus acotados a 92vw y
+  desplegable horizontal centrado.
+- Copias previas *.bak-antes-pulidos-relevito-20261226. Orden:
+  sustituir JS skin-navegacion (En todas las paginas, sin
+  duplicar) en el foro de pruebas y comprobar subforo, tema
+  (respuesta rapida), perfil y MP en ambas vistas y en movil.

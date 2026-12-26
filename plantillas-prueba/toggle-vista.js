@@ -39,6 +39,35 @@
     if(te)te.classList.toggle('tsm-on',region==='europa');
     if(ta)ta.classList.toggle('tsm-on',region==='america');
   };
+
+  // Cabecera nativa de Foroactivo (logo Foroactivo.com, titulo del
+  // foro de pruebas, descripcion y enlaces clasicos Indice/
+  // Calendario/FAQ/Buscar/... de la captura de Gary): se marca para
+  // ocultarla SOLO en Vista web. En Vista foro vuelve tal cual,
+  // original exacto. No se borra nada del DOM: sesion, MP y
+  // permisos nativos siguen intactos.
+  function marcarCabeceraNativa(){
+    var candidatos=document.querySelectorAll('#i_logo,.maintitle,a.mainmenu,img[alt*="Foroactivo"],img[src*="foroactivo"]');
+    candidatos.forEach(function(el){
+      if(el.closest&&el.closest('.tsm-portada'))return;
+      var nodo=el;
+      // Subir a la tabla/tr de cabecera mas cercana que no contenga
+      // la portada ni la tabla de foros.
+      while(nodo&&nodo!==document.body){
+        var tag=(nodo.tagName||'').toLowerCase();
+        if((tag==='table'||tag==='tr'||tag==='div')&&!(nodo.querySelector&&nodo.querySelector('.tsm-portada,table.tsm-index,.forumline'))){
+          nodo.classList.add('tsm-native-header');
+          if(tag==='table')break;
+        }
+        nodo=nodo.parentElement;
+      }
+      el.classList.add('tsm-native-header');
+    });
+  }
+  function sincronizarCabeceraNativa(web){
+    marcarCabeceraNativa();
+    if(document.body)document.body.classList.toggle('tsm-ocultar-cabecera-nativa',!!web);
+  }
   function aplicar() {
     var p=document.getElementById('tsm-portada'),b=document.getElementById('tsm-toggle');
     if(!p||!b)return false;
@@ -46,6 +75,7 @@
     document.documentElement.classList.add('tsm-cesped');
     if(document.body)document.body.classList.add('tsm-cesped');
     p.classList.toggle('vista-web',v!=='foro');
+    sincronizarCabeceraNativa(v!=='foro');
     b.textContent = v==='foro' ? 'Vista web' : 'Vista foro';
     // El selector nunca debe quedar oculto en la portada: se limpia
     // cualquier hidden/estilo inline que lo tape (el CSS de la
@@ -78,6 +108,7 @@
     if(!b._tsmVista){b._tsmVista=true;b.removeAttribute('onclick');
       b.addEventListener('click',function(){
         var w=p.classList.toggle('vista-web');
+        sincronizarCabeceraNativa(w);
         sincronizarNativo();
         if(!w){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
         b.textContent=w?'Vista foro':'Vista web';

@@ -74,6 +74,52 @@
   'body.tsm-nav-web font[color="#000000"],body.tsm-nav-web font[color="black"],body.tsm-nav-web font[color="navy"],body.tsm-nav-web font[color="darkblue"],body.tsm-nav-web font[color="blue"],body.tsm-nav-web font[color="darkred"],body.tsm-nav-web font[color="maroon"],body.tsm-nav-web font[color="darkgreen"],body.tsm-nav-web font[color="green"],body.tsm-nav-web font[color="purple"],body.tsm-nav-web font[color="brown"],body.tsm-nav-web font[color="gray"],body.tsm-nav-web font[color="grey"]{color:#e8f2ff!important}',
   'body.tsm-nav-web img{max-width:100%}',
   'body.tsm-nav-web .pagination a,body.tsm-nav-web .gensmall a{font-weight:bold}',
+  // Pulidos Relevito + Gary 26/12/2026: cabecera nativa fuera en
+  // Vista web, barra superior propia tambien en navegacion (no se
+  // pierde al entrar en subforos/temas), iconos BBCode visibles,
+  // sin desborde movil y paginas con estilo pagina web (tarjetas,
+  // botones y estructura como la portada, no solo azul marino).
+  'body.tsm-nav-web .tsm-native-header{display:none!important;visibility:hidden!important}',
+  'body:not(.tsm-nav-web) #tsm-web-topbar{display:none!important}',
+  'body.tsm-nav-web{font-family:system-ui,"Segoe UI",Roboto,Verdana,Arial,sans-serif!important;overflow-x:hidden!important}',
+  'html.tsm-nav-web{overflow-x:hidden!important}',
+  'body.tsm-nav-web .bodyline{max-width:1180px!important;margin:14px auto!important;box-sizing:border-box!important}',
+  '#tsm-web-topbar{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;background:linear-gradient(180deg,#0e2142,#0a1931);border:1px solid #1e3a5f;border-bottom:3px solid #22d3ee;border-radius:11px;padding:6px;margin:0 0 12px;position:relative;z-index:60;font-family:system-ui,"Segoe UI",Roboto,sans-serif}',
+  '#tsm-web-topbar a,#tsm-web-topbar button{background:#16406e;color:#fff;border:1px solid #2b4a73;border-radius:7px;padding:5px 7px;text-decoration:none;font-weight:700;font-size:11.5px;line-height:1.2;white-space:nowrap;cursor:pointer;font-family:inherit}',
+  '#tsm-web-topbar a:hover,#tsm-web-topbar button:hover{border-color:#22d3ee;color:#fff;text-decoration:none}',
+  '#tsm-web-topbar .tsm-live{background:#dc2626;border-color:#f87171}',
+  '#tsm-web-topbar .tsm-dd{position:relative;display:inline-block}',
+  '#tsm-web-topbar .tsm-menu{display:none;position:absolute;top:100%;left:0;min-width:215px;background:#0a1931;border:1px solid #22d3ee;border-radius:0 12px 12px 12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.65);z-index:70;text-align:left}',
+  '#tsm-web-topbar .tsm-dd:hover .tsm-menu,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu{display:block}',
+  '#tsm-web-topbar .tsm-menu a{display:block;border:0;background:transparent;border-radius:8px;padding:7px 8px;font-weight:600}',
+  '#tsm-web-topbar .tsm-menu a:hover{background:#16406e}',
+  '#tsm-web-topbar .tsm-menu .tsm-sep{display:block;border-top:1px solid #1e3a5f;margin:8px 2px 2px}',
+  '#tsm-web-topbar .tsm-menu .tsm-head{display:block;color:#22d3ee;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 8px 6px;font-weight:800}',
+  '#tsm-web-topbar .tsm-menu.tsm-right{left:auto;right:0}',
+  '#tsm-web-topbar .tsm-menu.tsm-menu-horizontal{min-width:0;width:max-content;max-width:min(92vw,560px)}',
+  '#tsm-web-topbar .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}',
+  '#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{white-space:nowrap}',
+  '#tsm-web-topbar .tsm-login{background:#22c55e;border-color:#86efac;color:#052e16}',
+  '#tsm-web-topbar .tsm-register{background:transparent;border-color:#22d3ee}',
+  // Estilo pagina web: filas como tarjetas, cabeceras de seccion,
+  // migas y paginacion en pastillas, mensajes como tarjetas.
+  'body.tsm-nav-web table.forumline{border-spacing:0 5px!important;background:transparent!important;border:0!important;overflow:visible}',
+  'body.tsm-nav-web table.forumline td{border-top:1px solid #1e3a5f!important;border-bottom:1px solid #1e3a5f!important}',
+  'body.tsm-nav-web table.forumline td:first-child{border-left:1px solid #1e3a5f!important;border-radius:12px 0 0 12px!important}',
+  'body.tsm-nav-web table.forumline td:last-child{border-right:1px solid #1e3a5f!important;border-radius:0 12px 12px 0!important}',
+  'body.tsm-nav-web table.forumline tr:hover td{background-color:#16345e!important}',
+  'body.tsm-nav-web .nav,body.tsm-nav-web .breadcrumb{display:inline-block;background:rgba(10,25,49,.85);border:1px solid #1e3a5f;border-radius:999px;padding:6px 12px;margin:4px 0}',
+  'body.tsm-nav-web .pagination a,body.tsm-nav-web .pagination strong{display:inline-block;background:#16406e;border:1px solid #2b4a73;border-radius:999px;padding:3px 10px;margin:2px}',
+  'body.tsm-nav-web .postbody{font-size:14px!important;line-height:1.65!important}',
+  'body.tsm-nav-web .poster-profile,body.tsm-nav-web .postprofile{background:#0a1931!important;border:1px solid #1e3a5f!important;border-radius:12px!important;padding:10px!important}',
+  'body.tsm-nav-web a img{border-radius:6px}',
+  // Iconos BBCode de respuesta rapida visibles: barra clara y
+  // botones con fondo claro (antes invisibles sobre azul noche).
+  'body.tsm-nav-web .sceditor-toolbar,body.tsm-nav-web .sceditor-group{background:#eef4ff!important;border:1px solid #7dd3fc!important;border-radius:10px!important;padding:4px!important}',
+  'body.tsm-nav-web .sceditor-button,body.tsm-nav-web .button2,body.tsm-nav-web input[type="image"]{background:#eef4ff!important;border:1px solid #bcd6f5!important;border-radius:8px!important;padding:4px!important;opacity:1!important;filter:none!important}',
+  'body.tsm-nav-web .sceditor-button img,body.tsm-nav-web .button2 img,body.tsm-nav-web #quick_reply img,body.tsm-nav-web .quick-reply img{opacity:1!important;filter:none!important;visibility:visible!important}',
+  'body.tsm-nav-web .sceditor-container,body.tsm-nav-web .sceditor-container iframe,body.tsm-nav-web textarea#text_editor_textarea{background:#fff!important;color:#0a1931!important;border-radius:12px!important}',
+  '@media(max-width:760px){body.tsm-nav-web .bodyline{margin:8px 6px!important;padding:8px!important}body.tsm-nav-web table.forumline{display:block;max-width:100%;overflow-x:auto}body.tsm-nav-web td{word-break:break-word}body.tsm-nav-web img{max-width:100%!important;height:auto}#tsm-web-topbar{justify-content:center}#tsm-web-topbar .tsm-menu{max-width:92vw}#tsm-web-topbar .tsm-menu.tsm-menu-horizontal{left:50%;transform:translateX(-50%);justify-content:center}}',
   '#tsm-nav-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;background:#16406e;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:8px 16px;font:bold 12px Verdana,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}',
   '#tsm-nav-toggle:hover{background:#1d5a96}',
   '@media(max-width:760px){body.tsm-nav-web .bodyline{padding:8px!important;border-radius:8px!important}body.tsm-nav-web td.row1,body.tsm-nav-web td.row2,body.tsm-nav-web td.row3{padding:6px!important}}'
@@ -99,6 +145,52 @@
       for(var i=0;i<imgs.length;i++){if(esNuevo(imgs[i])){tr.classList.add('tsm-row-new');break;}}
     });
   }
+
+  function marcarCabeceraNativa(){
+    document.querySelectorAll('#i_logo,.maintitle,a.mainmenu,img[alt*="Foroactivo"],img[src*="foroactivo"]').forEach(function(el){
+      if(el.closest&&el.closest('#tsm-web-topbar'))return;
+      var nodo=el;
+      while(nodo&&nodo!==document.body){
+        var tag=(nodo.tagName||'').toLowerCase();
+        if((tag==='table'||tag==='tr'||tag==='div')&&!(nodo.querySelector&&nodo.querySelector('.forumline,#tsm-web-topbar'))){
+          nodo.classList.add('tsm-native-header');
+          if(tag==='table')break;
+        }
+        nodo=nodo.parentElement;
+      }
+      el.classList.add('tsm-native-header');
+    });
+  }
+  function crearBarraWeb(){
+    if(document.getElementById('tsm-web-topbar'))return;
+    var logueado=!!document.querySelector('a[href*="/privmsg"],a[href*="logout"]');
+    var nav=document.createElement('nav');nav.id='tsm-web-topbar';nav.setAttribute('aria-label','Navegacion TSM');
+    nav.innerHTML=
+    '<a class="tsm-live" href="https://www.youtube.com/@KevinAnthony_TSM" target="_blank" rel="noopener">&#9679; TSM TV</a>'+
+    '<span class="tsm-dd"><button type="button">P&#225;ginas &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h37-directory-html" target="_blank" rel="noopener">Directorio</a><a href="https://www.tusoccermanager.com/h56" target="_blank" rel="noopener">Minijuegos</a></span></span>'+
+    '<a href="https://alantsm.github.io/playersearch/" target="_blank" rel="noopener">Buscar jugadores</a>'+
+    '<span class="tsm-dd"><button type="button">Clasificaciones y datos &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h100-primeradivision-html" target="_blank" rel="noopener">Primera Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h102-segundadivision-html" target="_blank" rel="noopener">Segunda Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h182-superligaamericanacast38-html" target="_blank" rel="noopener">Superliga americana</a><a href="https://www.tusoccermanager.com/h180-championsleaguet38-html" target="_blank" rel="noopener">UEFA Champions League</a><a href="https://www.tusoccermanager.com/h181-europaleaguet38-html" target="_blank" rel="noopener">UEFA Europa League</a><a href="https://www.tusoccermanager.com/h183-libertadorest38-html" target="_blank" rel="noopener">Copa Libertadores</a><a href="https://www.tusoccermanager.com/h188-copatsmt38-html" target="_blank" rel="noopener">Copa TSM</a><span class="tsm-sep"></span><span class="tsm-head">Datos e hist&#243;rico</span><a href="https://alantsm.github.io/datacentre/" target="_blank" rel="noopener">Central de datos</a><a href="https://alantsm.github.io/tsmhistoricalarchive/" target="_blank" rel="noopener">Archivo Hist&#243;rico</a></span></span>'+
+    '<span class="tsm-dd"><button type="button">Tu Presupuesto &#9662;</button><span class="tsm-menu tsm-menu-horizontal"><a href="https://www.tusoccermanager.com/f233-economia" target="_blank" rel="noopener">Ver mi presupuesto</a><a href="https://www.tusoccermanager.com/f233-economia" target="_blank" rel="noopener">Movimientos</a><a href="https://www.tusoccermanager.com/f354-objetivos" target="_blank" rel="noopener">Objetivos y marketing</a></span></span>'+
+    '<a href="https://www.tusoccermanager.com/h153" target="_blank" rel="noopener">Tutorial</a>'+
+    (logueado?
+      '<a href="/privmsg?folder=inbox" title="Mensajes privados" target="_blank" rel="noopener">&#9993; MP</a><span class="tsm-dd"><button type="button">Mi cuenta &#9662;</button><span class="tsm-menu tsm-right"><a href="/profile?mode=editprofile" target="_blank" rel="noopener">Mi perfil</a><a href="/privmsg?folder=inbox" target="_blank" rel="noopener">Mensajes privados</a><a href="/search" target="_blank" rel="noopener">Mensajes recientes</a></span></span>'
+      :'<a class="tsm-login" href="/login">Iniciar sesi&#243;n</a><a class="tsm-register" href="/register">Registrarse</a>');
+    var destino=document.querySelector('.bodyline')||document.body;
+    if(destino===document.body)document.body.insertBefore(nav,document.body.firstChild);
+    else destino.insertBefore(nav,destino.firstChild);
+    nav.querySelectorAll('.tsm-dd > button').forEach(function(btn){
+      btn.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        var d=btn.parentElement,open=d.classList.contains('tsm-open');
+        nav.querySelectorAll('.tsm-dd.tsm-open').forEach(function(x){x.classList.remove('tsm-open');});
+        if(!open)d.classList.add('tsm-open');
+      });
+    });
+    if(!document._tsmNavDdClose){document._tsmNavDdClose=true;
+      document.addEventListener('click',function(){
+        document.querySelectorAll('#tsm-web-topbar .tsm-dd.tsm-open').forEach(function(x){x.classList.remove('tsm-open');});
+      });}
+  }
   function aplicar(){
     if(!document.getElementById('tsm-nav-css')){
       var st=document.createElement('style');st.id='tsm-nav-css';st.textContent=CSS;
@@ -121,6 +213,8 @@
       document.body.appendChild(b);
     }
     b.textContent=web?'Vista foro':'Vista web';
+    marcarCabeceraNativa();
+    crearBarraWeb();
     marcarNuevos();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();

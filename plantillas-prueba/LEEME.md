@@ -440,3 +440,39 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   re-pegar/publicar index_body y sustituir el JS "toggle-vista"
   (En el indice, sin duplicar); comprobar boton visible abajo a la
   derecha en ambas vistas, clic ida y vuelta y recarga en cada una.
+
+## Pulidos Relevito + Gary, 26/12/2026 (noche)
+- Gary pregunto si los seis pulidos de Relevito estaban hechos: NO,
+  quedaban pendientes. Esta pasada los aborda en fuente:
+  1 cabecera nativa blanca/enlaces clasicos (captura de Gary:
+  Foroactivo.com, tsm-portada-prueba, descripcion e Indice/
+  Calendario/Ultimas imagenes/Toda la Actividad/FAQ/Buscar/
+  Miembros/Grupos/Registrarse/Conectarse) fuera SOLO en Vista web
+  (toggle-vista.js marca .tsm-native-header; Vista foro original);
+  2 autor del ultimo mensaje en tarjeta con contraste comodo
+  (#dbeafe texto, #7dd3fc autor en negrita);
+  3 iconos BBCode respuesta rapida: en skin-navegacion (barra clara);
+  4 barra superior propia tambien en subforos/temas/perfil/MP
+  (skin-navegacion inyecta #tsm-web-topbar, sin duplicar la nativa,
+  que se oculta en Vista web);
+  5 desborde movil ~400px: rejilla minmax(0,1fr), overflow-x
+  oculto, menus acotados a 92vw, calendario minmax(0,1fr);
+  6 limpieza: fuera el logo externo que devolvia 404 (manda el
+  titulo de texto TuSoccerManager). El /10713.js huerfano y las
+  imagenes de ejemplo 404 son del foro de pruebas instalado, no de
+  esta fuente: borrar esa entrada JS huerfana en el panel si sigue.
+- Contadores de tarjeta uno al lado del otro: "X temas · X
+  mensajes" en la misma linea (antes uno encima del otro).
+- Tu Presupuesto entre Clasificaciones y datos y Tutorial, visible
+  tambien sin sesion para previsualizar como quedara en TSM (antes
+  solo con sesion, por eso Gary no lo veia), con Ver mi
+  presupuesto / Movimientos / Objetivos y marketing y desplegable
+  HORIZONTAL (flex fila) como en TSM.
+- Copias previas *.bak-antes-pulidos-relevito-20261226. Orden
+  (solo pruebas): aplicar index_body (edicion dirigida si la viva
+  conserva bloques que la fuente no tenga), sustituir JS
+  toggle-vista (En el indice) y skin-navegacion (En todas las
+  paginas), sin duplicar entradas; comprobar cabecera nativa
+  fuera en Vista web y de vuelta en Vista foro, contadores en
+  linea, Tu Presupuesto horizontal, barra en subforo/tema, BBCode
+  visible y movil ~400px sin desborde.
