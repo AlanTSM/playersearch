@@ -23,7 +23,7 @@
   'body.tsm-nav-web td{background-color:#122c52!important;color:#e8f2ff!important;border-color:#1e4a7a!important}',
   'body.tsm-nav-web th,body.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,body.tsm-nav-web td.catBottom{background:linear-gradient(90deg,#0a1931,#16406e)!important;color:#fff!important;border-bottom:2px solid #22d3ee!important;padding:9px 10px!important}',
   'body.tsm-nav-web td.row1,body.tsm-nav-web td.row2,body.tsm-nav-web td.row3,body.tsm-nav-web td.row3Right,body.tsm-nav-web td.spaceRow{background:#122c52!important;color:#e8f2ff!important;border-color:#1e4a7a!important;padding:8px 10px!important}',
-  'body.tsm-nav-web tr.tsm-row-new>td{background:linear-gradient(90deg,#14532d,#0c3524)!important;color:#dcfce7!important}',
+  'body.tsm-nav-web tr.tsm-row-new:has(>td a.topictitle)>td{background:linear-gradient(90deg,#14532d,#0c3524)!important;color:#dcfce7!important}',
   'body.tsm-nav-web a{color:#7dd3fc!important;text-decoration:none!important}',
   'body.tsm-nav-web a:hover{color:#22d3ee!important;text-decoration:underline!important}',
   'body.tsm-nav-web a.topictitle,body.tsm-nav-web a.forumlink{color:#f0f9ff!important;font-weight:bold!important;font-size:13px!important}',
@@ -82,8 +82,15 @@
     return /folder[_-]?new|new[_-]?post/.test((img.getAttribute('src')||'').toLowerCase());
   }
   function marcarNuevos(){
+    // Solo filas de tema: enlace de tema en una celda directa de la
+    // fila e icono de novedades tambien en celda directa. Asi las
+    // filas contenedor (bodyline/forumline/leyenda), que envuelven
+    // la tabla de temas en tablas anidadas, nunca se marcan y el
+    // contenedor no se tine de verde.
     document.querySelectorAll('tr').forEach(function(tr){
-      var imgs=tr.querySelectorAll('img');
+      tr.classList.remove('tsm-row-new');
+      if(!tr.querySelector(':scope>td a.topictitle'))return;
+      var imgs=tr.querySelectorAll(':scope>td img');
       for(var i=0;i<imgs.length;i++){if(esNuevo(imgs[i])){tr.classList.add('tsm-row-new');break;}}
     });
   }

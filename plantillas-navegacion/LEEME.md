@@ -93,3 +93,23 @@ En produccion, solo con OK explicito de Gary y copia previa.
   *.bak-antes-contraste-20261226. Orden: sustituir el JS
   «skin-navegacion» (En todas las paginas, sin duplicar) en el
   foro de pruebas y comprobar subforo, tema, perfil y MP.
+
+## Contenedor verde por marcarNuevos, 26/12/2026
+- Causa: marcarNuevos() recorria TODAS las filas y buscaba el
+  icono de novedades en cualquier descendiente; las filas
+  contenedor (bodyline/forumline) envuelven la tabla de temas en
+  tablas anidadas, asi que heredaban el icono de un tema nuevo,
+  se marcaban tsm-row-new y su celda directa (todo el contenedor)
+  se tinia de verde. Igual la leyenda.
+- Arreglo: solo filas de tema. Se exige enlace a.topictitle en
+  una celda directa (:scope>td) y el icono tambien en celda
+  directa (:scope>td img); antes de marcar se quita la clase.
+  Guarda CSS extra: la regla verde solo aplica a
+  tr.tsm-row-new:has(>td a.topictitle).
+- Probado en Node con DOM simulado: contenedor, leyenda, tema
+  leido y tema con icono solo anidado sin marcar; solo el tema
+  nuevo marcado. Vista foro intacta.
+- Copias previas *.bak-antes-marcar-nuevos-20261226. Orden:
+  sustituir el JS «skin-navegacion» (En todas las paginas, sin
+  duplicar) en el foro de pruebas y comprobar subforo/MP sin
+  contenedor verde y tema nuevo en verdoso.
