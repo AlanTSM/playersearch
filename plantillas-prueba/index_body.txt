@@ -200,6 +200,12 @@
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-head{font-size:10px;letter-spacing:1.6px;padding:0 8px 7px}
 .tsm-portada.vista-web .tsm-sidebar a{font-size:13px;padding:7px 8px;border-radius:8px}
 }
+/* Ocultar nativo en Vista web (Gary, 26/12/2026): el texto de
+   "Quien esta en linea" ya vive en los 4 recuadros y la leyenda de
+   iconos no aporta en el skin. Regla final con !important para que
+   ninguna regla anterior de .tsm-stats la reabra; en Vista foro
+   (sin .vista-web) ambas tablas vuelven tal cual, originales. */
+.tsm-portada.vista-web .tsm-stats,.tsm-portada.vista-web .tsm-legend{display:none!important}
 @media(max-width:560px){.tsm-portada.vista-web{padding:0 8px 20px}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:8px}.tsm-portada.vista-web .tsm-main a.forumlink{font-size:13px}.tsm-portada.vista-web .tsm-icon{width:44px;height:44px}.tsm-portada.vista-web .tsm-icon svg{width:34px;height:34px;max-width:34px;max-height:34px}.tsm-portada.vista-web .tsm-calgrid>div{min-height:34px;font-size:11px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
@@ -415,7 +421,7 @@
 {CHATBOX_BOTTOM}
 <br clear="all" />
 <!-- BEGIN switch_legend -->
-<table border="0" cellspacing="3" cellpadding="0" align="center">
+<table class="tsm-legend" border="0" cellspacing="3" cellpadding="0" align="center">
 	<tr>
 		<td align="center" width="20"><img src="{FORUM_NEW_IMG}" alt="{L_NEW_POSTS}" loading="lazy" /></td>
 		<td><span class="gensmall">{L_NEW_POSTS}</span></td>
