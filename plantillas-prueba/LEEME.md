@@ -421,3 +421,22 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   "toggle-vista" (En el indice, sin duplicar); comprobar foto
   126x45 sin deformar, tarjeta no mas alta de lo debido, tooltip
   "i" con el texto y Vista foro original.
+
+## Vista foro visible en portada, 26/12/2026
+- Diagnostico: el boton "Vista foro" vivia en una barra estatica
+  arriba del todo, sin posicion ni z-index, asi que la cabecera
+  nativa, la toolbar de ForoActivo o el lateral sticky podian
+  taparlo. Ademas el onclick de respaldo solo restauraba cifras y
+  leyenda, no el resto de bloques nativos ocultos en Vista web.
+- Arreglo en fuente: la barra del selector va fija abajo a la
+  derecha (como en navegacion), z-index 9999 y visible forzada en
+  ambas vistas; toggle-vista.js limpia cualquier hidden/estilo
+  inline del boton al aplicar; el onclick restaura todos los
+  bloques nativos; en Vista foro la carpeta nativa se fuerza
+  visible. Vista foro sigue siendo el original exacto, solo queda
+  el boton selector.
+- Cambian index_body.txt y toggle-vista.js; copias previas
+  *.bak-antes-vista-foro-visible-20261226. Orden (solo pruebas):
+  re-pegar/publicar index_body y sustituir el JS "toggle-vista"
+  (En el indice, sin duplicar); comprobar boton visible abajo a la
+  derecha en ambas vistas, clic ida y vuelta y recarga en cada una.

@@ -47,6 +47,12 @@
     if(document.body)document.body.classList.add('tsm-cesped');
     p.classList.toggle('vista-web',v!=='foro');
     b.textContent = v==='foro' ? 'Vista web' : 'Vista foro';
+    // El selector nunca debe quedar oculto en la portada: se limpia
+    // cualquier hidden/estilo inline que lo tape (el CSS de la
+    // plantilla ya lo fija abajo a la derecha con z-index alto).
+    b.hidden=false; b.removeAttribute('aria-hidden');
+    b.style.removeProperty('display'); b.style.removeProperty('visibility'); b.style.removeProperty('opacity');
+    if(b.parentElement){b.parentElement.hidden=false;b.parentElement.removeAttribute('aria-hidden');b.parentElement.style.removeProperty('display');b.parentElement.style.removeProperty('visibility');b.parentElement.style.removeProperty('opacity');}
     // Segunda barrera (ademas del CSS): el texto nativo de cifras y la
     // leyenda no deben verse dentro/junto a los 4 recuadros en Vista
     // web. Se ocultan con estilo inline !important y se restauran tal
