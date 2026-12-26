@@ -72,3 +72,24 @@ En produccion, solo con OK explicito de Gary y copia previa.
   Orden: sustituir el JS «skin-navegacion» (En todas las paginas,
   sin duplicar) en el foro de pruebas y comprobar subforo, tema
   y perfil en ambas vistas.
+
+## Auditoria de contraste, 26/12/2026
+- Gary: textos que no contrastaban al navegar con el skin.
+- Ratios verificados (WCAG) sobre fondos del skin, todos >=7:1:
+  texto principal #e8f2ff 12,3:1, secundario #dbeafe 11,4:1,
+  enlaces #7dd3fc 8,4:1, hover cian 7,7:1, visitados #93c5fd
+  7,7:1, fila nuevos #dcfce7 8,3-12,3:1, placeholder #a8c7e8
+  10:1, botones 10,5:1, pestana activa 9,3:1.
+- Cobertura nueva solo Vista web: p/li/dt/dd/label/legend/small,
+  helpline, copyright, topicdetails, firma, paginacion (actual
+  en cian), enlaces visitados, placeholder, opciones select,
+  campos desactivados, spoiler/codebox oscuros (antes claros),
+  citas con autor cian, adjuntos/encuestas/errores, seleccion.
+- Colores oscuros inline (tema/BBCode/grupos: negro, grises,
+  navy, darkblue, blue, darkred, maroon, darkgreen, green,
+  purple, brown, rgb(0...) y <font color> oscuros) se aclaran a
+  #e8f2ff; colores claros de grupo/formato se respetan.
+- Vista foro intacta. Copias previas
+  *.bak-antes-contraste-20261226. Orden: sustituir el JS
+  «skin-navegacion» (En todas las paginas, sin duplicar) en el
+  foro de pruebas y comprobar subforo, tema, perfil y MP.

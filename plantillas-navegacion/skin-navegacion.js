@@ -44,6 +44,29 @@
   'body.tsm-nav-web.tsm-nav-perfil dl dd,body.tsm-nav-web.tsm-nav-perfil .field_uneditable,body.tsm-nav-web.tsm-nav-perfil .profile-field{color:#fff!important}',
   'body.tsm-nav-web.tsm-nav-perfil #tabs ul li a{background:#16406e!important;color:#fff!important;border:1px solid #1e4a7a!important;border-radius:8px 8px 0 0!important;padding:6px 12px!important}',
   'body.tsm-nav-web.tsm-nav-perfil #tabs ul li.activetab a{background:#22d3ee!important;color:#04202b!important;font-weight:bold!important}',
+  // Auditoria de contraste 26/12/2026: todo texto comodo de leer
+  // (ratios verificados >=7:1 sobre los fondos del skin). Solo
+  // Vista web; en Vista foro no aplica ni una regla.
+  'body.tsm-nav-web p,body.tsm-nav-web li,body.tsm-nav-web dt,body.tsm-nav-web dd,body.tsm-nav-web label,body.tsm-nav-web legend,body.tsm-nav-web small,body.tsm-nav-web .small,body.tsm-nav-web .tiny,body.tsm-nav-web .helpline,body.tsm-nav-web .copyright,body.tsm-nav-web .topicdetails,body.tsm-nav-web .poster-profile,body.tsm-nav-web .user-info,body.tsm-nav-web .signature,body.tsm-nav-web .edited-message,body.tsm-nav-web .pagination,body.tsm-nav-web .message,body.tsm-nav-web fieldset{color:#e8f2ff!important}',
+  'body.tsm-nav-web span:not([style]),body.tsm-nav-web div:not([style]){color:inherit}',
+  'body.tsm-nav-web a:visited{color:#93c5fd!important}',
+  'body.tsm-nav-web a.topictitle:visited,body.tsm-nav-web a.forumlink:visited{color:#bfdbfe!important}',
+  'body.tsm-nav-web th a,body.tsm-nav-web td.catHead a,body.tsm-nav-web td.cat a{color:#fff!important}',
+  'body.tsm-nav-web .pagination strong,body.tsm-nav-web .pagination b{color:#22d3ee!important}',
+  'body.tsm-nav-web ::placeholder{color:#a8c7e8!important;opacity:1!important}',
+  'body.tsm-nav-web select option{background:#0a1931!important;color:#e8f2ff!important}',
+  'body.tsm-nav-web input:disabled,body.tsm-nav-web textarea:disabled,body.tsm-nav-web select:disabled{color:#a8c7e8!important;opacity:1!important}',
+  'body.tsm-nav-web .spoiler,body.tsm-nav-web .spoiler_content,body.tsm-nav-web .spoiler_closed,body.tsm-nav-web dl.codebox{background:#0a1931!important;color:#e8f2ff!important;border:1px solid #1e4a7a!important;border-radius:8px!important}',
+  'body.tsm-nav-web .spoiler_title,body.tsm-nav-web dl.codebox dt{color:#7dd3fc!important;font-weight:bold!important}',
+  'body.tsm-nav-web .quote cite,body.tsm-nav-web .code cite,body.tsm-nav-web blockquote cite{color:#7dd3fc!important}',
+  'body.tsm-nav-web .attachbox,body.tsm-nav-web dl.file,body.tsm-nav-web .pollbar,body.tsm-nav-web .error,body.tsm-nav-web .success{background:#0d213f!important;color:#e8f2ff!important;border-color:#1e4a7a!important}',
+  'body.tsm-nav-web hr{border-color:#1e4a7a!important;background:#1e4a7a!important}',
+  'body.tsm-nav-web ::selection{background:#22d3ee!important;color:#04202b!important}',
+  // Colores oscuros inline (tema, BBCode, grupos) ilegibles sobre
+  // azul noche: se aclaran solo los tonos oscuros conocidos; los
+  // colores claros de grupo/formato se respetan tal cual.
+  'body.tsm-nav-web [style*="color:#000"],body.tsm-nav-web [style*="color: #000"],body.tsm-nav-web [style*="color:black"],body.tsm-nav-web [style*="color: black"],body.tsm-nav-web [style*="color:#111"],body.tsm-nav-web [style*="color: #111"],body.tsm-nav-web [style*="color:#222"],body.tsm-nav-web [style*="color: #222"],body.tsm-nav-web [style*="color:#333"],body.tsm-nav-web [style*="color: #333"],body.tsm-nav-web [style*="color:#444"],body.tsm-nav-web [style*="color: #444"],body.tsm-nav-web [style*="color:#555"],body.tsm-nav-web [style*="color: #555"],body.tsm-nav-web [style*="color:navy"],body.tsm-nav-web [style*="color: navy"],body.tsm-nav-web [style*="color:darkblue"],body.tsm-nav-web [style*="color: darkblue"],body.tsm-nav-web [style*="color:blue"],body.tsm-nav-web [style*="color: blue"],body.tsm-nav-web [style*="color:darkred"],body.tsm-nav-web [style*="color: darkred"],body.tsm-nav-web [style*="color:maroon"],body.tsm-nav-web [style*="color: maroon"],body.tsm-nav-web [style*="color:darkgreen"],body.tsm-nav-web [style*="color: darkgreen"],body.tsm-nav-web [style*="color:green"],body.tsm-nav-web [style*="color: green"],body.tsm-nav-web [style*="color:purple"],body.tsm-nav-web [style*="color: purple"],body.tsm-nav-web [style*="color:darkviolet"],body.tsm-nav-web [style*="color: darkviolet"],body.tsm-nav-web [style*="color:brown"],body.tsm-nav-web [style*="color: brown"],body.tsm-nav-web [style*="color:gray"],body.tsm-nav-web [style*="color: gray"],body.tsm-nav-web [style*="color:grey"],body.tsm-nav-web [style*="color: grey"],body.tsm-nav-web [style*="color:rgb(0"],body.tsm-nav-web [style*="color: rgb(0"]{color:#e8f2ff!important}',
+  'body.tsm-nav-web font[color="#000000"],body.tsm-nav-web font[color="black"],body.tsm-nav-web font[color="navy"],body.tsm-nav-web font[color="darkblue"],body.tsm-nav-web font[color="blue"],body.tsm-nav-web font[color="darkred"],body.tsm-nav-web font[color="maroon"],body.tsm-nav-web font[color="darkgreen"],body.tsm-nav-web font[color="green"],body.tsm-nav-web font[color="purple"],body.tsm-nav-web font[color="brown"],body.tsm-nav-web font[color="gray"],body.tsm-nav-web font[color="grey"]{color:#e8f2ff!important}',
   'body.tsm-nav-web img{max-width:100%}',
   'body.tsm-nav-web .pagination a,body.tsm-nav-web .gensmall a{font-weight:bold}',
   '#tsm-nav-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;background:#16406e;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:8px 16px;font:bold 12px Verdana,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}',
