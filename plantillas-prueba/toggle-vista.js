@@ -110,6 +110,21 @@
       var a=row.querySelector('a.cattitle');
       if(a&&!row.id)row.id='tsm-'+slug(a.textContent.trim());
     });
+    // Scroll del lateral: el titulo de la seccion debe quedar visible
+    // entero, no partido bajo la barra superior de ForoActivo. El
+    // ancla nativa + scroll-margin no bastaba en la fila <tr>, asi que
+    // se desplaza a mano con margen de 72px sobre el titulo.
+    document.querySelectorAll('.tsm-sidebar a[href^="#tsm-"]').forEach(function(a){
+      if(a._tsmScroll)return; a._tsmScroll=true;
+      a.addEventListener('click',function(ev){
+        var destino=document.getElementById(a.getAttribute('href').slice(1));
+        if(!destino)return;
+        ev.preventDefault();
+        var y=destino.getBoundingClientRect().top+window.pageYOffset-72;
+        window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+        try{history.replaceState(null,'',a.getAttribute('href'));}catch(e){}
+      });
+    });
     // Puntito rojo en el lateral: si algun subforo de la seccion tiene
     // mensajes nuevos, punto junto al nombre con title "Mensajes
     // nuevos" (tooltip al pasar el cursor). Se recorre en orden del
@@ -191,9 +206,10 @@
       var txt=statsEl.textContent.replace(/\s+/g,' ');
       function num(res){for(var i=0;i<res.length;i++){var m=txt.match(res[i]);if(m)return m[1].replace(/[\u00a0 ]/g,'.');}return '\u2014';}
       var N='(\\d{1,3}(?:[.,\\u00a0 ]\\d{3})+|\\d+)',L='l[i\u00ed]nea';
-      var mensajes=num([new RegExp('publicad[oa]s?\\b[^0-9]{0,40}?'+N+'\\s+mensajes?\\b','i'),
-        new RegExp('total de\\s+'+N+'\\s+mensajes?\\b','i'),
-        new RegExp(N+'\\s+mensajes?\\s+publicados?\\b','i')]);
+      var mensajes=num([new RegExp('publicad[oa]s?\\b[^0-9]{0,40}?'+N+'\\s+mensajes?','i'),
+        new RegExp('total de\\s+'+N+'\\s+mensajes?','i'),
+        new RegExp(N+'\\s+mensajes?\\s+publicados?','i'),
+        new RegExp('mensajes?\\s+publicados?\\s*[:\\-]?\\s*'+N+'\\b','i')]);
       var usuarios=num([new RegExp('Tenemos\\s+'+N+'\\s+(?:miembros?|usuarios?)\\s+registrados?\\b','i'),
         new RegExp('(?:total de\\s+)?(?:miembros?|usuarios?)\\s+registrados?\\s*[:\\-]?\\s*'+N+'\\b','i'),
         new RegExp(N+'\\s+(?:miembros?|usuarios?)\\s+registrados?\\b','i')]);
@@ -201,9 +217,9 @@
       var record=num([new RegExp('r[e\u00e9]cord\\b[^0-9]{0,80}?fue de\\s+'+N+'\\b','i'),
         new RegExp('r[e\u00e9]cord\\s+de\\s+usuarios?\\s+en '+L+'\\s+fue de\\s+'+N+'\\b','i'),
         new RegExp('r[e\u00e9]cord[^0-9]{0,60}?'+N+'\\s+usuarios?\\b','i')]);
-      var titulo=(statsEl.querySelector('.cattitle')||{}).textContent||'\u00bfQui\u00e9n est\u00e1 en l\u00ednea?';
+      var titulo='Cifras'; /* Gary: la seccion se llama Cifras, no "Quien esta en linea" */
       var sec=document.createElement('section'); sec.className='tsm-statboxes'; sec.id='tsm-cifras';
-      var h=document.createElement('h2'); h.textContent=titulo.trim(); sec.appendChild(h);
+      var h=document.createElement('h2'); h.textContent=titulo; sec.appendChild(h);
       var grid=document.createElement('div'); grid.className='tsm-statgrid';
       [[mensajes,mensajes==='1'?'Mensaje publicado':'Mensajes publicados'],[usuarios,usuarios==='1'?'Usuario registrado':'Usuarios registrados'],['\u25cf '+enlinea,enlinea==='1'?'Usuario en l\u00ednea':'Usuarios en l\u00ednea'],[record,'R\u00e9cord en l\u00ednea']].forEach(function(x){
         var box=document.createElement('div'); box.className='tsm-statbox';
@@ -224,7 +240,7 @@
       statsEl.parentNode.insertBefore(sec,statsEl);
     }
     var stats=document.querySelector('.tsm-stats');
-    if(stats&&!stats.id)stats.id='tsm-cifras';
+    if(stats&&!stats.id&&!document.querySelector('.tsm-statboxes'))stats.id='tsm-cifras';
     return true;
   }
   if(!aplicar()){

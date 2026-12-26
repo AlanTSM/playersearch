@@ -89,7 +89,7 @@
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-head{color:#22d3ee;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800;padding:0 10px 10px}
 .tsm-portada.vista-web .tsm-sidebar a{display:block;color:#bcd6f5;text-decoration:none;font-weight:700;padding:10px;border-radius:10px}
 .tsm-portada.vista-web .tsm-sidebar a:hover,.tsm-portada.vista-web .tsm-sidebar a.tsm-active{background:#16406e;color:#fff}}
-.tsm-portada.vista-web .tsm-cathead{scroll-margin-top:20px}
+.tsm-portada.vista-web .tsm-cathead,.tsm-portada.vista-web .tsm-statboxes{scroll-margin-top:72px}
 .tsm-portada.vista-web .tsm-calwrap{margin:18px 0 4px}
 .tsm-portada.vista-web .tsm-calbox{background:#dbeafe;border-radius:18px;padding:14px 16px 16px;color:#0a1931}
 .tsm-portada.vista-web .tsm-tabs{display:flex;gap:28px;justify-content:center;font-weight:700}
@@ -240,6 +240,11 @@
 .tsm-portada:not(.vista-web) .tsm-stats,.tsm-portada:not(.vista-web) .tsm-legend,.tsm-portada:not(.vista-web) .tsm-index-top,.tsm-portada:not(.vista-web) .tsm-admin-msg,.tsm-portada:not(.vista-web) .tsm-login-header,.tsm-portada:not(.vista-web) .tsm-login-footer,.tsm-portada:not(.vista-web) .tsm-native-links,.tsm-portada:not(.vista-web) .tsm-forum-images{display:table!important;visibility:visible!important}
 .tsm-portada:not(.vista-web) .tsm-mods,.tsm-portada:not(.vista-web) .tsm-sublinks,.tsm-portada:not(.vista-web) .tsm-desc{display:inline!important}
 @media(max-width:560px){.tsm-portada.vista-web{padding:0 8px 20px}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:8px}.tsm-portada.vista-web .tsm-main a.forumlink{font-size:13px}.tsm-portada.vista-web .tsm-icon{width:44px;height:44px}.tsm-portada.vista-web .tsm-icon svg{width:34px;height:34px;max-width:34px;max-height:34px}.tsm-portada.vista-web .tsm-calgrid>div{min-height:34px;font-size:11px}}
+/* Cifras + scroll lateral (Gary, 26/12/2026): la seccion de los 4
+   recuadros se llama "Cifras" y al saltar desde SECCIONES el titulo
+   de cada seccion queda visible entero bajo la barra de ForoActivo
+   (margen 72px; toggle-vista.js hace el mismo desplazamiento). */
+.tsm-portada.vista-web tr.tsm-cathead,.tsm-portada.vista-web .tsm-statboxes{scroll-margin-top:72px!important}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend').forEach(function(el){el.hidden=w;if(w){el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
