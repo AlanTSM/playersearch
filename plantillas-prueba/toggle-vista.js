@@ -110,17 +110,37 @@
       var a=row.querySelector('a.cattitle');
       if(a&&!row.id)row.id='tsm-'+slug(a.textContent.trim());
     });
+    // Enlaces de la barra superior en ventana nueva, salvo Iniciar
+    // sesion y Registrarse (Gary). Refuerzo JS por si la plantilla
+    // pierde algun target al pegarse.
+    document.querySelectorAll('.tsm-nav a').forEach(function(a){
+      if(a.classList.contains('tsm-login')||a.classList.contains('tsm-register'))return;
+      a.target='_blank';
+      if((' '+(a.rel||'')+' ').indexOf(' noopener ')<0)a.rel=((a.rel||'')+' noopener').trim();
+    });
     // Scroll del lateral: el titulo de la seccion debe quedar visible
-    // entero, no partido bajo la barra superior de ForoActivo. El
-    // ancla nativa + scroll-margin no bastaba en la fila <tr>, asi que
-    // se desplaza a mano con margen de 72px sobre el titulo.
+    // entero bajo la toolbar de ForoActivo, sin quitarla. Con 72px
+    // aun quedaba ligeramente cortado, asi que se mide la altura real
+    // de la toolbar fija (#fa_toolbar) y se deja un margen amplio:
+    // como minimo 110px, o el borde inferior de la toolbar + 28px.
+    function margenToolbar(){
+      var margen=110;
+      document.querySelectorAll('#fa_toolbar,.fa_toolbar').forEach(function(el){
+        var r=el.getBoundingClientRect(),pos='';
+        try{pos=getComputedStyle(el).position;}catch(e){}
+        if((pos==='fixed'||pos==='sticky')&&r.height>0&&r.top<=2){
+          margen=Math.max(margen,Math.ceil(r.bottom)+28);
+        }
+      });
+      return margen;
+    }
     document.querySelectorAll('.tsm-sidebar a[href^="#tsm-"]').forEach(function(a){
       if(a._tsmScroll)return; a._tsmScroll=true;
       a.addEventListener('click',function(ev){
         var destino=document.getElementById(a.getAttribute('href').slice(1));
         if(!destino)return;
         ev.preventDefault();
-        var y=destino.getBoundingClientRect().top+window.pageYOffset-72;
+        var y=destino.getBoundingClientRect().top+window.pageYOffset-margenToolbar();
         window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
         try{history.replaceState(null,'',a.getAttribute('href'));}catch(e){}
       });
