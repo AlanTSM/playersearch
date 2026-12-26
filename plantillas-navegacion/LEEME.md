@@ -52,3 +52,23 @@ En produccion, solo con OK explicito de Gary y copia previa.
   (viewforum/viewtopic/perfil/MP) con copias previas, o quedarse con
   esta capa JS/CSS si basta.
 - Barra superior propia tambien fuera del indice, si la pide.
+
+## Contenedor verde / titulos oscuros / perfil, 26/12/2026
+- Contenedor verde: el cesped del tema seguia en html/#wrap/
+  .bodylinewidth/.container_IE (solo se pintaba body/.bodyline).
+  Ahora la clase tsm-nav-web va tambien en <html> y esos
+  contenedores van en azul noche sin imagen de fondo; .bodyline
+  solido y celdas genericas td en azul (antes solo row1/2/3).
+- Titulos oscuros: h1-h6, .maintitle, .cattitle, .forumtitle,
+  .hierarchy, descendientes de th/catHead y .nav en blanco/azul
+  claro; colores inline negros (#000/black) a azul muy claro.
+- Perfil contraste (solo Vista web, body.tsm-nav-web.tsm-nav-perfil):
+  modulos/paneles y #profile-advanced-* en azul noche con texto
+  claro, titulos de modulo blancos con linea cian, etiquetas dt/
+  label en cian claro, valores dd en blanco y pestanas #tabs
+  legibles (activa en cian con texto oscuro).
+- Vista foro intacta: sin .tsm-nav-web no aplica ninguna regla.
+  Copias previas *.bak-antes-contenedor-titulos-perfil-20261226.
+  Orden: sustituir el JS «skin-navegacion» (En todas las paginas,
+  sin duplicar) en el foro de pruebas y comprobar subforo, tema
+  y perfil en ambas vistas.
