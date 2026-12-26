@@ -119,9 +119,11 @@
 .tsm-portada.vista-web .tsm-info{display:block;position:absolute;top:8px;left:8px;z-index:12}
 .tsm-portada.vista-web .tsm-info-btn{width:22px;height:22px;border-radius:50%;border:1px solid #22d3ee;background:rgba(7,18,36,.9);color:#22d3ee;font:italic 800 14px Georgia,serif;line-height:1;cursor:help;padding:0}
 .tsm-portada.vista-web .tsm-info-btn:hover,.tsm-portada.vista-web .tsm-info-btn:focus{background:#22d3ee;color:#04202b;outline:none}
-.tsm-portada.vista-web .tsm-tooltip{position:absolute;top:28px;left:0;width:220px;max-width:72vw;background:#eef4ff;color:#0a1931;border:1px solid #22d3ee;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 14px 32px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
-.tsm-portada.vista-web .tsm-info:hover .tsm-tooltip,.tsm-portada.vista-web .tsm-info:focus-within .tsm-tooltip{opacity:1;visibility:visible;transform:none}
-.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:hover{z-index:20}
+.tsm-portada .tsm-tooltip{display:none}
+.tsm-portada.vista-web .tsm-tooltip{display:block;position:absolute;z-index:80;width:220px;max-width:72vw;background:#eef4ff;color:#0a1931;border:1px solid #22d3ee;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.45;text-align:left;box-shadow:0 14px 32px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-3px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none}
+.tsm-portada.vista-web .tsm-tooltip.tsm-show{opacity:1;visibility:visible;transform:none}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:hover,.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:focus-within{z-index:20}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow>td.tsm-main{position:static;overflow:visible}
 .tsm-portada .tsm-statboxes{display:none}
 .tsm-portada.vista-web .tsm-stats{display:none}
 .tsm-portada.vista-web .tsm-statboxes{display:block;margin-top:34px;border:1px solid #1e3a5f;border-radius:18px;background:linear-gradient(180deg,#0e2142,#0a1931);padding:22px}
@@ -139,7 +141,7 @@
 <aside class="tsm-sidebar" aria-label="Categor&#237;as"><div class="tsm-side-head">Secciones</div>
 <a href="#tsm-inicio">Inicio</a><a href="#tsm-competiciones">Competiciones</a><a href="#tsm-mas-futbol">M&#225;s f&#250;tbol</a><a href="#tsm-mercado">Mercado</a><a href="#tsm-club">Club</a><a href="#tsm-comunidad">Comunidad</a><a href="#tsm-area-privada">&#193;rea privada</a><a href="#tsm-cifras">Cifras</a></aside>
 <nav class="tsm-nav" aria-label="Navegaci&#243;n TSM">
-<a class="tsm-live" href="https://www.tusoccermanager.com/">&#9679; TSM TV</a>
+<a class="tsm-live" href="https://www.youtube.com/@KevinAnthony_TSM" target="_blank" rel="noopener">&#9679; TSM TV</a>
 <span class="tsm-dd"><button type="button">P&#225;ginas &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h37-directory-html">Directorio</a><a href="https://www.tusoccermanager.com/h56">Minijuegos</a></span></span>
 <a href="https://alantsm.github.io/playersearch/">Buscar jugadores</a>
 <span class="tsm-dd"><button type="button">Clasificaciones y datos &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h100-primeradivision-html" target="_blank" rel="noopener">Primera Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h102-segundadivision-html" target="_blank" rel="noopener">Segunda Divisi&#243;n</a><a href="https://www.tusoccermanager.com/h182-superligaamericanacast38-html" target="_blank" rel="noopener">Superliga americana</a><a href="https://www.tusoccermanager.com/h180-championsleaguet38-html" target="_blank" rel="noopener">UEFA Champions League</a><a href="https://www.tusoccermanager.com/h181-europaleaguet38-html" target="_blank" rel="noopener">UEFA Europa League</a><a href="https://www.tusoccermanager.com/h183-libertadorest38-html" target="_blank" rel="noopener">Copa Libertadores</a><a href="https://www.tusoccermanager.com/h188-copatsmt38-html" target="_blank" rel="noopener">Copa TSM</a><span class="tsm-sep"></span><span class="tsm-head">Datos e hist&#243;rico</span><a href="https://alantsm.github.io/datacentre/" target="_blank" rel="noopener">Central de datos</a><a href="https://alantsm.github.io/tsmhistoricalarchive/" target="_blank" rel="noopener">Archivo Hist&#243;rico</a></span></span>
