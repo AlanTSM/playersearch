@@ -78,17 +78,31 @@
       btn.textContent='i'; btn.setAttribute('aria-label',texto);
       wrap.appendChild(btn); (row.querySelector('td.tsm-main')||row).appendChild(wrap);
       function mostrar(){
-        var tip=p.querySelector(':scope > .tsm-tooltip');
+        var tips=p.querySelectorAll(':scope > .tsm-tooltip'),tip=tips[0];
+        for(var i=1;i<tips.length;i++)tips[i].parentNode.removeChild(tips[i]);
         if(!tip){tip=document.createElement('div');tip.className='tsm-tooltip';p.appendChild(tip);}
         tip.textContent=texto;
         var r=btn.getBoundingClientRect(),pr=p.getBoundingClientRect();
-        var left=Math.max(8,Math.min(r.left-pr.left,pr.width-232));
+        var ancho=Math.min(220,Math.max(120,pr.width-16));
+        tip.style.width=ancho+'px';
+        var left=Math.max(8,Math.min(r.left-pr.left,pr.width-ancho-8));
         tip.style.left=left+'px'; tip.style.top=(r.bottom-pr.top+6)+'px';
         tip.classList.add('tsm-show');
+        /* Si no cabe bajo el boton en pantalla, se abre hacia arriba. */
+        if(r.bottom+6+tip.offsetHeight>window.innerHeight&&r.top-tip.offsetHeight-6>=0){
+          tip.style.top=(r.top-pr.top-tip.offsetHeight-6)+'px';
+        }
       }
       function ocultar(){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
+      if(!document._tsmTipClose){document._tsmTipClose=true;
+        var cerrarTip=function(){var t=p.querySelector(':scope > .tsm-tooltip');if(t)t.classList.remove('tsm-show');};
+        window.addEventListener('scroll',cerrarTip,true);
+        window.addEventListener('resize',cerrarTip);
+        document.addEventListener('keydown',function(ev){if(ev.key==='Escape')cerrarTip();});
+      }
       btn.addEventListener('mouseenter',mostrar);
       btn.addEventListener('mouseleave',ocultar);
+      wrap.addEventListener('mouseleave',ocultar);
       btn.addEventListener('focus',mostrar);
       btn.addEventListener('blur',ocultar);
       btn.addEventListener('click',function(ev){ev.stopPropagation();mostrar();});
@@ -97,15 +111,16 @@
     var statsEl=document.querySelector('.tsm-stats');
     if(statsEl&&!document.querySelector('.tsm-statboxes')){
       var txt=statsEl.textContent.replace(/\s+/g,' ');
-      function num(res){for(var i=0;i<res.length;i++){var m=txt.match(res[i]);if(m)return m[1];}return '\u2014';}
-      var N='(\\d{1,3}(?:[.,]\\d{3})+|\\d+)',L='l[i\u00ed]nea';
-      var mensajes=num([new RegExp('publicado\\s+(?:un total de\\s+)?'+N+'\\s+mensajes?\\b','i'),
+      function num(res){for(var i=0;i<res.length;i++){var m=txt.match(res[i]);if(m)return m[1].replace(/[\u00a0 ]/g,'.');}return '\u2014';}
+      var N='(\\d{1,3}(?:[.,\\u00a0 ]\\d{3})+|\\d+)',L='l[i\u00ed]nea';
+      var mensajes=num([new RegExp('publicad[oa]s?\\b[^0-9]{0,40}?'+N+'\\s+mensajes?\\b','i'),
         new RegExp('total de\\s+'+N+'\\s+mensajes?\\b','i'),
         new RegExp(N+'\\s+mensajes?\\s+publicados?\\b','i')]);
       var usuarios=num([new RegExp('Tenemos\\s+'+N+'\\s+(?:miembros?|usuarios?)\\s+registrados?\\b','i'),
         new RegExp(N+'\\s+(?:miembros?|usuarios?)\\s+registrados?\\b','i')]);
       var enlinea=num([new RegExp('(?:En total\\s+)?hay\\s+'+N+'\\s+usuarios?\\s+en '+L+'\\b','i')]);
-      var record=num([new RegExp('r[e\u00e9]cord\\s+de\\s+usuarios?\\s+en '+L+'\\s+fue de\\s+'+N+'\\b','i'),
+      var record=num([new RegExp('r[e\u00e9]cord\\b[^0-9]{0,80}?fue de\\s+'+N+'\\b','i'),
+        new RegExp('r[e\u00e9]cord\\s+de\\s+usuarios?\\s+en '+L+'\\s+fue de\\s+'+N+'\\b','i'),
         new RegExp('r[e\u00e9]cord[^0-9]{0,60}?'+N+'\\s+usuarios?\\b','i')]);
       var titulo=(statsEl.querySelector('.cattitle')||{}).textContent||'\u00bfQui\u00e9n est\u00e1 en l\u00ednea?';
       var sec=document.createElement('section'); sec.className='tsm-statboxes'; sec.id='tsm-cifras';
