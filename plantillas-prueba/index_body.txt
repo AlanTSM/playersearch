@@ -215,10 +215,34 @@
 @media(min-width:1280px){.tsm-portada.vista-web .tsm-sidebar{top:50px;max-height:calc(100vh - 62px);margin-top:50px}}
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.28);vertical-align:middle;cursor:help;transition:transform .15s}
 .tsm-portada.vista-web .tsm-sidebar .tsm-side-dot:hover{transform:scale(1.3)}
+/* Moderador fuera + subforos + restos nativos (Gary, 26/12/2026):
+   en Vista web no se muestra "Moderador: ..." (ahorra espacio en la
+   tarjeta); los enlaces a subforos quedan bajo el titulo, en pequeno.
+   Tambien se ocultan solo en Vista web los restos nativos que no
+   aportan en el skin: cabecera de busqueda/ultima visita, mensaje
+   del admin, formularios de login, enlaces de marcar leidos/activos
+   y la lista de imagenes de foro. Todo sigue en el DOM y en Vista
+   foro vuelve tal cual, original exacto. */
+.tsm-portada.vista-web .tsm-mods{display:none!important}
+.tsm-portada.vista-web .tsm-sublinks{display:block;margin-top:3px;font-size:11px;line-height:1.45;color:#7d97b8}
+.tsm-portada.vista-web .tsm-sublinks a{color:#9fc3ee;text-decoration:none;font-weight:700}
+.tsm-portada.vista-web .tsm-sublinks a:hover{color:#22d3ee;text-decoration:underline}
+.tsm-portada.vista-web .tsm-desc{display:none!important}
+.tsm-portada.vista-web .tsm-index-top,.tsm-portada.vista-web .tsm-admin-msg,.tsm-portada.vista-web .tsm-login-header,.tsm-portada.vista-web .tsm-login-footer,.tsm-portada.vista-web .tsm-native-links,.tsm-portada.vista-web .tsm-forum-images{display:none!important;visibility:hidden!important}
+/* Puntito lateral alineado a la derecha del nombre de seccion. */
+.tsm-portada.vista-web .tsm-sidebar a{display:flex;align-items:center;gap:6px}
+.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{flex:0 0 auto;margin-left:auto;width:10px;height:10px;border:2px solid rgba(255,255,255,.85);box-shadow:0 0 0 3px rgba(239,68,68,.25),0 2px 6px rgba(0,0,0,.45)}
+.tsm-portada.vista-web .tsm-sidebar a.tsm-has-new{color:#fff}
+/* Vista foro = original exacto: nada del skin ni de lo inyectado por
+   JS se ve, y lo nativo oculto en Vista web se restaura. Solo queda
+   la barra con el boton para volver a Vista web. */
+.tsm-portada:not(.vista-web) .tsm-hero,.tsm-portada:not(.vista-web) .tsm-nav,.tsm-portada:not(.vista-web) .tsm-sidebar,.tsm-portada:not(.vista-web) .tsm-calwrap,.tsm-portada:not(.vista-web) .tsm-icon,.tsm-portada:not(.vista-web) .tsm-info,.tsm-portada:not(.vista-web) .tsm-tooltip,.tsm-portada:not(.vista-web) .tsm-statboxes,.tsm-portada:not(.vista-web) .tsm-side-dot{display:none!important}
+.tsm-portada:not(.vista-web) .tsm-stats,.tsm-portada:not(.vista-web) .tsm-legend,.tsm-portada:not(.vista-web) .tsm-index-top,.tsm-portada:not(.vista-web) .tsm-admin-msg,.tsm-portada:not(.vista-web) .tsm-login-header,.tsm-portada:not(.vista-web) .tsm-login-footer,.tsm-portada:not(.vista-web) .tsm-native-links,.tsm-portada:not(.vista-web) .tsm-forum-images{display:table!important;visibility:visible!important}
+.tsm-portada:not(.vista-web) .tsm-mods,.tsm-portada:not(.vista-web) .tsm-sublinks,.tsm-portada:not(.vista-web) .tsm-desc{display:inline!important}
 @media(max-width:560px){.tsm-portada.vista-web{padding:0 8px 20px}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:8px}.tsm-portada.vista-web .tsm-main a.forumlink{font-size:13px}.tsm-portada.vista-web .tsm-icon{width:44px;height:44px}.tsm-portada.vista-web .tsm-icon svg{width:34px;height:34px;max-width:34px;max-height:34px}.tsm-portada.vista-web .tsm-calgrid>div{min-height:34px;font-size:11px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
-<div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
+<div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend').forEach(function(el){el.hidden=w;if(w){el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
 <aside class="tsm-sidebar" aria-label="Categor&#237;as"><div class="tsm-side-head">Secciones</div>
 <a href="#tsm-inicio">Inicio</a><a href="#tsm-competiciones">Competiciones</a><a href="#tsm-mas-futbol">M&#225;s f&#250;tbol</a><a href="#tsm-mercado">Mercado</a><a href="#tsm-club">Club</a><a href="#tsm-comunidad">Comunidad</a><a href="#tsm-area-privada">&#193;rea privada</a><a href="#tsm-cifras">Cifras</a></aside>
 <nav class="tsm-nav" aria-label="Navegaci&#243;n TSM">
@@ -253,7 +277,7 @@
 </section>
 {JAVASCRIPT}
 <!-- BEGIN message_admin_index -->
-<table class="forumline" width="100%" border="0" cellspacing="1" cellpadding="0">
+<table class="forumline tsm-admin-msg" width="100%" border="0" cellspacing="1" cellpadding="0">
 	<!-- BEGIN message_admin_titre -->
 	<tr>
 		<td class="catHead" height="28"><span class="cattitle">{message_admin_index.message_admin_titre.MES_TITRE}</span></td>
@@ -271,7 +295,7 @@
 
 <!-- BEGIN switch_user_login_form_header -->
 <form action="{S_LOGIN_ACTION}" method="post" name="form_login">
-	<table width="100%" border="0" cellspacing="0" cellpadding="0" class="user_login_form forumline">
+	<table width="100%" border="0" cellspacing="0" cellpadding="0" class="user_login_form forumline tsm-login-header">
 		<tr>
 			<td width="50%" valign="top" align="{switch_user_login_form_header.V_ALIGN}" class="row1">
 				<table>
@@ -311,7 +335,7 @@
 <!-- END switch_user_login_form_header -->
 {CHATBOX_TOP}
 {BOARD_INDEX}
-<table width="100%" border="0" cellspacing="0" cellpadding="0">
+<table class="tsm-native-links" width="100%" border="0" cellspacing="0" cellpadding="0">
 	<tr>
 		<td width="50%" valign="top">
 			<!-- BEGIN switch_user_logged_in -->

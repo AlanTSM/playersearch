@@ -60,9 +60,9 @@
 			<span class="genmed tsm-desc">{catrow.forumrow.FORUM_DESC}</span>
 			<span class="gensmall">
 				<!-- BEGIN switch_moderators_links -->
-				{catrow.forumrow.switch_moderators_links.L_MODERATOR}{catrow.forumrow.switch_moderators_links.MODERATORS}<br />
+				<span class="tsm-mods">{catrow.forumrow.switch_moderators_links.L_MODERATOR}{catrow.forumrow.switch_moderators_links.MODERATORS}<br /></span>
 				<!-- END switch_moderators_links -->
-				{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}
+				<span class="tsm-sublinks">{catrow.forumrow.L_LINKS}{catrow.forumrow.LINKS}</span>
 			</span>
 		</td>
 		<td class="row3 tsm-topics" align="center" valign="middle" height="50">
@@ -103,7 +103,7 @@
 </table><img src="{SPACER}" alt="" height="5" width="1" /><!-- END tablefoot --><!-- END catrow -->
 
 <!-- BEGIN switch_forum_images -->
-<table class="forumline" width="100%" border="0" cellspacing="0" cellpadding="0">
+<table class="forumline tsm-forum-images" width="100%" border="0" cellspacing="0" cellpadding="0">
 	<tr>
 		<td class="catHead">
 			<span class="cattitle">{switch_forum_images.TITLE}</span>
