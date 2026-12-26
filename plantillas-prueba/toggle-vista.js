@@ -103,9 +103,27 @@
       var nuevo=esNuevo(img);
       if(nuevo)row.classList.add('tsm-new');
       var span=document.createElement('span');
-      span.className='tsm-icon'; span.style.background=icono[0];
+      span.className='tsm-icon';
       span.setAttribute('role','img'); span.setAttribute('aria-label',nombre);
-      span.innerHTML=icono[1]+(nuevo?'<span class="tsm-dot" title="Mensajes nuevos"></span>':'');
+      /* Foto ilustrativa TSM 140x50 de la descripcion nativa (Gary,
+         26/12/2026): sustituye al SVG en la tarjeta, escalada por
+         CSS a 126x45 (misma proporcion 2,8:1, sin deformar y sin
+         agrandar la tarjeta). Si el subforo no tiene foto en su
+         descripcion, se conserva el SVG como respaldo. La foto
+         nativa sigue en el DOM: Vista foro la muestra original. */
+      var desc=row.querySelector('.tsm-desc');
+      var foto=desc?desc.querySelector('img'):null;
+      if(foto&&(foto.getAttribute('src')||'')){
+        span.classList.add('tsm-icon-photo');
+        var clon=document.createElement('img');
+        clon.className='tsm-photo'; clon.src=foto.getAttribute('src');
+        clon.alt=''; clon.loading='lazy';
+        span.appendChild(clon);
+        if(nuevo){var punto=document.createElement('span');punto.className='tsm-dot';punto.title='Mensajes nuevos';span.appendChild(punto);}
+      }else{
+        span.style.background=icono[0];
+        span.innerHTML=icono[1]+(nuevo?'<span class="tsm-dot" title="Mensajes nuevos"></span>':'');
+      }
       cell.appendChild(span); /* la img nativa se conserva: Vista foro la muestra y oculta el icono */
     });
     // Anclas de categoria para el menu lateral + cifras

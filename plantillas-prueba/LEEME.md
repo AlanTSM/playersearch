@@ -402,3 +402,22 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   sustituir JS "skin-navegacion" (En todas las paginas, sin
   duplicar; ver plantillas-navegacion). Comprobar indice, subforo,
   tema, perfil y MP en ambas vistas: cesped fuera, marco legible.
+
+## Foto ilustrativa en tarjeta en vez de SVG, 26/12/2026 (Gary)
+- En Vista web, la imagen ilustrativa 140x50 que cada subforo ya
+  tiene en su descripcion en TSM sustituye al icono SVG de la
+  tarjeta. toggle-vista.js clona esa foto nativa (sigue en el DOM;
+  Vista foro la muestra original en la descripcion) y el CSS la
+  escala a 126x45 (proporcion 2,8:1 exacta, sin deformar, esquinas
+  redondeadas), 112x40 en movil: adaptada a la tarjeta compacta,
+  no grande. Puntito verde de mensajes nuevos igual, en la esquina.
+- Si un subforo no tiene foto en su descripcion (foro de pruebas
+  aun sin descripciones copiadas), se conserva el SVG de respaldo:
+  para verlo en pruebas hay que copiar a cada subforo de pruebas
+  la descripcion de TSM (foto + texto) tal cual.
+- Cambian index_body.txt y toggle-vista.js; copias previas
+  *.bak-antes-foto-tarjeta-20261226. Orden (solo pruebas): copiar
+  descripciones, re-pegar/publicar index_body y sustituir el JS
+  "toggle-vista" (En el indice, sin duplicar); comprobar foto
+  126x45 sin deformar, tarjeta no mas alta de lo debido, tooltip
+  "i" con el texto y Vista foro original.

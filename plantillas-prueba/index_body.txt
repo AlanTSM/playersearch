@@ -279,6 +279,14 @@ body:has(.tsm-portada.vista-web) .bodyline{background:transparent!important;back
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last{border-top-color:rgba(74,222,128,.45)!important}
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last a,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{color:#dcfce7}
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks{color:#86efac}
+/* Foto ilustrativa TSM en la tarjeta (Gary, 26/12/2026): la imagen
+   140x50 de la descripcion sustituye al SVG, a 126x45 (proporcion
+   2,8:1 exacta, esquinas redondeadas como el original) para que no
+   resulte grande en la tarjeta compacta; en movil baja a 112x40.
+   Solo Vista web; Vista foro muestra la descripcion original. */
+.tsm-portada.vista-web .tsm-icon-photo{width:126px;height:45px;max-width:100%;border-radius:10px;background:transparent;box-shadow:0 6px 14px rgba(0,0,0,.35);overflow:visible}
+.tsm-portada.vista-web .tsm-icon-photo .tsm-photo{display:block;width:126px;height:45px;max-width:100%;object-fit:cover;border-radius:10px}
+@media(max-width:560px){.tsm-portada.vista-web .tsm-icon-photo{width:112px;height:40px}.tsm-portada.vista-web .tsm-icon-photo .tsm-photo{width:112px;height:40px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend').forEach(function(el){el.hidden=w;if(w){el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
