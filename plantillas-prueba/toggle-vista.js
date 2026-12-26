@@ -33,9 +33,32 @@
     var v='web'; try{v=localStorage.getItem('tsm-vista')||'web';}catch(e){}
     p.classList.toggle('vista-web',v!=='foro');
     b.textContent = v==='foro' ? 'Vista web' : 'Vista foro';
+    // Segunda barrera (ademas del CSS): el texto nativo de cifras y la
+    // leyenda no deben verse dentro/junto a los 4 recuadros en Vista
+    // web. Se ocultan con estilo inline !important y se restauran tal
+    // cual en Vista foro; el DOM se conserva para leer las cifras.
+    function sincronizarNativo(){
+      var web=p.classList.contains('vista-web');
+      p.querySelectorAll(':scope > .tsm-stats, :scope > .tsm-legend').forEach(function(el){
+        if(web){
+          el.hidden=true;
+          el.setAttribute('aria-hidden','true');
+          el.style.setProperty('display','none','important');
+          el.style.setProperty('visibility','hidden','important');
+        }else{
+          el.hidden=false;
+          el.removeAttribute('aria-hidden');
+          el.style.removeProperty('display');
+          el.style.removeProperty('visibility');
+        }
+      });
+    }
+    sincronizarNativo();
+    document.addEventListener('DOMContentLoaded',function(){aplicar();sincronizarNativo();});
     if(!b._tsmVista){b._tsmVista=true;b.removeAttribute('onclick');
       b.addEventListener('click',function(){
         var w=p.classList.toggle('vista-web');
+        sincronizarNativo();
         if(!w){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
         b.textContent=w?'Vista foro':'Vista web';
         try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}

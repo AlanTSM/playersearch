@@ -205,7 +205,7 @@
    iconos no aporta en el skin. Regla final con !important para que
    ninguna regla anterior de .tsm-stats la reabra; en Vista foro
    (sin .vista-web) ambas tablas vuelven tal cual, originales. */
-.tsm-portada.vista-web .tsm-stats,.tsm-portada.vista-web .tsm-legend{display:none!important}
+.tsm-portada.vista-web .tsm-stats,.tsm-portada.vista-web .tsm-legend,#tsm-portada.vista-web>table.tsm-stats,#tsm-portada.vista-web>table.tsm-legend{display:none!important;visibility:hidden!important}
 /* Secciones mas abajo + puntito rojo (Gary, 26/12/2026): el lateral
    arranca un poco mas abajo y al hacer scroll se pega a 50px del
    borde superior, para que el titulo SECCIONES no quede cortado bajo
