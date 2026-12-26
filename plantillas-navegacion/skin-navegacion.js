@@ -1,0 +1,77 @@
+// TSM skin navegacion fase 1 (prueba): subforos, temas, mensajes,
+// perfil y MP. Pegar en Panel -> Modulos -> Gestion de los codigos
+// Javascript, posicion: En todas las paginas.
+// Selector persistente compartido con la portada: localStorage
+// "tsm-vista" (web/foro). En Vista foro no se aplica ni una regla
+// del skin: queda el diseno original exacto, solo el boton selector.
+// No actua en el indice (ya tiene su skin), ni en paginas HTML de
+// herramientas (/h...), ni en el panel de administracion.
+(function(){
+  if(window.__tsmSkinNavegacion)return; window.__tsmSkinNavegacion=true;
+  var path=location.pathname||'/';
+  var esIndice=/^\/(forum)?$/.test(path)||/^\/index/.test(path);
+  var esHerramienta=/^\/h\d+/.test(path)||/^\/admin/.test(path);
+  var esNavegacion=/^\/(f\d+|t\d+|u\d+|profile|privmsg|post|search|memberlist|groupcp|faq|viewonline)/.test(path);
+  if(esIndice||esHerramienta||!esNavegacion)return;
+  var tipo=/^\/f\d+/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':'navegacion';
+  var CSS=[
+  'body.tsm-nav-web{background:linear-gradient(180deg,#0a1931,#0d213f 220px,#10294d)!important;color:#e8f2ff!important;font-family:Verdana,Arial,sans-serif!important}',
+  'body.tsm-nav-web .bodyline{background:rgba(10,25,49,.92)!important;border:1px solid #1e4a7a!important;border-radius:14px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;padding:14px!important}',
+  'body.tsm-nav-web table.forumline{background:#0d213f!important;border:1px solid #1e4a7a!important;border-radius:12px!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden}',
+  'body.tsm-nav-web th,body.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,body.tsm-nav-web td.catBottom{background:linear-gradient(90deg,#0a1931,#16406e)!important;color:#fff!important;border-bottom:2px solid #22d3ee!important;padding:9px 10px!important}',
+  'body.tsm-nav-web td.row1,body.tsm-nav-web td.row2,body.tsm-nav-web td.row3,body.tsm-nav-web td.row3Right,body.tsm-nav-web td.spaceRow{background:#122c52!important;color:#e8f2ff!important;border-color:#1e4a7a!important;padding:8px 10px!important}',
+  'body.tsm-nav-web tr.tsm-row-new>td{background:linear-gradient(90deg,#14532d,#0c3524)!important;color:#dcfce7!important}',
+  'body.tsm-nav-web a{color:#7dd3fc!important;text-decoration:none!important}',
+  'body.tsm-nav-web a:hover{color:#22d3ee!important;text-decoration:underline!important}',
+  'body.tsm-nav-web a.topictitle,body.tsm-nav-web a.forumlink{color:#f0f9ff!important;font-weight:bold!important;font-size:13px!important}',
+  'body.tsm-nav-web .gensmall,body.tsm-nav-web .genmed,body.tsm-nav-web .gen,body.tsm-nav-web .postdetails,body.tsm-nav-web .postbody{color:#dbeafe!important}',
+  'body.tsm-nav-web .postbody{font-size:13px!important;line-height:1.55!important}',
+  'body.tsm-nav-web .name,body.tsm-nav-web .name a{color:#fff!important;font-weight:bold!important}',
+  'body.tsm-nav-web .quote,body.tsm-nav-web .code{background:#0a1931!important;border:1px solid #1e4a7a!important;border-left:3px solid #22d3ee!important;border-radius:8px!important;color:#dbeafe!important;padding:10px!important}',
+  'body.tsm-nav-web input,body.tsm-nav-web textarea,body.tsm-nav-web select{background:#0a1931!important;color:#e8f2ff!important;border:1px solid #2b5f94!important;border-radius:8px!important;padding:6px 8px!important}',
+  'body.tsm-nav-web input.button,body.tsm-nav-web input.mainoption,body.tsm-nav-web input.liteoption,body.tsm-nav-web button{background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:6px 14px!important;cursor:pointer!important;font-weight:bold!important}',
+  'body.tsm-nav-web input.button:hover,body.tsm-nav-web input.mainoption:hover,body.tsm-nav-web button:hover{background:#1d5a96!important}',
+  'body.tsm-nav-web img{max-width:100%}',
+  'body.tsm-nav-web .pagination a,body.tsm-nav-web .gensmall a{font-weight:bold}',
+  '#tsm-nav-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;background:#16406e;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:8px 16px;font:bold 12px Verdana,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}',
+  '#tsm-nav-toggle:hover{background:#1d5a96}',
+  '@media(max-width:760px){body.tsm-nav-web .bodyline{padding:8px!important;border-radius:8px!important}body.tsm-nav-web td.row1,body.tsm-nav-web td.row2,body.tsm-nav-web td.row3{padding:6px!important}}'
+  ].join('\n');
+  function vista(){try{return localStorage.getItem('tsm-vista')||'web';}catch(e){return 'web';}}
+  function esNuevo(img){
+    if(!img)return false;
+    var t=((img.alt||'')+' '+(img.title||'')).toLowerCase();
+    if(/no hay|sin mensajes|ningun|no new/.test(t))return false;
+    if(/nuev|new post/.test(t))return true;
+    return /folder[_-]?new|new[_-]?post/.test((img.getAttribute('src')||'').toLowerCase());
+  }
+  function marcarNuevos(){
+    document.querySelectorAll('tr').forEach(function(tr){
+      var imgs=tr.querySelectorAll('img');
+      for(var i=0;i<imgs.length;i++){if(esNuevo(imgs[i])){tr.classList.add('tsm-row-new');break;}}
+    });
+  }
+  function aplicar(){
+    if(!document.getElementById('tsm-nav-css')){
+      var st=document.createElement('style');st.id='tsm-nav-css';st.textContent=CSS;
+      (document.head||document.documentElement).appendChild(st);
+    }
+    var web=vista()!=='foro';
+    document.body.classList.toggle('tsm-nav-web',web);
+    document.body.classList.add('tsm-nav-'+tipo);
+    var b=document.getElementById('tsm-nav-toggle');
+    if(!b){
+      b=document.createElement('button');b.id='tsm-nav-toggle';b.type='button';
+      b.addEventListener('click',function(){
+        var w=!document.body.classList.contains('tsm-nav-web');
+        document.body.classList.toggle('tsm-nav-web',w);
+        b.textContent=w?'Vista foro':'Vista web';
+        try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
+      });
+      document.body.appendChild(b);
+    }
+    b.textContent=web?'Vista foro':'Vista web';
+    marcarNuevos();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();
+})();

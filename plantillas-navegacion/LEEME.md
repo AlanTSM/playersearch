@@ -1,0 +1,54 @@
+# Skin navegacion fase 1 - plantillas para foro de pruebas
+
+Preparado 26/12/2026. Objetivo Gary: skin durante toda la navegacion
+(subforos, temas, mensajes, perfil y MP), siempre pudiendo elegir
+Vista foro (original exacto) o Vista web, eleccion persistente.
+
+## Enfoque (sin tocar plantillas delicadas en fase 1)
+
+- `skin-navegacion.js` - pegar en Modulos -> Gestion de los codigos
+  Javascript, posicion **En todas las paginas**, entrada nueva
+  «skin-navegacion» (sin duplicar; no sustituir «toggle-vista» del
+  indice).
+- Actua solo en paginas de navegacion: `/f...` subforo, `/t...` tema/
+  mensajes, `/u...` y `/profile` perfil, `/privmsg` MP, ademas
+  `/post`, `/search`, `/memberlist`, `/groupcp`, `/faq`, `/viewonline`.
+- NO actua en el indice (ya tiene su skin de portada), ni en paginas
+  HTML de herramientas (`/h...`: clasificaciones, bases de datos,
+  quinielas h184/h185/h186), ni en el panel de administracion.
+- Selector: mismo `localStorage` `tsm-vista` que la portada, asi la
+  eleccion se comparte entre indice y navegacion y persiste al
+  recargar y al moverse por el foro. Boton fijo abajo a la derecha
+  «Vista foro» / «Vista web», visible en ambas vistas.
+- Vista foro: sin la clase `tsm-nav-web` no se aplica ni una regla
+  del skin; diseno original exacto salvo el boton selector.
+- Vista web: azul noche/cian como la portada, tablas `forumline`
+  redondeadas, cabeceras con linea cian, filas/temas con mensajes
+  nuevos en tonalidad verdosa legible (misma guarda anti-falso-
+  positivo «No hay nuevos mensajes»), citas/codigo, formularios y
+  botones redondeados. Toolbar de ForoActivo intacta. Sesion, MP,
+  permisos y enlaces nativos intactos: solo CSS sobre el DOM real,
+  sin scraping ni cifras inventadas.
+- ASCII puro, guarda anti-duplicado `window.__tsmSkinNavegacion`.
+
+## Orden de aplicacion (solo foro de pruebas)
+
+1. Crear codigo JS «skin-navegacion», posicion En todas las paginas,
+   pegar `skin-navegacion.js`, guardar.
+2. Comprobar en un subforo, un tema, un perfil y MP: skin en Vista
+   web, original exacto en Vista foro, eleccion persistente al
+   navegar y al recargar, y que el indice sigue como estaba.
+3. Comprobar que una pagina HTML de herramienta no cambia.
+
+## Vuelta atras
+
+Desactivar o borrar la entrada JS «skin-navegacion». No se toca
+ninguna plantilla en esta fase, asi que no hay nada mas que restaurar.
+En produccion, solo con OK explicito de Gary y copia previa.
+
+## Fases siguientes posibles
+
+- Si Gary aprueba el aspecto, valorar plantillas propias por pagina
+  (viewforum/viewtopic/perfil/MP) con copias previas, o quedarse con
+  esta capa JS/CSS si basta.
+- Barra superior propia tambien fuera del indice, si la pide.
