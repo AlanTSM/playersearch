@@ -2,8 +2,12 @@
 // perfil y MP. Pegar en Panel -> Modulos -> Gestion de los codigos
 // Javascript, posicion: En todas las paginas.
 // Selector persistente compartido con la portada: localStorage
-// "tsm-vista" (web/foro). En Vista foro no se aplica ni una regla
-// del skin: queda el diseno original exacto, solo el boton selector.
+// "tsm-vista" (web/foro). Fondo de cesped de TSM (cesped10.jpg,
+// repeat/scroll como en produccion) detras del marco en ambas
+// vistas, para juzgar como combina con el skin; en Vista web el
+// interior sigue azul noche (contraste intacto) y en Vista foro
+// no se aplica ninguna otra regla del skin: diseno original sobre
+// el mismo cesped que TSM real, solo el boton selector.
 // No actua en el indice (ya tiene su skin), ni en paginas HTML de
 // herramientas (/h...), ni en el panel de administracion.
 (function(){
@@ -15,10 +19,11 @@
   if(esIndice||esHerramienta||!esNavegacion)return;
   var tipo=/^\/f\d+/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':'navegacion';
   var CSS=[
-  'html.tsm-nav-web{background:#0a1931!important;background-image:none!important}',
-  'body.tsm-nav-web{background:linear-gradient(180deg,#0a1931,#0d213f 220px,#10294d)!important;color:#e8f2ff!important;font-family:Verdana,Arial,sans-serif!important}',
-  'body.tsm-nav-web #wrap,body.tsm-nav-web .bodylinewidth,body.tsm-nav-web .container_IE{background-color:#0d213f!important;background-image:none!important;color:#e8f2ff!important}',
-  'body.tsm-nav-web .bodyline{background:#0d213f!important;background-image:none!important;border:1px solid #1e4a7a!important;border-radius:14px!important;box-shadow:0 10px 30px rgba(0,0,0,.35)!important;padding:14px!important}',
+  'html,body{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important}',
+  'html.tsm-nav-web{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important}',
+  'body.tsm-nav-web{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important;color:#e8f2ff!important;font-family:Verdana,Arial,sans-serif!important}',
+  'body.tsm-nav-web #wrap,body.tsm-nav-web .bodylinewidth,body.tsm-nav-web .container_IE{background-color:transparent!important;background-image:none!important;color:#e8f2ff!important}',
+  'body.tsm-nav-web .bodyline{background:#0d213f!important;background-image:none!important;border:1px solid #1e4a7a!important;border-radius:14px!important;box-shadow:0 14px 38px rgba(0,0,0,.55)!important;padding:14px!important}',
   'body.tsm-nav-web table.forumline{background:#0d213f!important;border:1px solid #1e4a7a!important;border-radius:12px!important;border-collapse:separate!important;border-spacing:0!important;overflow:hidden}',
   'body.tsm-nav-web td{background-color:#122c52!important;color:#e8f2ff!important;border-color:#1e4a7a!important}',
   'body.tsm-nav-web th,body.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,body.tsm-nav-web td.catBottom{background:linear-gradient(90deg,#0a1931,#16406e)!important;color:#fff!important;border-bottom:2px solid #22d3ee!important;padding:9px 10px!important}',

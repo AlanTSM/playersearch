@@ -43,6 +43,8 @@
     var p=document.getElementById('tsm-portada'),b=document.getElementById('tsm-toggle');
     if(!p||!b)return false;
     var v='web'; try{v=localStorage.getItem('tsm-vista')||'web';}catch(e){}
+    document.documentElement.classList.add('tsm-cesped');
+    if(document.body)document.body.classList.add('tsm-cesped');
     p.classList.toggle('vista-web',v!=='foro');
     b.textContent = v==='foro' ? 'Vista web' : 'Vista foro';
     // Segunda barrera (ademas del CSS): el texto nativo de cifras y la

@@ -10,7 +10,10 @@
      overall_header no se toca: sesion, MP y notificaciones siguen nativos.
      Vuelta atras: borrar la personalizacion / restaurar valor por defecto. -->
 <style>
-.tsm-portada.vista-web{box-sizing:border-box;background:#071224;color:#eef4ff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;border-radius:18px;padding:0 18px 34px;margin:0 auto;max-width:1180px}
+html:has(.tsm-portada),body:has(.tsm-portada),html.tsm-cesped,body.tsm-cesped{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important}
+body:has(.tsm-portada) #wrap,body:has(.tsm-portada) .bodylinewidth,body:has(.tsm-portada) .container_IE,body.tsm-cesped #wrap,body.tsm-cesped .bodylinewidth,body.tsm-cesped .container_IE{background-color:transparent!important;background-image:none!important}
+body:has(.tsm-portada.vista-web) .bodyline{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+.tsm-portada.vista-web{box-sizing:border-box;background:#071224;color:#eef4ff;font-family:system-ui,"Segoe UI",Roboto,sans-serif;border:1px solid #1e4a7a;border-radius:18px;box-shadow:0 14px 38px rgba(0,0,0,.55);padding:0 18px 34px;margin:14px auto;max-width:1180px}
 .tsm-portada.vista-web *{box-sizing:border-box}
 .tsm-portada.vista-web a{color:#bcd6f5}
 .tsm-portada.vista-web .tsm-hero{padding:22px 14px 26px;overflow:visible;text-align:center;background:radial-gradient(circle at 50% -20%,#1d5c8a,#0a1931 62%);border-radius:0 0 18px 18px}

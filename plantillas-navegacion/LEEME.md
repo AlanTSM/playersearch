@@ -113,3 +113,22 @@ En produccion, solo con OK explicito de Gary y copia previa.
   sustituir el JS «skin-navegacion» (En todas las paginas, sin
   duplicar) en el foro de pruebas y comprobar subforo/MP sin
   contenedor verde y tema nuevo en verdoso.
+
+## Fondo de cesped de TSM, 26/12/2026 (Gary)
+- Cesped exacto de TSM detras del marco en subforos, temas,
+  perfil y MP: https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg
+  repeat/scroll, color #deebf7 (como produccion). Antes el skin
+  pintaba html/body/contenedores en azul noche y lo tapaba; ahora
+  #wrap/.bodylinewidth/.container_IE van transparentes y el marco
+  .bodyline sigue azul noche con sombra mas marcada. Interior y
+  contraste sin cambios.
+- Vista foro: cesped detras (como TSM real) y ninguna otra regla
+  del skin; interior original exacto, solo el boton selector.
+- Copias previas *.bak-antes-cesped-20261226. Orden: sustituir el
+  JS "skin-navegacion" (En todas las paginas, sin duplicar) en el
+  foro de pruebas y comprobar subforo/tema/perfil/MP en ambas
+  vistas. OJO: en el foro de pruebas el JS instalado era un loader
+  externo + override anti-verde; al sustituirlo por este archivo
+  completo, ese override ya no hace falta (el contenedor verde
+  era el cesped del tema asomando; ahora asoma a proposito fuera
+  del marco, nunca dentro).
