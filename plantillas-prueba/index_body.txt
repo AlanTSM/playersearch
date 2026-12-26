@@ -206,6 +206,15 @@
    ninguna regla anterior de .tsm-stats la reabra; en Vista foro
    (sin .vista-web) ambas tablas vuelven tal cual, originales. */
 .tsm-portada.vista-web .tsm-stats,.tsm-portada.vista-web .tsm-legend{display:none!important}
+/* Secciones mas abajo + puntito rojo (Gary, 26/12/2026): el lateral
+   arranca un poco mas abajo y al hacer scroll se pega a 50px del
+   borde superior, para que el titulo SECCIONES no quede cortado bajo
+   la barra de ForoActivo. El puntito rojo lo pone toggle-vista.js
+   junto al nombre de la seccion si algun subforo suyo tiene mensajes
+   nuevos; su title muestra "Mensajes nuevos" al pasar el cursor. */
+@media(min-width:1280px){.tsm-portada.vista-web .tsm-sidebar{top:50px;max-height:calc(100vh - 62px);margin-top:50px}}
+.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot{display:inline-block;width:9px;height:9px;margin-left:7px;border-radius:50%;background:#ef4444;box-shadow:0 0 0 2px rgba(239,68,68,.28);vertical-align:middle;cursor:help;transition:transform .15s}
+.tsm-portada.vista-web .tsm-sidebar .tsm-side-dot:hover{transform:scale(1.3)}
 @media(max-width:560px){.tsm-portada.vista-web{padding:0 8px 20px}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:1fr 1fr;gap:8px}.tsm-portada.vista-web .tsm-main a.forumlink{font-size:13px}.tsm-portada.vista-web .tsm-icon{width:44px;height:44px}.tsm-portada.vista-web .tsm-icon svg{width:34px;height:34px;max-width:34px;max-height:34px}.tsm-portada.vista-web .tsm-calgrid>div{min-height:34px;font-size:11px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
