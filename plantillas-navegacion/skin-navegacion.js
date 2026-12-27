@@ -115,8 +115,8 @@
   'body.tsm-nav-web a img{border-radius:6px}',
   // Iconos BBCode de respuesta rapida visibles: barra clara y
   // botones con fondo claro (antes invisibles sobre azul noche).
-  'body.tsm-nav-web .sceditor-toolbar,body.tsm-nav-web .sceditor-group{background:#eef4ff!important;border:1px solid #7dd3fc!important;border-radius:10px!important;padding:4px!important}',
-  'body.tsm-nav-web .sceditor-button,body.tsm-nav-web .button2,body.tsm-nav-web input[type="image"]{background:#eef4ff!important;border:1px solid #bcd6f5!important;border-radius:8px!important;padding:4px!important;opacity:1!important;filter:none!important}',
+  'body.tsm-nav-web .sceditor-toolbar,body.tsm-nav-web .sceditor-group{background-color:#eef4ff!important;border:1px solid #7dd3fc!important;border-radius:10px!important;padding:4px!important}',
+  'body.tsm-nav-web .sceditor-button{background-color:#eef4ff!important;background-repeat:no-repeat!important;border:1px solid #bcd6f5!important;border-radius:8px!important;padding:4px!important;opacity:1!important;filter:none!important}',
   'body.tsm-nav-web .sceditor-button img,body.tsm-nav-web .button2 img,body.tsm-nav-web #quick_reply img,body.tsm-nav-web .quick-reply img{opacity:1!important;filter:none!important;visibility:visible!important}',
   'body.tsm-nav-web .sceditor-container,body.tsm-nav-web .sceditor-container iframe,body.tsm-nav-web textarea#text_editor_textarea{background:#fff!important;color:#0a1931!important;border-radius:12px!important}',
   '#tsm-nav-toggle{position:fixed;right:14px;bottom:14px;z-index:9999;background:#16406e;color:#fff;border:1px solid #22d3ee;border-radius:999px;padding:8px 16px;font:bold 12px Verdana,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}',
@@ -162,9 +162,31 @@
   'body.tsm-nav-web .buttons a,body.tsm-nav-web .post-buttons a,body.tsm-nav-web a.button1,body.tsm-nav-web a.button2{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:36px!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;white-space:normal!important;text-align:center!important}',
   'body.tsm-nav-web .buttons a img,body.tsm-nav-web .post-buttons a img,body.tsm-nav-web a[href*="mode=reply"] img,body.tsm-nav-web a[href*="mode=newtopic"] img{width:auto!important;height:auto!important;max-width:100%!important;border:0!important;box-shadow:none!important;flex:none!important}',
   'body.tsm-nav-web .sceditor-toolbar,body.tsm-nav-web .sceditor-group{background-color:#eef4ff!important;border:1px solid #7dd3fc!important}',
-  'body.tsm-nav-web .sceditor-button,body.tsm-nav-web .button2{background-color:#eef4ff!important;background-repeat:no-repeat!important;border:1px solid #bcd6f5!important;min-width:30px!important;min-height:30px!important;opacity:1!important;filter:none!important}',
+  'body.tsm-nav-web .sceditor-button{background-color:#eef4ff!important;background-repeat:no-repeat!important;border:1px solid #bcd6f5!important;min-width:30px!important;min-height:30px!important;opacity:1!important;filter:none!important}',
   'body.tsm-nav-web .sceditor-button-image,body.tsm-nav-web .sceditor-button-color,body.tsm-nav-web .sceditor-button-font,body.tsm-nav-web .sceditor-button-size{background-color:#eef4ff!important;background-repeat:no-repeat!important;opacity:1!important;visibility:visible!important}',
   'body.tsm-nav-web .sceditor-button div,body.tsm-nav-web .sceditor-button span{background-repeat:no-repeat!important;opacity:1!important;visibility:visible!important}',
+  // Cinco arreglos Relevito 27/12/2026 13:34, solo Vista web:
+  // 1 BBCode: ninguna regla usa ya el atajo background sobre
+  // .sceditor-button (la antigua lo hacia y borraba el sprite
+  // aunque la nueva pusiera background-color); sprite intacto,
+  // solo color de fondo claro y no-repeat.
+  // 2 Botones de accion (Responder/Publicar nuevo tema y
+  // similares): contenedor que envuelve con hueco, enlace sin
+  // ancho forzado y la imagen a tamano natural sin recorte.
+  // 3 Autor del tema: columna sin recorte, avatar en bloque y
+  // nombre/datos que parten; en movil apilado sobre el mensaje.
+  // 4 Movil: la cabecera nativa marcada queda fuera tambien a
+  // <=760px y la barra propia no la resucita al envolver.
+  // 5 Autor en tarjeta (portada): en index_body, nombre del
+  // ultimo autor legible y avatar sin deformar.
+  'body.tsm-nav-web .sceditor-button,body.tsm-nav-web .sceditor-button div,body.tsm-nav-web .sceditor-button span{background-color:#eef4ff!important;background-repeat:no-repeat!important;opacity:1!important;visibility:visible!important}',
+  'body.tsm-nav-web .buttons,body.tsm-nav-web .post-buttons,body.tsm-nav-web .topic-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important;overflow:visible!important}',
+  'body.tsm-nav-web .buttons a,body.tsm-nav-web .post-buttons a,body.tsm-nav-web a.button1,body.tsm-nav-web a.button2,body.tsm-nav-web a[href*="mode=reply"],body.tsm-nav-web a[href*="mode=newtopic"]{flex:none!important;overflow:visible!important}',
+  'body.tsm-nav-web .buttons a img,body.tsm-nav-web .post-buttons a img,body.tsm-nav-web a[href*="mode=reply"] img,body.tsm-nav-web a[href*="mode=newtopic"] img{display:block!important;width:auto!important;height:auto!important;max-width:none!important;object-fit:none!important}',
+  'body.tsm-nav-web.tsm-nav-tema .poster-profile,body.tsm-nav-web.tsm-nav-tema .postprofile{overflow:visible!important;text-align:center!important}',
+  'body.tsm-nav-web.tsm-nav-tema .poster-profile img,body.tsm-nav-web.tsm-nav-tema .postprofile img{display:block!important;margin:4px auto!important;object-fit:contain!important}',
+  'body.tsm-nav-web.tsm-nav-tema .poster-profile a,body.tsm-nav-web.tsm-nav-tema .postprofile a,body.tsm-nav-web.tsm-nav-tema .postdetails{overflow-wrap:anywhere!important;word-break:break-word!important}',
+  '@media(max-width:760px){body.tsm-nav-web .tsm-native-header{display:none!important;visibility:hidden!important}body.tsm-nav-web.tsm-nav-tema .poster-profile,body.tsm-nav-web.tsm-nav-tema .postprofile{text-align:left!important}body.tsm-nav-web.tsm-nav-tema .poster-profile img,body.tsm-nav-web.tsm-nav-tema .postprofile img{display:inline-block!important;margin:0 8px 4px 0!important;vertical-align:middle!important}body.tsm-nav-web .buttons a,body.tsm-nav-web .post-buttons a{min-height:42px!important}}',
   ].join('\n');
   function vista(){try{return localStorage.getItem('tsm-vista')||'web';}catch(e){return 'web';}}
   function esNuevo(img){

@@ -602,3 +602,15 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 
 {AUTO_DST}
 </div>
+
+/* Cinco arreglos Relevito 27/12/2026 13:34, punto 5 (portada):
+   autor del ultimo mensaje en la tarjeta legible, avatar sin
+   deformar y nombre que parte sin salirse; cabecera nativa
+   fuera tambien en movil (punto 4, espejo de navegacion). */
+.tsm-portada.vista-web .tsm-last{color:#dbeafe!important}
+.tsm-portada.vista-web .tsm-last a{color:#7dd3fc!important;font-weight:800;overflow-wrap:anywhere}
+.tsm-portada.vista-web .tsm-last .lastpost-avatar img{width:28px!important;height:28px!important;object-fit:cover!important;border-radius:50%!important;flex:none}
+@media(max-width:760px){
+body.tsm-ocultar-cabecera-nativa .tsm-native-header{display:none!important;visibility:hidden!important}
+.tsm-portada.vista-web .tsm-last .lastpost-avatar img{width:22px!important;height:22px!important}
+}

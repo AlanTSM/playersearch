@@ -496,3 +496,13 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   cian #22d3ee (hover #67e8f9), nunca verde.
 - Resto de puntos en plantillas-navegacion/skin-navegacion.js.
   Copias previas *.bak-antes-internos-relevito-20261227.
+
+## Cinco arreglos Relevito, 27/12/2026 13:34 (puntos 4-5, portada)
+- Autor del ultimo mensaje en tarjeta: color #dbeafe, enlace
+  #7dd3fc en negrita que parte sin salirse, avatar 28px (22px
+  en movil) redondo con object-fit:cover, sin deformar.
+- Cabecera nativa fuera tambien a <=760px.
+- OJO: index_body fuente supera el limite 65535 de Foroactivo;
+  aplicar este bloque dirigido o en la hoja CSS del foro de
+  pruebas, nunca pegar la plantilla entera. Vista foro intacta.
+- Copias previas *.bak-antes-cinco-relevito-1334-20261227.

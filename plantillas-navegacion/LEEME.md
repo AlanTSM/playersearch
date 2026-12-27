@@ -201,3 +201,24 @@ En produccion, solo con OK explicito de Gary y copia previa.
   *.bak-antes-internos-relevito-20261227. Orden: sustituir JS
   skin-navegacion y aplicar index_body dirigido; comprobar
   subforo con novedades, tema, migas, botones, editor y portada.
+
+## Cinco arreglos Relevito, 27/12/2026 13:34
+- 1 BBCode: la regla antigua .sceditor-button usaba el atajo
+  background y borraba el sprite SCEditor aunque la nueva pusiera
+  background-color; ahora ninguna regla lo usa sobre el editor,
+  solo background-color claro + no-repeat. .button2 sale de la
+  regla BBCode (es boton de accion).
+- 2 Botones de accion: contenedor flex que envuelve con hueco,
+  enlace flex:none sin recorte e imagen a tamano natural
+  (max-width:none, object-fit:none), >=42px en movil.
+- 3 Autor del tema: sin recorte, avatar en bloque centrado
+  (en linea a <=760px, apilado sobre el mensaje) y nombre/datos
+  que parten sin solapar.
+- 4 Movil: cabecera nativa marcada fuera tambien a <=760px.
+- 5 Autor en tarjeta de portada: en index_body (punto 5).
+- Vista foro intacta. Copias previas
+  *.bak-antes-cinco-relevito-1334-20261227. Orden: sustituir JS
+  skin-navegacion (En todas las paginas, sin duplicar) y aplicar
+  el bloque de portada dirigido/hoja CSS (index_body fuente
+  supera el limite 65535 de Foroactivo: no pegar entero);
+  comprobar editor BBCode, botones, tema, movil y tarjeta.
