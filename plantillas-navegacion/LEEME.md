@@ -229,3 +229,29 @@ En produccion, solo con OK explicito de Gary y copia previa.
 - Autor sin caja/borde/padding; celda width=150 min-width 165px.
 - Si no hay .bodyline (plantilla movil nativa Foroactivo), el skin no se aplica.
 - Copias *.bak-antes-nueve-relevito-1401-1406-20261227. Instalar solo en pruebas y avisar a Relevito en castellano.
+
+## Nueve reales Relevito, 27/12/2026 14:01/14:06
+- 1 Iconos de tema: celda de icono en subforo/categoria con
+  ancho fijo y centrado; imagen a tamano natural, sin recorte,
+  fondo, borde ni esquinas redondeadas.
+- 2 Autor sin cajas: poster-profile/postprofile y sus bloques
+  interiores transparentes, sin borde, padding ni sombra.
+- 3 Fuera la regla td global: el fondo azul solo se aplica a
+  celdas de forumline, modulos, paneles y perfil avanzado, no a
+  celdas de maquetacion.
+- 4 Migas td.nav/td.breadcrumb como celda normal transparente,
+  sin pastilla ni doble marco; enlaces en cian legible.
+- 5 Rutas incluidas en el skin: /login, /register, /groups,
+  /calendar y categorias /c... (ademas de las anteriores).
+- 6 Pestanas de perfil (#tabs/.tabs y variantes) en azul noche,
+  activa en cian con texto oscuro, sin fondos blancos.
+- 7 Texto inline oscuro: el JS calcula la luminancia del color
+  inline (hex, rgb o nombre) y marca tsm-dark-inline si es
+  oscuro; solo Vista web lo aclara, Vista foro intacta.
+- 8 spaceRow como separador fino de 5px transparente, sin
+  padding ni banda.
+- 9 Checkbox/radio nativos con accent-color cian, tamano fijo
+  y sin el estilo de campo de texto.
+- Copias previas *.bak-antes-nueve-reales-20261227. Instalar
+  solo en el foro de pruebas (JS skin-navegacion, En todas las
+  paginas, sin duplicar) y avisar a Relevito en castellano.
