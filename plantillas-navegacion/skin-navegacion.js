@@ -187,6 +187,15 @@
   'body.tsm-nav-web.tsm-nav-tema .poster-profile img,body.tsm-nav-web.tsm-nav-tema .postprofile img{display:block!important;margin:4px auto!important;object-fit:contain!important}',
   'body.tsm-nav-web.tsm-nav-tema .poster-profile a,body.tsm-nav-web.tsm-nav-tema .postprofile a,body.tsm-nav-web.tsm-nav-tema .postdetails{overflow-wrap:anywhere!important;word-break:break-word!important}',
   '@media(max-width:760px){body.tsm-nav-web .tsm-native-header{display:none!important;visibility:hidden!important}body.tsm-nav-web.tsm-nav-tema .poster-profile,body.tsm-nav-web.tsm-nav-tema .postprofile{text-align:left!important}body.tsm-nav-web.tsm-nav-tema .poster-profile img,body.tsm-nav-web.tsm-nav-tema .postprofile img{display:inline-block!important;margin:0 8px 4px 0!important;vertical-align:middle!important}body.tsm-nav-web .buttons a,body.tsm-nav-web .post-buttons a{min-height:42px!important}}',
+  // Revision Relevito 27/12/2026 14:01/14:06 (puntos exactos aun
+  // no aplicados tal cual): sprite BBCode sin color encima,
+  // botones de accion sin encoger, autor sin caja y movil nativo.
+  'body.tsm-nav-web .sceditor-button,body.tsm-nav-web .sceditor-button div,body.tsm-nav-web .sceditor-button span{background-color:transparent!important}',
+  'body.tsm-nav-web .button2,body.tsm-nav-web input[type="image"]{background-color:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}',
+  'body.tsm-nav-web a[href*="post?"]{white-space:nowrap!important}',
+  'body.tsm-nav-web .buttons a img,body.tsm-nav-web .post-buttons a img,body.tsm-nav-web a[href*="mode=reply"] img,body.tsm-nav-web a[href*="mode=newtopic"] img,body.tsm-nav-web a[href*="post?"] img{max-width:none!important}',
+  'body.tsm-nav-web .poster-profile,body.tsm-nav-web .postprofile{background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}',
+  'body.tsm-nav-web td.row1[width="150"],body.tsm-nav-web td.row2[width="150"]{min-width:165px!important;vertical-align:top!important}',
   ].join('\n');
   function vista(){try{return localStorage.getItem('tsm-vista')||'web';}catch(e){return 'web';}}
   function esNuevo(img){
@@ -256,6 +265,7 @@
       });}
   }
   function aplicar(){
+    if(!document.querySelector('.bodyline'))return;
     if(!document.getElementById('tsm-nav-css')){
       var st=document.createElement('style');st.id='tsm-nav-css';st.textContent=CSS;
       (document.head||document.documentElement).appendChild(st);

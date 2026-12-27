@@ -614,3 +614,5 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 body.tsm-ocultar-cabecera-nativa .tsm-native-header{display:none!important;visibility:hidden!important}
 .tsm-portada.vista-web .tsm-last .lastpost-avatar img{width:22px!important;height:22px!important}
 }
+
+.tsm-portada.vista-web .tsm-last a,.tsm-portada.vista-web .tsm-last a span,.tsm-portada.vista-web .tsm-last a strong{color:#7dd3fc!important}

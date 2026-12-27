@@ -506,3 +506,7 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   aplicar este bloque dirigido o en la hoja CSS del foro de
   pruebas, nunca pegar la plantilla entera. Vista foro intacta.
 - Copias previas *.bak-antes-cinco-relevito-1334-20261227.
+
+## Revision Relevito 27/12/2026 14:01/14:06
+- Autor tarjeta: a, a span y a strong en #7dd3fc !important.
+- Copias *.bak-antes-nueve-relevito-1401-1406-20261227. Aplicar dirigido/hoja CSS, no pegar index_body entero si supera 65535.

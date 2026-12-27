@@ -222,3 +222,10 @@ En produccion, solo con OK explicito de Gary y copia previa.
   el bloque de portada dirigido/hoja CSS (index_body fuente
   supera el limite 65535 de Foroactivo: no pegar entero);
   comprobar editor BBCode, botones, tema, movil y tarjeta.
+
+## Revision Relevito 27/12/2026 14:01/14:06
+- Sprite BBCode sin background-color encima; button2/input image sin marco blanco.
+- Botones post? nowrap e imagen max-width none.
+- Autor sin caja/borde/padding; celda width=150 min-width 165px.
+- Si no hay .bodyline (plantilla movil nativa Foroactivo), el skin no se aplica.
+- Copias *.bak-antes-nueve-relevito-1401-1406-20261227. Instalar solo en pruebas y avisar a Relevito en castellano.
