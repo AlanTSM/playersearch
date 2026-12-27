@@ -154,3 +154,30 @@ En produccion, solo con OK explicito de Gary y copia previa.
   sustituir JS skin-navegacion (En todas las paginas, sin
   duplicar) en el foro de pruebas y comprobar subforo, tema
   (respuesta rapida), perfil y MP en ambas vistas y en movil.
+
+## Movil Relevito, 27/12/2026 (seis puntos)
+- 1 Barra/menus: botones tactiles >=42px que envuelven; menus
+  anclados a la barra completa (left/right 6px), altura maxima
+  72vh con scroll propio; en tactil manda el clic, no el hover.
+- 2 Tablas de subforo/MP/buscar/perfil: scroll horizontal propio
+  contenido (tbody min-width 560px, 520px a <=430px), sin empujar
+  la pagina.
+- 3 Temas: autor y mensaje apilados a ancho completo, sin scroll
+  lateral; citas/codigo/spoiler contenidos y URLs largas parten.
+- 4 Formularios/respuesta rapida/perfil/MP: campos a ancho
+  completo, fuente 16px (sin zoom iOS), SCEditor envuelve,
+  pestanas de perfil con scroll y dt/dd apilados.
+- 5 Migas/paginacion/titulos/botones envuelven con objetivos
+  tactiles; titulos con clamp y overflow-wrap.
+- 6 Marco con margenes pequenos, overflow-x clip, hueco inferior
+  para el selector fijo y safe-area en el boton Vista foro/web.
+- Portada espejo en plantillas-prueba/index_body.txt: barra/menus
+  iguales, tarjetas 2 columnas, foto fluida, contadores que
+  envuelven, calendario/escudos/cifras compactos a <=430px.
+- Vista foro intacta: todo cuelga de .tsm-nav-web / .vista-web,
+  salvo el boton selector. Copias previas
+  *.bak-antes-movil-relevito-20261227. Orden: sustituir JS
+  skin-navegacion (En todas las paginas) y aplicar index_body con
+  edicion dirigida preservando bloques vivos, sin duplicar
+  entradas; comprobar a ~400px indice, subforo, tema, perfil,
+  MP y respuesta rapida en ambas vistas.

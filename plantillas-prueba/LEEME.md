@@ -476,3 +476,15 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   fuera en Vista web y de vuelta en Vista foro, contadores en
   linea, Tu Presupuesto horizontal, barra en subforo/tema, BBCode
   visible y movil ~400px sin desborde.
+
+## Movil Relevito, 27/12/2026
+- Espejo movil de plantillas-navegacion: barra con botones
+  tactiles que envuelven, menus anclados a la barra (left/right
+  4px, max-height 72vh con scroll, clic manda en tactil),
+  tarjetas 2 columnas con foto fluida y contadores que
+  envuelven, calendario/escudos/cifras compactos a <=430px,
+  tooltip acotado a pantalla y selector con safe-area.
+- Vista foro intacta salvo el boton selector. Copias previas
+  *.bak-antes-movil-relevito-20261227. Orden: aplicar index_body
+  con edicion dirigida preservando bloques vivos y comprobar a
+  ~400px indice y menus en ambas vistas.
