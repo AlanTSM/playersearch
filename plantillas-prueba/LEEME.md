@@ -525,3 +525,28 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   o en la hoja CSS del panel (index_body fuente supera 65535: no
   pegar entera), sustituir toggle-vista (En el indice, sin
   duplicar) y comprobar tarjeta con subforos en ambas vistas.
+
+## Filas vacias + subforos discretos, 27/12/2026
+- Relevito: el subforo interno no debe salir como tarjeta propia
+  tras la del padre. toggle-vista.js lo detecta porque el padre
+  ya lo enlaza en .tsm-sublinks o por mayor profundidad (nivel
+  de titulo/celdas de sangria) en su misma tabla, marca su fila
+  tsm-internal-row y el CSS la oculta solo en Vista web.
+- Dentro de la tarjeta padre, los subforos quedan como texto
+  pequeno y discreto (11px, sin pastillas ni fondo/borde), con
+  la etiqueta nativa en linea y comas separadoras. Si el padre
+  no traia enlaces, el JS inyecta el enlace marcado
+  tsm-sublinks-injected; Vista foro lo oculta y conserva el
+  original exacto. Si el interno tiene mensajes nuevos, el
+  enlace lleva puntito verde y la tarjeta padre hereda tsm-new.
+- Filas vacias de la tabla indice (forumrow sin enlace, cathead
+  sin titulo, catfoot/spaceRow y filas genericas sin texto,
+  enlaces, controles ni imagen significativa) marcadas
+  tsm-empty-row y ocultas solo en Vista web.
+- Copias previas *.bak-antes-filas-vacias-subforos-discretos-20261227.
+  Orden (solo pruebas): aplicar el bloque CSS final de
+  index_body dirigido o en la hoja CSS del panel (la fuente
+  supera 65535: no pegarla entera), sustituir toggle-vista
+  (En el indice, sin duplicar) y comprobar Primera con su
+  subforo interno dentro de la tarjeta, sin tarjeta propia ni
+  filas vacias, y Vista foro original.

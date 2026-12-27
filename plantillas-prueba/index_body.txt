@@ -392,6 +392,25 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{background:#14532d;border-color:#22c55e;color:#f0fdf4!important}
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks-label{color:#86efac}
 @media(max-width:560px){.tsm-portada.vista-web .tsm-sublinks{gap:4px;margin-top:5px}.tsm-portada.vista-web .tsm-sublinks a{min-height:32px;padding:5px 8px;font-size:11px}}
+/* Filas vacias + subforos internos discretos (Relevito,
+   27/12/2026): la fila propia del subforo interno y cualquier
+   fila vacia desaparecen solo en Vista web; dentro de la tarjeta
+   padre los subforos quedan como texto pequeno y discreto, sin
+   pastillas. Lo inyectado por JS se oculta en Vista foro para
+   conservar el original exacto. */
+.tsm-portada.vista-web table.tsm-index tr.tsm-internal-row,.tsm-portada.vista-web table.tsm-index tr.tsm-empty-row{display:none!important;visibility:hidden!important}
+.tsm-portada:not(.vista-web) .tsm-sublinks-injected,.tsm-portada:not(.vista-web) .tsm-sublinks-injected-container{display:none!important;visibility:hidden!important}
+.tsm-portada.vista-web .tsm-sublinks{display:block;margin-top:4px;width:100%;font-size:11px;line-height:1.45;color:#8fa9c7;text-align:center}
+.tsm-portada.vista-web .tsm-sublinks-label{display:inline;flex:none;color:#7d97b8;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none;text-align:center}
+.tsm-portada.vista-web .tsm-sublinks-sep{display:inline!important;color:#5f7fa3}
+.tsm-portada.vista-web .tsm-sublinks a{display:inline;min-height:0;padding:0;background:transparent;border:0;border-radius:0;color:#a9c2e2!important;font-size:11px;font-weight:600;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}
+.tsm-portada.vista-web .tsm-sublinks a:hover,.tsm-portada.vista-web .tsm-sublinks a:focus{background:transparent;border:0;color:#22d3ee!important;text-decoration:underline}
+.tsm-portada.vista-web .tsm-sublinks a.tsm-sublinks-injected:not(.tsm-sublinks-injected-first)::before{content:", ";color:#5f7fa3;text-decoration:none}
+.tsm-portada.vista-web .tsm-sublinks a.tsm-sublink-new{color:#bbf7d0!important;font-weight:700}
+.tsm-portada.vista-web .tsm-sublinks a.tsm-sublink-new::after{content:" \2022";color:#22c55e;text-decoration:none}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{background:transparent;border:0;color:#bbf7d0!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks-label{color:#86efac}
+@media(max-width:560px){.tsm-portada.vista-web .tsm-sublinks{margin-top:3px;font-size:10.5px}.tsm-portada.vista-web .tsm-sublinks a{min-height:0;padding:2px 1px;font-size:10.5px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>

@@ -128,6 +128,121 @@
       document.addEventListener('click',function(){
         document.querySelectorAll('.tsm-dd.tsm-open').forEach(function(x){x.classList.remove('tsm-open');});
       });}
+    // Filas vacias + subforos internos (Relevito, 27/12/2026):
+    // un subforo interno no es una tarjeta propia en Vista web:
+    // su fila se oculta y queda como texto discreto dentro de la
+    // tarjeta padre. Se detecta porque el padre ya lo enlaza en
+    // .tsm-sublinks o, si ForoActivo no pinta esos enlaces, por
+    // mayor profundidad (nivel de titulo/celdas de sangria) que
+    // las filas principales de su misma tabla. Si el enlace no
+    // existe en el padre, se inyecta marcado y Vista foro lo
+    // oculta: el original queda exacto. Las filas sin contenido
+    // util (catfoot/spaceRow, cabeceras sin titulo, forumrow sin
+    // enlace) se marcan para ocultarlas solo en Vista web.
+    function rutaForo(a){
+      if(!a)return '';
+      try{return new URL(a.href,window.location.href).pathname.replace(/\/$/,'');}
+      catch(e){return (a.getAttribute('href')||'').split(/[?#]/)[0].replace(/\/$/,'');}
+    }
+    function clasificarFilasIndice(){
+      var filas=Array.prototype.slice.call(document.querySelectorAll('table.tsm-index tr.tsm-forumrow'));
+      var porEnlacePadre={}, datos={};
+      filas.forEach(function(row){
+        var link=row.querySelector('a.forumlink');
+        var titulo=row.querySelector('td.tsm-main h2,td.tsm-main h3,td.tsm-main h4,td.tsm-main h5,td.tsm-main h6');
+        var nivel=titulo?parseInt(titulo.tagName.slice(1),10):0;
+        var sangria=0;
+        Array.prototype.forEach.call(row.children,function(td){
+          if(td.tagName==='TD'&&!td.classList.contains('tsm-folder')&&!td.classList.contains('tsm-main')&&!td.classList.contains('tsm-topics')&&!td.classList.contains('tsm-posts')&&!td.classList.contains('tsm-last'))sangria++;
+        });
+        datos[rutaForo(link)]={row:row,link:link,nivel:nivel,sangria:sangria,tabla:row.closest?row.closest('table.tsm-index'):null,padre:null,interno:false};
+        row.querySelectorAll('.tsm-sublinks a').forEach(function(a){
+          var ruta=rutaForo(a);
+          if(ruta&&ruta!==rutaForo(link)&&!porEnlacePadre[ruta])porEnlacePadre[ruta]=row;
+        });
+      });
+      filas.forEach(function(row,idx){
+        var link=row.querySelector('a.forumlink'), ruta=rutaForo(link), d=datos[ruta];
+        if(!d)return;
+        var tabla=d.tabla;
+        var hermanas=filas.filter(function(x){return (x.closest?x.closest('table.tsm-index'):null)===tabla;});
+        var minNivel=Math.min.apply(null,hermanas.map(function(x){var y=datos[rutaForo(x.querySelector('a.forumlink'))];return y&&y.nivel?y.nivel:99;}));
+        var minSangria=Math.min.apply(null,hermanas.map(function(x){var y=datos[rutaForo(x.querySelector('a.forumlink'))];return y?y.sangria:99;}));
+        var padre=porEnlacePadre[ruta]||null;
+        if(!padre&&(d.nivel>minNivel||d.sangria>minSangria)){
+          for(var i=idx-1;i>=0;i--){
+            var cand=filas[i], cd=datos[rutaForo(cand.querySelector('a.forumlink'))];
+            if(!cd||cd.tabla!==tabla)continue;
+            if((d.nivel&&cd.nivel&&cd.nivel<d.nivel)||cd.sangria<d.sangria){padre=cand;break;}
+          }
+        }
+        d.padre=padre; d.interno=!!padre;
+        row.classList.toggle('tsm-internal-row',d.interno);
+      });
+      function padreVisible(row){
+        var visto={}, actual=row;
+        while(actual){
+          var d=datos[rutaForo(actual.querySelector('a.forumlink'))];
+          if(!d||!d.interno||!d.padre)return actual===row?null:actual;
+          if(visto[rutaForo(actual.querySelector('a.forumlink'))])return null;
+          visto[rutaForo(actual.querySelector('a.forumlink'))]=true;
+          actual=d.padre;
+        }
+        return null;
+      }
+      filas.forEach(function(row){
+        var d=datos[rutaForo(row.querySelector('a.forumlink'))];
+        if(!d||!d.interno)return;
+        var padre=padreVisible(row);
+        if(!padre){row.classList.remove('tsm-internal-row');d.interno=false;return;}
+        padre.classList.add('tsm-has-internal');
+        var ruta=rutaForo(d.link), caja=padre.querySelector('.tsm-sublinks');
+        var enlace=null;
+        if(caja)caja.querySelectorAll('a').forEach(function(a){if(rutaForo(a)===ruta)enlace=a;});
+        if(!enlace){
+          var creada=false;
+          if(!caja){
+            caja=document.createElement('span');
+            caja.className='tsm-sublinks tsm-sublinks-injected-container';
+            caja.appendChild(document.createTextNode('Subforos: '));
+            (padre.querySelector('td.tsm-main')||padre).appendChild(caja);
+            creada=true;
+          }
+          enlace=document.createElement('a');
+          enlace.className='tsm-sublinks-injected'+(creada||!caja.querySelector('a')?' tsm-sublinks-injected-first':'');
+          enlace.href=d.link.href;
+          enlace.textContent=d.link.textContent.replace(/\s+/g,' ').trim();
+          caja.appendChild(enlace);
+        }
+        var img=row.querySelector('td.tsm-folder img');
+        if(esNuevo(img)){
+          padre.classList.add('tsm-new');
+          enlace.classList.add('tsm-sublink-new');
+          enlace.title='Mensajes nuevos';
+        }
+      });
+      document.querySelectorAll('table.tsm-index tr').forEach(function(row){
+        var vacia=false;
+        if(row.classList.contains('tsm-forumrow')){
+          var link=row.querySelector('a.forumlink');
+          vacia=!link||!link.textContent.replace(/\u00a0/g,' ').trim();
+        }else if(row.classList.contains('tsm-cathead')){
+          var cat=row.querySelector('a.cattitle,.cattitle');
+          vacia=!cat||!cat.textContent.replace(/\u00a0/g,' ').trim();
+        }else if(!row.classList.contains('tsm-tablehead')){
+          var texto=row.textContent.replace(/\u00a0/g,' ').trim();
+          var util=row.querySelector('a[href],input,select,textarea,button');
+          var imgUtil=false;
+          row.querySelectorAll('img').forEach(function(img){
+            var src=(img.getAttribute('src')||'').toLowerCase();
+            if(src&&!/spacer|empty\.gif|blank\.gif/.test(src)&&((img.alt||'').trim()||(img.title||'').trim()))imgUtil=true;
+          });
+          vacia=!texto&&!util&&!imgUtil;
+        }
+        row.classList.toggle('tsm-empty-row',vacia);
+      });
+    }
+    clasificarFilasIndice();
     // Iconos SVG ilustrativos por foro (sustituyen la carpeta nativa;
     // el puntito verde conserva el aviso de mensajes nuevos)
     document.querySelectorAll('tr.tsm-forumrow').forEach(function(row){
@@ -222,7 +337,7 @@
         return;
       }
       var img=row.querySelector('td.tsm-folder img');
-      var hayNuevo=esNuevo(img)||!!row.querySelector('.tsm-icon .tsm-dot');
+      var hayNuevo=esNuevo(img)||!!row.querySelector('.tsm-icon .tsm-dot,.tsm-sublink-new')||(row.classList.contains('tsm-has-internal')&&row.classList.contains('tsm-new'));
       row.classList.toggle('tsm-new',hayNuevo);
       if(!seccion||!hayNuevo)return;
       var enlace=enlaces[seccion];

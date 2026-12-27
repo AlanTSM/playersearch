@@ -278,6 +278,11 @@
   'body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dt,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dt{min-width:175px!important;white-space:nowrap!important}',
   'body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dd,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dd{margin-left:185px!important}',
   '@media(max-width:760px){body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dt,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dt{min-width:0!important;white-space:normal!important}body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dd,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dd{margin-left:0!important}body.tsm-nav-web.tsm-nav-categoria table.forumline{display:block;width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}body.tsm-nav-web.tsm-nav-categoria table.forumline>tbody{display:table;width:100%;min-width:520px;border-collapse:separate;border-spacing:0 5px}}',
+  // Filas vacias (Relevito, 27/12/2026): catBottom/spaceRow sin
+  // contenido util y cualquier fila de tabla sin texto, enlaces,
+  // controles ni imagen significativa se ocultan solo en Vista
+  // web (clase tsm-empty-row, ver marcarFilasVacias).
+  'body.tsm-nav-web tr.tsm-empty-row{display:none!important;visibility:hidden!important}',
   ].join('\n');
   // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
   // pegado en el panel y corre en el <head>, el CSS ya esta cuando
@@ -294,6 +299,18 @@
     if(/no hay|sin mensajes|ningun|no new/.test(t))return false;
     if(/nuev|new post/.test(t))return true;
     return /folder[_-]?new|new[_-]?post/.test((img.getAttribute('src')||'').toLowerCase());
+  }
+  function marcarFilasVacias(){
+    document.querySelectorAll('.bodyline table.forumline tr').forEach(function(row){
+      var texto=row.textContent.replace(/\u00a0/g,' ').trim();
+      var util=row.querySelector('a[href],input,select,textarea,button');
+      var imgUtil=false;
+      row.querySelectorAll('img').forEach(function(img){
+        var src=(img.getAttribute('src')||'').toLowerCase();
+        if(src&&!/spacer|empty\.gif|blank\.gif/.test(src)&&((img.alt||'').trim()||(img.title||'').trim()))imgUtil=true;
+      });
+      row.classList.toggle('tsm-empty-row',!texto&&!util&&!imgUtil);
+    });
   }
   function marcarNuevos(){
     // Solo filas de tema: enlace de tema en una celda directa de la
@@ -410,6 +427,7 @@
     aclararTextoInline();
     marcarCabeceraNativa();
     crearBarraWeb();
+    marcarFilasVacias();
     marcarNuevos();
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',aplicar);else aplicar();

@@ -60,3 +60,14 @@ html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) a.mainmenu:n
   display:none!important;
   visibility:hidden!important;
 }
+
+/* Filas vacias estructurales: el separador spaceRow no debe
+   pintar banda ni antes de que corra el JS. El resto de filas
+   vacias las marca skin-navegacion.js (tsm-empty-row) tras
+   comprobar texto/enlaces/controles/imagenes. Vista foro no
+   se toca: html.tsm-nav-foro apaga este bloque. */
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) tr:has(>td.spaceRow:only-child),
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) tr.spaceRow{
+  display:none!important;
+  visibility:hidden!important;
+}

@@ -299,3 +299,17 @@ En produccion, solo con OK explicito de Gary y copia previa.
   Comprobar recarga sin destello en subforo/tema/perfil, categoria
   con una sola barra, perfil con dos puntos en linea, tarjeta con
   pastillas de subforo y Vista foro original en todo.
+
+## Filas vacias, 27/12/2026
+- skin-navegacion.js marca tsm-empty-row en filas de
+  table.forumline sin texto, enlaces, controles ni imagen
+  significativa (catBottom vacia, spaceRow y similares) y el
+  CSS las oculta solo en Vista web; Vista foro intacta.
+- css-panel.css oculta ademas el separador spaceRow desde el
+  primer pintado, sin esperar al JS.
+- Copias previas *.bak-antes-filas-vacias-subforos-discretos-20261227.
+  Orden (solo pruebas): copia previa de la hoja CSS del panel,
+  anadir el bloque nuevo de css-panel.css al final sin borrar
+  lo existente, sustituir JS skin-navegacion (En todas las
+  paginas, sin duplicar) y comprobar subforo/tema sin filas
+  vacias en Vista web y original en Vista foro.
