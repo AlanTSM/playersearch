@@ -510,3 +510,18 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
 ## Revision Relevito 27/12/2026 14:01/14:06
 - Autor tarjeta: a, a span y a strong en #7dd3fc !important.
 - Copias *.bak-antes-nueve-relevito-1401-1406-20261227. Aplicar dirigido/hoja CSS, no pegar index_body entero si supera 65535.
+
+## Subforos internos en tarjeta, 27/12/2026
+- Enlaces de subforo dentro de la tarjeta como pastillas
+  (flex que envuelve, borde cian al pasar/foco, verdosas si hay
+  mensajes nuevos), etiqueta nativa como titulo pequeno y comas
+  separadoras ocultas solo en Vista web. toggle-vista.js envuelve
+  etiqueta/separadores en spans sin borrar texto: Vista foro
+  conserva el original. En movil pastillas tactiles >=32px.
+- Antiparpadeo de navegacion y barra de categoria: ver
+  plantillas-navegacion (css-panel.css + skin-navegacion.js).
+- Copias previas *.bak-antes-parpadeo-categoria-perfil-subforos-20261227.
+  Orden (solo pruebas): aplicar el bloque CSS de subforos dirigido
+  o en la hoja CSS del panel (index_body fuente supera 65535: no
+  pegar entera), sustituir toggle-vista (En el indice, sin
+  duplicar) y comprobar tarjeta con subforos en ambas vistas.

@@ -1,0 +1,62 @@
+/* TSM skin navegacion: CSS critico antiparpadeo para la hoja CSS
+   del Panel de Administracion (Visualizacion -> Colores -> CSS).
+   Se carga en el <head>, antes que el JS, y pinta marco/celdas en
+   azul noche desde el primer pintado: sin destello del diseno
+   original en Vista web.
+   Acotado a paginas con .bodyline (la plantilla movil nativa no la
+   tiene y queda limpia) y sin .tsm-portada (indice/categoria ya
+   traen su CSS en la plantilla). Vista foro lo apaga entero con
+   html.tsm-nav-foro, que pone skin-navegacion.js; en indice,
+   herramientas y administracion ese JS tambien pone la clase.
+   Instalacion en pruebas: copia previa de la hoja CSS del panel y
+   anadir este bloque al final, sin borrar lo que ya haya (CSS
+   movil de portada y override sin-verde). Vuelta atras: quitar
+   este bloque y restaurar la copia. */
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)){
+  background-color:#deebf7!important;
+  background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;
+  background-repeat:repeat!important;
+  background-attachment:scroll!important;
+  color:#e8f2ff!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) .bodyline{
+  background:#0d213f!important;
+  background-image:none!important;
+  border:1px solid #1e4a7a!important;
+  border-radius:14px!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.55)!important;
+  color:#e8f2ff!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) table.forumline td,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.row1,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.row2,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.row3,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.row3Right{
+  background-color:#122c52!important;
+  color:#e8f2ff!important;
+  border-color:#1e4a7a!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) th,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.catHead,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.cat,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.catLeft,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.catRight{
+  background:linear-gradient(90deg,#0a1931,#16406e)!important;
+  color:#fff!important;
+  border-bottom:2px solid #22d3ee!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) th *,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) td.catHead *,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) .cattitle,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) .cattitle a{
+  color:#fff!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) a{
+  color:#7dd3fc!important;
+}
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) #i_logo,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) .maintitle,
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) a.mainmenu:not(#page-body a.mainmenu){
+  display:none!important;
+  visibility:hidden!important;
+}

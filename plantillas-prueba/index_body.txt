@@ -380,6 +380,18 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 #tsm-home .tsm-quick a,.tsm-portada.vista-web .tsm-quick a{background-color:#22d3ee!important;background-image:none!important;color:#04202b!important;border:1px solid #67e8f9!important}
 #tsm-home .tsm-quick a.tsm-alt,.tsm-portada.vista-web .tsm-quick a.tsm-alt{background-color:transparent!important;color:#eef4ff!important;border-color:#5b83b4!important}
 #tsm-home .tsm-quick a:hover,.tsm-portada.vista-web .tsm-quick a:hover{background-color:#67e8f9!important;color:#04202b!important}
+/* Subforos internos dentro de la tarjeta (27/12/2026): enlaces de
+   subforo como pastillas, no texto suelto con comas. La etiqueta
+   nativa queda como titulo pequeno y los separadores se ocultan
+   solo en Vista web; Vista foro conserva el texto original. */
+.tsm-portada.vista-web .tsm-sublinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;margin-top:7px;width:100%}
+.tsm-portada.vista-web .tsm-sublinks-label{flex:0 0 100%;color:#7dd3fc;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;text-align:center}
+.tsm-portada.vista-web .tsm-sublinks-sep{display:none!important}
+.tsm-portada.vista-web .tsm-sublinks a{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;background:#16406e;border:1px solid #2b5f94;border-radius:999px;color:#e8f2ff!important;font-size:11.5px;font-weight:700;line-height:1.25;text-decoration:none;overflow-wrap:anywhere}
+.tsm-portada.vista-web .tsm-sublinks a:hover,.tsm-portada.vista-web .tsm-sublinks a:focus{background:#1d5a96;border-color:#22d3ee;color:#fff!important;text-decoration:none}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{background:#14532d;border-color:#22c55e;color:#f0fdf4!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks-label{color:#86efac}
+@media(max-width:560px){.tsm-portada.vista-web .tsm-sublinks{gap:4px;margin-top:5px}.tsm-portada.vista-web .tsm-sublinks a{min-height:32px;padding:5px 8px;font-size:11px}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>

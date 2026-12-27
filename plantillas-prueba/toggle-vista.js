@@ -236,6 +236,21 @@
       enlace.classList.add('tsm-has-new');
     });
 
+    // Subforos internos de la tarjeta: la etiqueta nativa y las
+    // comas separadoras se envuelven en spans para que el CSS de
+    // Vista web las trate (titulo pequeno + pastillas, sin comas).
+    // El DOM conserva todo el texto: Vista foro lo muestra original.
+    document.querySelectorAll('.tsm-sublinks').forEach(function(caja){
+      if(caja._tsmSublinks)return; caja._tsmSublinks=true;
+      Array.prototype.slice.call(caja.childNodes).forEach(function(nodo){
+        if(nodo.nodeType!==3||!nodo.textContent.trim())return;
+        var span=document.createElement('span');
+        var esEtiqueta=!caja.querySelector('a')||nodo===caja.firstChild;
+        span.className=esEtiqueta?'tsm-sublinks-label':'tsm-sublinks-sep';
+        span.textContent=nodo.textContent;
+        caja.replaceChild(span,nodo);
+      });
+    });
     // Info (i) en la esquina de cada tarjeta: descripcion en tooltip.
     document.querySelectorAll('tr.tsm-forumrow').forEach(function(row){
       if(row._tsmInfo||row.querySelector('.tsm-info')){row._tsmInfo=true;row.classList.add('tsm-has-info');return;}

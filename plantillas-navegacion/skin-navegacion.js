@@ -10,14 +10,27 @@
 // el mismo cesped que TSM real, solo el boton selector.
 // No actua en el indice (ya tiene su skin), ni en paginas HTML de
 // herramientas (/h...), ni en el panel de administracion.
+// Antiparpadeo: la clase de vista va en <html> en cuanto corre el
+// script y el CSS critico va tambien en css-panel.css (hoja CSS del
+// panel, en el <head>), acotado a paginas con .bodyline y sin
+// .tsm-portada; Vista foro lo apaga con html.tsm-nav-foro.
 (function(){
   if(window.__tsmSkinNavegacion)return; window.__tsmSkinNavegacion=true;
   var path=location.pathname||'/';
   var esIndice=/^\/(forum)?$/.test(path)||/^\/index/.test(path);
   var esHerramienta=/^\/h\d+/.test(path)||/^\/admin/.test(path);
   var esNavegacion=/^\/(f\d+|c\d+|t\d+|u\d+|profile|privmsg|post|search|memberlist|groupcp|groups|calendar|login|register|faq|viewonline)/.test(path);
-  if(esIndice||esHerramienta||!esNavegacion)return;
-  var tipo=/^\/(f\d+|c\d+)/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':'navegacion';
+  if(esIndice||esHerramienta||!esNavegacion){
+    // Apaga el CSS critico del panel en indice/herramientas/admin.
+    document.documentElement.classList.add('tsm-nav-foro');
+    return;
+  }
+  var tipo=/^\/c\d+/.test(path)?'categoria':/^\/f\d+/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':'navegacion';
+  var vistaInicial='web';try{vistaInicial=localStorage.getItem('tsm-vista')||'web';}catch(e){}
+  document.documentElement.classList.toggle('tsm-nav-web',vistaInicial!=='foro');
+  document.documentElement.classList.toggle('tsm-nav-foro',vistaInicial==='foro');
+  document.documentElement.classList.add('tsm-nav-'+tipo);
+  if(tipo==='categoria')document.documentElement.classList.add('tsm-nav-subforo');
   var CSS=[
   'html,body{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important}',
   'html.tsm-nav-web{background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important}',
@@ -244,7 +257,36 @@
   'body.tsm-nav-web td.catBottom .buttons,body.tsm-nav-web td.catBottom .post-buttons{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important}',
   'body.tsm-nav-web td.catBottom a,body.tsm-nav-web td.catBottom a.button1,body.tsm-nav-web td.catBottom a.button2,body.tsm-nav-web td.catBottom a[href*="post?"]{display:inline-flex!important;align-items:center!important;flex:none!important;width:auto!important;max-width:none!important;white-space:nowrap!important;overflow:visible!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important}',
   'body.tsm-nav-web td.catBottom a img,body.tsm-nav-web td.catBottom input[type="image"]{display:block!important;width:auto!important;height:auto!important;max-width:none!important;object-fit:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;flex:none!important}',
+  // Parpadeo/categoria/perfil 27/12/2026, solo Vista web:
+  // 1 CSS critico con clase en <html> (espejo en css-panel.css para
+  // la hoja del panel): marco y celdas azul noche desde el primer
+  // pintado, sin destello del diseno original. Exige .bodyline, asi
+  // la plantilla movil nativa (sin .bodyline) queda limpia.
+  // 2 barra de categoria: degradado azul noche/cian en catHead y
+  // en la fila de categoria; en /c... no se inyecta otra barra si
+  // la plantilla ya trae la de la portada (ver crearBarraWeb).
+  // 3 dos puntos del perfil en la misma linea que la etiqueta.
+  'html.tsm-nav-web body:has(.bodyline){background-color:#deebf7!important;background-image:url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:repeat!important;background-attachment:scroll!important;color:#e8f2ff!important}',
+  'html.tsm-nav-web body:has(.bodyline) .bodyline{background:#0d213f!important;background-image:none!important;border:1px solid #1e4a7a!important;border-radius:14px!important;box-shadow:0 14px 38px rgba(0,0,0,.55)!important;color:#e8f2ff!important}',
+  'html.tsm-nav-web body:has(.bodyline) table.forumline td,html.tsm-nav-web body:has(.bodyline) td.row1,html.tsm-nav-web body:has(.bodyline) td.row2,html.tsm-nav-web body:has(.bodyline) td.row3,html.tsm-nav-web body:has(.bodyline) td.row3Right{background-color:#122c52!important;color:#e8f2ff!important;border-color:#1e4a7a!important}',
+  'html.tsm-nav-web body:has(.bodyline) a{color:#7dd3fc!important}',
+  'html.tsm-nav-web body:has(.bodyline) #i_logo,html.tsm-nav-web body:has(.bodyline) .maintitle,html.tsm-nav-web body:has(.bodyline) a.mainmenu:not(#page-body a.mainmenu){display:none!important;visibility:hidden!important}',
+  'body.tsm-nav-web th,body.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,html.tsm-nav-web body:has(.bodyline) th,html.tsm-nav-web body:has(.bodyline) td.catHead,html.tsm-nav-web body:has(.bodyline) td.cat,html.tsm-nav-web body:has(.bodyline) td.catLeft,html.tsm-nav-web body:has(.bodyline) td.catRight{background:linear-gradient(90deg,#0a1931,#16406e)!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;color:#fff!important;border-bottom:2px solid #22d3ee!important}',
+  'body.tsm-nav-web th *,body.tsm-nav-web td.catHead *,body.tsm-nav-web td.cat *,body.tsm-nav-web td.catLeft *,body.tsm-nav-web td.catRight *,body.tsm-nav-web .cattitle,body.tsm-nav-web .cattitle a{color:#fff!important}',
+  'body.tsm-nav-web.tsm-nav-categoria tr.tsm-cathead>td,body.tsm-nav-web.tsm-nav-categoria .tsm-cat-title{background:linear-gradient(90deg,#0a1931,#16406e)!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;color:#fff!important;border-bottom:2px solid #22d3ee!important;border-radius:10px!important;padding:9px 12px!important}',
+  'body.tsm-nav-web.tsm-nav-categoria .tsm-cat-title .cattitle,body.tsm-nav-web.tsm-nav-categoria .tsm-cat-title a.cattitle{color:#fff!important}',
+  'body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dt,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dt{min-width:175px!important;white-space:nowrap!important}',
+  'body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dd,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dd{margin-left:185px!important}',
+  '@media(max-width:760px){body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dt,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dt{min-width:0!important;white-space:normal!important}body.tsm-nav-web.tsm-nav-perfil #profile-advanced-details dd,body.tsm-nav-web.tsm-nav-perfil #profile-advanced-layout dd{margin-left:0!important}body.tsm-nav-web.tsm-nav-categoria table.forumline{display:block;width:100%;max-width:100%;overflow-x:auto!important;-webkit-overflow-scrolling:touch}body.tsm-nav-web.tsm-nav-categoria table.forumline>tbody{display:table;width:100%;min-width:520px;border-collapse:separate;border-spacing:0 5px}}',
   ].join('\n');
+  // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
+  // pegado en el panel y corre en el <head>, el CSS ya esta cuando
+  // se pinta el cuerpo. El CSS critico del panel cubre el hueco si
+  // el script llega por un cargador externo diferido.
+  if(!document.getElementById('tsm-nav-css')){
+    var st0=document.createElement('style');st0.id='tsm-nav-css';st0.textContent=CSS;
+    (document.head||document.documentElement).appendChild(st0);
+  }
   function vista(){try{return localStorage.getItem('tsm-vista')||'web';}catch(e){return 'web';}}
   function esNuevo(img){
     if(!img)return false;
@@ -283,7 +325,7 @@
   }
   function marcarCabeceraNativa(){
     document.querySelectorAll('#i_logo,.maintitle,a.mainmenu,img[alt*="Foroactivo"],img[src*="foroactivo"]').forEach(function(el){
-      if(el.closest&&el.closest('#tsm-web-topbar'))return;
+      if(el.closest&&el.closest('#tsm-web-topbar,.tsm-portada,.tsm-nav'))return;
       // Pestanas internas del perfil: viven en #page-body y no
       // son la cabecera nativa; nunca se marcan ni se ocultan.
       if(el.closest&&el.closest('#page-body'))return;
@@ -305,6 +347,9 @@
     });
   }
   function crearBarraWeb(){
+    // Categoria (/c...) e indice usan la plantilla de portada, que
+    // ya trae su barra .tsm-nav: no inyectar una segunda encima.
+    if(document.querySelector('.tsm-portada,.tsm-nav,.tsm-topbar,#tsm-portada'))return;
     var existentes=document.querySelectorAll('#tsm-web-topbar');
     for(var i=1;i<existentes.length;i++)existentes[i].remove();
     if(existentes.length)return;
@@ -345,7 +390,9 @@
     var web=vista()!=='foro';
     document.body.classList.toggle('tsm-nav-web',web);
     document.documentElement.classList.toggle('tsm-nav-web',web);
+    document.documentElement.classList.toggle('tsm-nav-foro',!web);
     document.body.classList.add('tsm-nav-'+tipo);
+    if(tipo==='categoria')document.body.classList.add('tsm-nav-subforo');
     var b=document.getElementById('tsm-nav-toggle');
     if(!b){
       b=document.createElement('button');b.id='tsm-nav-toggle';b.type='button';
@@ -353,6 +400,7 @@
         var w=!document.body.classList.contains('tsm-nav-web');
         document.body.classList.toggle('tsm-nav-web',w);
         document.documentElement.classList.toggle('tsm-nav-web',w);
+        document.documentElement.classList.toggle('tsm-nav-foro',!w);
         b.textContent=w?'Vista foro':'Vista web';
         try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
       });

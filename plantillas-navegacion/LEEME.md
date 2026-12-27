@@ -273,3 +273,29 @@ En produccion, solo con OK explicito de Gary y copia previa.
   *.bak-antes-cuatro-relevito-20261227. Instalar solo en el
   foro de pruebas (JS skin-navegacion, En todas las paginas,
   sin duplicar) y avisar a Relevito en castellano.
+
+## Parpadeo, categoria y perfil, 27/12/2026
+- Antiparpadeo: clase de vista en <html> en cuanto corre el JS,
+  inyeccion inmediata del CSS (sin esperar a DOMContentLoaded) y
+  CSS critico nuevo css-panel.css para la hoja CSS del panel
+  (Visualizacion -> Colores -> CSS), que se carga en el <head>:
+  marco/celdas azul noche desde el primer pintado. Acotado a
+  paginas con .bodyline y sin .tsm-portada; Vista foro lo apaga
+  con html.tsm-nav-foro (tambien en indice/herramientas/admin).
+  Ojo: quien tenga Vista foro guardada puede ver un destello web
+  hasta que el JS pone la clase; Vista web (defecto) ya no destella.
+- Barra de categoria: en /c... no se inyecta #tsm-web-topbar si la
+  plantilla ya trae la barra de la portada (.tsm-portada/.tsm-nav);
+  catHead/fila de categoria con degradado azul noche y linea cian.
+- Dos puntos del perfil: dt min-width 175px y nowrap (dd con
+  margen 185px); en movil vuelve a apilarse sin desborde.
+- Subforos internos en tarjeta: ver plantillas-prueba.
+- Copias previas *.bak-antes-parpadeo-categoria-perfil-subforos-20261227.
+  Orden (solo pruebas): copia previa de la hoja CSS del panel,
+  anadir css-panel.css al final sin borrar lo existente, sustituir
+  JS skin-navegacion (En todas las paginas, sin duplicar) y aplicar
+  el bloque de subforos de index_body dirigido/hoja CSS (la fuente
+  supera 65535: no pegar entera) + toggle-vista (En el indice).
+  Comprobar recarga sin destello en subforo/tema/perfil, categoria
+  con una sola barra, perfil con dos puntos en linea, tarjeta con
+  pastillas de subforo y Vista foro original en todo.
