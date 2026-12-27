@@ -255,3 +255,21 @@ En produccion, solo con OK explicito de Gary y copia previa.
 - Copias previas *.bak-antes-nueve-reales-20261227. Instalar
   solo en el foro de pruebas (JS skin-navegacion, En todas las
   paginas, sin duplicar) y avisar a Relevito en castellano.
+
+## Cuatro arreglos Relevito, 27/12/2026
+- 1 Barra duplicada: marcarCabeceraNativa oculta tambien la
+  fila de los enlaces mainmenu/logo (no queda barra nativa
+  vacia junto a la propia) y crearBarraWeb elimina barras
+  propias duplicadas si el JS se carga dos veces.
+- 2 Pestanas de perfil: los a.mainmenu dentro de #page-body
+  son pestanas internas y ya no se marcan ni se ocultan;
+  #tabs/.tabs visibles y pulsables en Vista web.
+- 3 BBCode: boton SCEditor fijo 30x30 sin padding, div del
+  sprite 20x20 centrado sin color encima; grupo transparente.
+- 4 Botones catBottom: celda inferior transparente con linea
+  superior cian, sin banda degradada; botones e imagenes de
+  accion a tamano natural, sin marco ni recorte.
+- Vista foro intacta. Copias previas
+  *.bak-antes-cuatro-relevito-20261227. Instalar solo en el
+  foro de pruebas (JS skin-navegacion, En todas las paginas,
+  sin duplicar) y avisar a Relevito en castellano.

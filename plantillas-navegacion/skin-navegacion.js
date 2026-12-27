@@ -218,6 +218,32 @@
   'body.tsm-nav-web tr.spaceRow,body.tsm-nav-web td.spaceRow{height:5px!important;max-height:5px!important;background:transparent!important;background-image:none!important;border:0!important;padding:0!important;margin:0!important;line-height:0!important;font-size:0!important;box-shadow:none!important}',
   'body.tsm-nav-web input[type="checkbox"],body.tsm-nav-web input[type="radio"]{appearance:auto!important;-webkit-appearance:auto!important;width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;max-width:none!important;background:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 6px 0 2px!important;accent-color:#22d3ee!important;vertical-align:middle!important;cursor:pointer!important;box-shadow:none!important}',
   '@media(max-width:760px){body.tsm-nav-web input[type="checkbox"],body.tsm-nav-web input[type="radio"]{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;font-size:16px!important}}',
+  // Cuatro arreglos Relevito 27/12/2026, solo Vista web:
+  // 1 barra duplicada: la cabecera nativa no convive con la
+  // propia (ver marcarCabeceraNativa: fuera enlaces mainmenu y
+  // su fila/contenedor, sin tocar #page-body) y nunca hay dos
+  // barras propias aunque el JS se cargue dos veces.
+  // 2 pestanas de perfil: los a.mainmenu de dentro de
+  // #page-body son pestanas internas, no cabecera: no se marcan
+  // ni se ocultan, y quedan visibles y pulsables.
+  // 3 BBCode: el sprite SCEditor vive en el div interior; sin
+  // padding ni color encima que lo desplace o lo tape, boton de
+  // tamano fijo y div centrado a tamano natural.
+  // 4 botones en catBottom: la celda inferior no pinta banda
+  // degradada sobre los botones de accion; transparente, con
+  // linea superior cian, y botones/imagen a tamano natural.
+  'body.tsm-nav-web #tsm-web-topbar ~ #tsm-web-topbar,body.tsm-nav-web #tsm-web-topbar + #tsm-web-topbar{display:none!important}',
+  'body.tsm-nav-web #page-body #tabs,body.tsm-nav-web #page-body .tabs,body.tsm-nav-web #page-body ul.tabs{display:block!important;visibility:visible!important}',
+  'body.tsm-nav-web #page-body #tabs li,body.tsm-nav-web #page-body .tabs li{display:inline-block!important;visibility:visible!important}',
+  'body.tsm-nav-web #page-body #tabs a.mainmenu,body.tsm-nav-web #page-body .tabs a.mainmenu{display:inline-block!important;visibility:visible!important}',
+  'body.tsm-nav-web .sceditor-toolbar{background-color:#eef4ff!important;border:1px solid #7dd3fc!important;border-radius:10px!important;padding:4px!important}',
+  'body.tsm-nav-web .sceditor-group{background-color:transparent!important;background-image:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 6px 0 0!important}',
+  'body.tsm-nav-web .sceditor-button{display:inline-block!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;padding:0!important;margin:1px!important;background-color:#fff!important;border:1px solid #bcd6f5!important;border-radius:7px!important;box-sizing:border-box!important;vertical-align:middle!important;opacity:1!important;filter:none!important;overflow:visible!important}',
+  'body.tsm-nav-web .sceditor-button div,body.tsm-nav-web .sceditor-button span{display:block!important;width:20px!important;height:20px!important;margin:4px auto!important;padding:0!important;background-color:transparent!important;background-repeat:no-repeat!important;border:0!important;opacity:1!important;filter:none!important;visibility:visible!important}',
+  'body.tsm-nav-web td.catBottom{background:transparent!important;background-image:none!important;border:0!important;border-top:2px solid #22d3ee!important;border-radius:0!important;padding:8px 6px!important;box-shadow:none!important;color:#e8f2ff!important}',
+  'body.tsm-nav-web td.catBottom .buttons,body.tsm-nav-web td.catBottom .post-buttons{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important;background:transparent!important;border:0!important;box-shadow:none!important}',
+  'body.tsm-nav-web td.catBottom a,body.tsm-nav-web td.catBottom a.button1,body.tsm-nav-web td.catBottom a.button2,body.tsm-nav-web td.catBottom a[href*="post?"]{display:inline-flex!important;align-items:center!important;flex:none!important;width:auto!important;max-width:none!important;white-space:nowrap!important;overflow:visible!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;padding:0!important}',
+  'body.tsm-nav-web td.catBottom a img,body.tsm-nav-web td.catBottom input[type="image"]{display:block!important;width:auto!important;height:auto!important;max-width:none!important;object-fit:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;flex:none!important}',
   ].join('\n');
   function vista(){try{return localStorage.getItem('tsm-vista')||'web';}catch(e){return 'web';}}
   function esNuevo(img){
@@ -258,20 +284,30 @@
   function marcarCabeceraNativa(){
     document.querySelectorAll('#i_logo,.maintitle,a.mainmenu,img[alt*="Foroactivo"],img[src*="foroactivo"]').forEach(function(el){
       if(el.closest&&el.closest('#tsm-web-topbar'))return;
-      var nodo=el;
+      // Pestanas internas del perfil: viven en #page-body y no
+      // son la cabecera nativa; nunca se marcan ni se ocultan.
+      if(el.closest&&el.closest('#page-body'))return;
+      el.classList.add('tsm-native-header');
+      // Fila que contiene el enlace/logo: fuera entera, para que
+      // no quede la barra nativa vacia junto a la propia. La
+      // fila de pestanas esta en #page-body y ya se ha saltado.
+      var fila=el.closest?el.closest('tr'):null;
+      if(fila&&!(fila.querySelector&&fila.querySelector('.forumline,#tsm-web-topbar,#tabs,.tabs')))fila.classList.add('tsm-native-header');
+      var nodo=el.parentElement;
       while(nodo&&nodo!==document.body){
         var tag=(nodo.tagName||'').toLowerCase();
-        if((tag==='table'||tag==='tr'||tag==='div')&&!(nodo.querySelector&&nodo.querySelector('.forumline,#tsm-web-topbar'))){
+        if((tag==='table'||tag==='div')&&!(nodo.querySelector&&nodo.querySelector('.forumline,#tsm-web-topbar,#page-body,#tabs,.tabs'))){
           nodo.classList.add('tsm-native-header');
           if(tag==='table')break;
         }
         nodo=nodo.parentElement;
       }
-      el.classList.add('tsm-native-header');
     });
   }
   function crearBarraWeb(){
-    if(document.getElementById('tsm-web-topbar'))return;
+    var existentes=document.querySelectorAll('#tsm-web-topbar');
+    for(var i=1;i<existentes.length;i++)existentes[i].remove();
+    if(existentes.length)return;
     var logueado=!!document.querySelector('a[href*="/privmsg"],a[href*="logout"]');
     var nav=document.createElement('nav');nav.id='tsm-web-topbar';nav.setAttribute('aria-label','Navegacion TSM');
     nav.innerHTML=
