@@ -372,6 +372,14 @@ html:has(.tsm-portada.vista-web),body:has(.tsm-portada.vista-web){overflow-x:hid
 .tsm-portada.vista-web .tsm-shield-img{width:24px;height:24px}
 .tsm-portada.vista-web .tsm-statnum{font-size:24px}
 }
+
+/* Internos Relevito 27/12/2026 punto 6: bandas laterales sin verde
+   del tema (solo cesped detras del marco) y accesos rapidos
+   #tsm-home .tsm-quick a en cian/azul noche, nunca verde. */
+body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylinewidth,body:has(.tsm-portada.vista-web) .container_IE,body:has(.tsm-portada.vista-web) .bodyline{background-color:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+#tsm-home .tsm-quick a,.tsm-portada.vista-web .tsm-quick a{background-color:#22d3ee!important;background-image:none!important;color:#04202b!important;border:1px solid #67e8f9!important}
+#tsm-home .tsm-quick a.tsm-alt,.tsm-portada.vista-web .tsm-quick a.tsm-alt{background-color:transparent!important;color:#eef4ff!important;border-color:#5b83b4!important}
+#tsm-home .tsm-quick a:hover,.tsm-portada.vista-web .tsm-quick a:hover{background-color:#67e8f9!important;color:#04202b!important}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>

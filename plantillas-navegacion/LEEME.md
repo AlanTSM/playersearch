@@ -181,3 +181,23 @@ En produccion, solo con OK explicito de Gary y copia previa.
   edicion dirigida preservando bloques vivos, sin duplicar
   entradas; comprobar a ~400px indice, subforo, tema, perfil,
   MP y respuesta rapida en ambas vistas.
+
+## Internos Relevito, 27/12/2026 (seis puntos)
+- 1 Bandas verdes: fila con novedades sin degradado verde (azul
+  #102f4d, acento lateral verde 4px, titulo blanco); cabecera,
+  migas y botones Previsualizacion/Enviar en azul noche.
+- 2 Autor: perfil sin float ni ancho fijo, avatar <=96px (64px
+  en movil), apilado sobre el mensaje a <=760px, sin solape.
+- 3 Migas anidadas: la interior sin pastilla, borde, padding ni
+  margen (sin doble marco).
+- 4 Botones de accion: inline-flex >=36px, imagen a tamano
+  natural sin marco, contenedor sin borde ni fondo.
+- 5 BBCode: causa de los iconos en blanco era el atajo
+  background, que borraba el sprite SCEditor; ahora solo
+  background-color + no-repeat, tambien imagen/color/fuente.
+- 6 Portada: bandas laterales transparentes (solo cesped) y
+  #tsm-home .tsm-quick a en cian, en index_body.txt.
+- Vista foro intacta. Copias previas
+  *.bak-antes-internos-relevito-20261227. Orden: sustituir JS
+  skin-navegacion y aplicar index_body dirigido; comprobar
+  subforo con novedades, tema, migas, botones, editor y portada.

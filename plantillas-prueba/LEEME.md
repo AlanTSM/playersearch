@@ -488,3 +488,11 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   *.bak-antes-movil-relevito-20261227. Orden: aplicar index_body
   con edicion dirigida preservando bloques vivos y comprobar a
   ~400px indice y menus en ambas vistas.
+
+## Internos Relevito, 27/12/2026 (punto 6, portada)
+- Bandas laterales: #wrap/.bodylinewidth/.container_IE/.bodyline
+  transparentes en Vista web, sin verde del tema; solo el cesped
+  detras del marco. Accesos rapidos #tsm-home .tsm-quick a en
+  cian #22d3ee (hover #67e8f9), nunca verde.
+- Resto de puntos en plantillas-navegacion/skin-navegacion.js.
+  Copias previas *.bak-antes-internos-relevito-20261227.
