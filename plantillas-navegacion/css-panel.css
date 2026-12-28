@@ -71,3 +71,28 @@ html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) tr.spaceRow{
   display:none!important;
   visibility:hidden!important;
 }
+
+/* Feedback Relevito 28/12/2026 (critico, antes del JS): buscador
+   de la toolbar pequeno en Vista web y marco movil sin desborde.
+   Vista foro (html.tsm-nav-foro) no se toca. */
+html:not(.tsm-nav-foro) body:has(.bodyline) #fa_toolbar input[type="text"],
+html:not(.tsm-nav-foro) body:has(.bodyline) #fa_toolbar input[type="search"],
+html:not(.tsm-nav-foro) body:has(.bodyline) .fa_toolbar input[type="text"],
+html:not(.tsm-nav-foro) body:has(.bodyline) .fa_toolbar input[type="search"]{
+  width:130px!important;max-width:130px!important;height:22px!important;
+  min-height:22px!important;padding:2px 8px!important;font-size:12px!important;
+  border-radius:999px!important;box-sizing:border-box!important;
+}
+@media(max-width:760px){
+  html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)){
+    overflow-x:clip!important;
+  }
+  html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)) .bodyline{
+    width:auto!important;max-width:calc(100vw - 12px)!important;
+    margin:8px 6px!important;padding:8px!important;box-sizing:border-box!important;
+  }
+  html:not(.tsm-nav-foro) body:has(.bodyline) #fa_toolbar input[type="text"],
+  html:not(.tsm-nav-foro) body:has(.bodyline) #fa_toolbar input[type="search"]{
+    width:96px!important;max-width:96px!important;
+  }
+}

@@ -313,3 +313,26 @@ En produccion, solo con OK explicito de Gary y copia previa.
   lo existente, sustituir JS skin-navegacion (En todas las
   paginas, sin duplicar) y comprobar subforo/tema sin filas
   vacias en Vista web y original en Vista foro.
+
+## Feedback Relevito 28/12/2026: movil, filas vacias, contraste
+- Filas vacias: marcarFilasVacias recorre todas las tablas del
+  marco (no solo forumline); oculta solo filas sin texto util
+  (nbsp/separadores no cuentan), sin enlace con texto/titulo,
+  sin controles y sin imagen significativa. Filas contenedor
+  con tabla/formulario anidados nunca se ocultan: encuestas,
+  avisos y moderacion sobreviven. Solo Vista web.
+- Contraste: metadatos/secundario a #dbeafe (11,4:1 sobre
+  #122c52, 8,6:1 sobre #16406e), enlaces #7dd3fc, foco visible
+  cian, seleccion y desactivados legibles.
+- Buscador toolbar ForoActivo 130x22 en Vista web (96px en
+  movil), sincronizado en fuente y en css-panel.css; Vista
+  foro conserva el original.
+- Responsive: <=1024 sin desborde; <=430 tablas min-width
+  480px con scroll propio, migas/paginacion tactiles, autor
+  56px; <=360 barra a una columna; reduced-motion respetado.
+- Copias *.bak-antes-feedback-relevito-movil-20261228. Orden
+  (solo pruebas): copia previa hoja CSS panel, anadir bloque
+  nuevo de css-panel.css al final, sustituir JS
+  skin-navegacion (En todas las paginas, sin duplicar) y
+  comprobar ~400px subforo/tema/perfil/MP, filas vacias y
+  Vista foro original. Avisar a Relevito en castellano.

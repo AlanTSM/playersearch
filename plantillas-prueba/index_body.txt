@@ -411,6 +411,20 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks a{background:transparent;border:0;color:#bbf7d0!important}
 .tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-sublinks-label{color:#86efac}
 @media(max-width:560px){.tsm-portada.vista-web .tsm-sublinks{margin-top:3px;font-size:10.5px}.tsm-portada.vista-web .tsm-sublinks a{min-height:0;padding:2px 1px;font-size:10.5px}}
+/* Feedback Relevito 28/12/2026: contraste y responsive portada.
+   Texto secundario de tarjeta a #dbeafe/#a9c2e2 (>=7:1 sobre el
+   azul noche; antes #7d97b8/#5f7fa3 quedaban por debajo), foco
+   visible y movil <=430/360 sin desborde. Solo Vista web. */
+.tsm-portada.vista-web .tsm-index-top .gensmall,.tsm-portada.vista-web .tsm-index-top .nav,.tsm-portada.vista-web .tsm-topics,.tsm-portada.vista-web .tsm-posts,.tsm-portada.vista-web .tsm-topics .gensmall,.tsm-portada.vista-web .tsm-posts .gensmall,.tsm-portada.vista-web .tsm-last,.tsm-portada.vista-web .tsm-last .gensmall{color:#dbeafe!important}
+.tsm-portada.vista-web .tsm-sublinks,.tsm-portada.vista-web .tsm-sublinks-label{color:#dbeafe!important}
+.tsm-portada.vista-web .tsm-sublinks-sep,.tsm-portada.vista-web .tsm-sublinks a.tsm-sublinks-injected:not(.tsm-sublinks-injected-first)::before{color:#a9c2e2!important}
+.tsm-portada.vista-web a:focus-visible,.tsm-portada.vista-web button:focus-visible{outline:3px solid #22d3ee!important;outline-offset:2px!important}
+.tsm-portada.vista-web ::selection{background:#22d3ee!important;color:#04202b!important}
+body:has(.tsm-portada.vista-web) #fa_toolbar input[type="text"],body:has(.tsm-portada.vista-web) #fa_toolbar input[type="search"],body:has(.tsm-portada.vista-web) .fa_toolbar input[type="text"],body:has(.tsm-portada.vista-web) .fa_toolbar input[type="search"]{width:130px!important;max-width:130px!important;height:22px!important;min-height:22px!important;padding:2px 8px!important;font-size:12px!important;border-radius:999px!important;box-sizing:border-box!important}
+@media(max-width:1024px){.tsm-portada.vista-web{max-width:calc(100vw - 12px);box-sizing:border-box}.tsm-portada.vista-web img,.tsm-portada.vista-web iframe{max-width:100%!important}}
+@media(max-width:430px){body:has(.tsm-portada.vista-web) #fa_toolbar input[type="text"],body:has(.tsm-portada.vista-web) #fa_toolbar input[type="search"]{width:96px!important;max-width:96px!important}.tsm-portada.vista-web{margin:6px 3px;padding:0 6px 20px}.tsm-portada.vista-web .tsm-hero-title{font-size:clamp(24px,8vw,34px);overflow-wrap:anywhere}.tsm-portada.vista-web .tsm-statgrid{gap:7px}.tsm-portada.vista-web .tsm-last{font-size:11px}}
+@media(max-width:360px){.tsm-portada.vista-web .tsm-nav>a,.tsm-portada.vista-web .tsm-nav>.tsm-dd{flex-basis:100%}.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tsm-portada.vista-web *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>

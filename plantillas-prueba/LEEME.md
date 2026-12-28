@@ -550,3 +550,19 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   (En el indice, sin duplicar) y comprobar Primera con su
   subforo interno dentro de la tarjeta, sin tarjeta propia ni
   filas vacias, y Vista foro original.
+
+## Feedback Relevito 28/12/2026: contraste y responsive portada
+- Texto secundario de tarjeta (contadores, ultimo mensaje,
+  subforos y separadores) de #7d97b8/#5f7fa3 (<7:1) a
+  #dbeafe/#a9c2e2 (>=7:1 sobre el azul noche de la tarjeta).
+- Foco visible cian, seleccion legible y buscador de la
+  toolbar 130x22 en Vista web (96px en movil).
+- Responsive <=1024 sin desborde, <=430 marco/titulo/cifras
+  compactos y <=360 barra y tarjetas a una columna;
+  reduced-motion respetado. Filas vacias: un enlace vacio o
+  solo separadores ya no salva la fila (toggle-vista.js).
+- Copias *.bak-antes-feedback-relevito-movil-20261228. Orden
+  (solo pruebas): aplicar bloque final de index_body dirigido
+  o en hoja CSS del panel (fuente >65535, no pegar entera),
+  sustituir toggle-vista (En el indice, sin duplicar) y
+  comprobar ~400px indice y Vista foro original.

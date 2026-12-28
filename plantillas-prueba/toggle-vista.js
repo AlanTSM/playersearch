@@ -230,8 +230,11 @@
           var cat=row.querySelector('a.cattitle,.cattitle');
           vacia=!cat||!cat.textContent.replace(/\u00a0/g,' ').trim();
         }else if(!row.classList.contains('tsm-tablehead')){
-          var texto=row.textContent.replace(/\u00a0/g,' ').trim();
-          var util=row.querySelector('a[href],input,select,textarea,button');
+          var texto=row.textContent.replace(/\u00a0/g,' ').replace(/[|\u00b7\u2022:;,\.\-\u2013\u2014\/\\()\[\]{}<>]+/g,' ').trim();
+          var util=row.querySelector('input,select,textarea,button');
+          if(!util)row.querySelectorAll('a[href]').forEach(function(a){
+            if(a.textContent.replace(/\u00a0/g,' ').trim()||(a.title||'').trim()||(a.getAttribute('aria-label')||'').trim())util=a;
+          });
           var imgUtil=false;
           row.querySelectorAll('img').forEach(function(img){
             var src=(img.getAttribute('src')||'').toLowerCase();

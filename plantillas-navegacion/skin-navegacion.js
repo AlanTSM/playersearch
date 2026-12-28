@@ -283,6 +283,27 @@
   // controles ni imagen significativa se ocultan solo en Vista
   // web (clase tsm-empty-row, ver marcarFilasVacias).
   'body.tsm-nav-web tr.tsm-empty-row{display:none!important;visibility:hidden!important}',
+  // Feedback Relevito 28/12/2026: movil, filas vacias, contraste
+  // y responsive. Solo Vista web; Vista foro original exacto.
+  // Contraste: texto secundario/metadatos a #dbeafe (>=7:1 sobre
+  // los fondos del skin), enlaces y foco visibles, placeholder
+  // legible y seleccion con contraste. Nada de grises apagados.
+  'body.tsm-nav-web .gensmall,body.tsm-nav-web .genmed,body.tsm-nav-web .topicdetails,body.tsm-nav-web .postdetails,body.tsm-nav-web .signature,body.tsm-nav-web .copyright,body.tsm-nav-web .helpline,body.tsm-nav-web .edited-message,body.tsm-nav-web .poster-profile .gensmall,body.tsm-nav-web .postprofile .gensmall{color:#dbeafe!important}',
+  'body.tsm-nav-web .gensmall a,body.tsm-nav-web .genmed a,body.tsm-nav-web .topicdetails a,body.tsm-nav-web .postdetails a,body.tsm-nav-web .copyright a{color:#7dd3fc!important}',
+  'body.tsm-nav-web a:focus-visible,body.tsm-nav-web button:focus-visible,body.tsm-nav-web input:focus-visible,body.tsm-nav-web select:focus-visible,body.tsm-nav-web textarea:focus-visible{outline:3px solid #22d3ee!important;outline-offset:2px!important}',
+  'body.tsm-nav-web ::selection{background:#22d3ee!important;color:#04202b!important}',
+  'body.tsm-nav-web input[disabled],body.tsm-nav-web select[disabled],body.tsm-nav-web textarea[disabled],body.tsm-nav-web button[disabled]{color:#dbeafe!important;opacity:.75!important}',
+  // Buscador de la toolbar de ForoActivo pequeno en Vista web
+  // (Gary 27/12: era muy grande); en Vista foro, el original.
+  'body.tsm-nav-web #fa_toolbar input[type="text"],body.tsm-nav-web #fa_toolbar input[type="search"],body.tsm-nav-web .fa_toolbar input[type="text"],body.tsm-nav-web .fa_toolbar input[type="search"]{width:130px!important;max-width:130px!important;height:22px!important;min-height:22px!important;padding:2px 8px!important;font-size:12px!important;border-radius:999px!important;box-sizing:border-box!important}',
+  // Responsive intermedio: sin desborde entre 761 y 1024px.
+  '@media(max-width:1024px){body.tsm-nav-web .bodyline{max-width:calc(100vw - 16px)!important;box-sizing:border-box!important}body.tsm-nav-web img,body.tsm-nav-web video,body.tsm-nav-web iframe{max-width:100%!important}body.tsm-nav-web .postbody,body.tsm-nav-web .signature{overflow-wrap:anywhere}body.tsm-nav-web table{max-width:100%}}',
+  // Movil <=430px: tablas con scroll propio mas corto, barra y
+  // menus tactiles, migas/paginacion que envuelven, autor y
+  // botones sin solape y buscador de toolbar aun mas pequeno.
+  '@media(max-width:430px){body.tsm-nav-web #fa_toolbar input[type="text"],body.tsm-nav-web #fa_toolbar input[type="search"],body.tsm-nav-web .fa_toolbar input[type="text"],body.tsm-nav-web .fa_toolbar input[type="search"]{width:96px!important;max-width:96px!important}body.tsm-nav-web.tsm-nav-subforo table.forumline>tbody,body.tsm-nav-web.tsm-nav-mp table.forumline>tbody,body.tsm-nav-web.tsm-nav-navegacion table.forumline>tbody,body.tsm-nav-web.tsm-nav-perfil table.forumline>tbody,body.tsm-nav-web.tsm-nav-categoria table.forumline>tbody{min-width:480px!important}body.tsm-nav-web .nav,body.tsm-nav-web .breadcrumb{border-radius:12px!important;padding:6px 9px!important}body.tsm-nav-web .pagination a,body.tsm-nav-web .pagination strong{min-height:40px!important;padding:6px 11px!important}body.tsm-nav-web .buttons,body.tsm-nav-web .post-buttons{width:100%!important}body.tsm-nav-web .poster-profile img,body.tsm-nav-web .postprofile img{max-width:56px!important}body.tsm-nav-web .quote,body.tsm-nav-web .code,body.tsm-nav-web dl.codebox{margin-left:0!important;margin-right:0!important}body.tsm-nav-web #tabs li a,body.tsm-nav-web .tabs li a{min-height:42px!important;display:inline-flex!important;align-items:center!important}}',
+  '@media(max-width:360px){#tsm-web-topbar>a,#tsm-web-topbar>.tsm-dd{flex-basis:100%!important}body.tsm-nav-web .bodyline{margin:5px 2px!important;padding:5px!important}body.tsm-nav-web .postbody{font-size:13.5px!important}}',
+  '@media(prefers-reduced-motion:reduce){body.tsm-nav-web *,body.tsm-nav-web *:before,body.tsm-nav-web *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
   ].join('\n');
   // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
   // pegado en el panel y corre en el <head>, el CSS ya esta cuando
@@ -301,15 +322,28 @@
     return /folder[_-]?new|new[_-]?post/.test((img.getAttribute('src')||'').toLowerCase());
   }
   function marcarFilasVacias(){
-    document.querySelectorAll('.bodyline table.forumline tr').forEach(function(row){
-      var texto=row.textContent.replace(/\u00a0/g,' ').trim();
-      var util=row.querySelector('a[href],input,select,textarea,button');
-      var imgUtil=false;
+    // Filas realmente vacias en cualquier tabla del marco (no solo
+    // forumline): sin texto util, sin enlace con texto/titulo, sin
+    // controles y sin imagen significativa. Una fila contenedor
+    // con tabla/formulario anidados nunca se oculta, asi encuestas,
+    // avisos y moderacion (con texto o controles) sobreviven.
+    document.querySelectorAll('.bodyline table tr').forEach(function(row){
+      if(row.querySelector('table,form')){row.classList.remove('tsm-empty-row');return;}
+      var texto=row.textContent.replace(/\u00a0/g,' ').replace(/[|\u00b7\u2022:;,\.\-\u2013\u2014\/\\()\[\]{}<>]+/g,' ').trim();
+      var util=false;
+      row.querySelectorAll('input,select,textarea,button').forEach(function(el){
+        if((el.getAttribute('type')||'').toLowerCase()!=='hidden')util=true;
+      });
+      row.querySelectorAll('a[href]').forEach(function(a){
+        var at=a.textContent.replace(/\u00a0/g,' ').trim();
+        if(at||(a.title||'').trim()||(a.getAttribute('aria-label')||'').trim())util=true;
+      });
       row.querySelectorAll('img').forEach(function(img){
         var src=(img.getAttribute('src')||'').toLowerCase();
-        if(src&&!/spacer|empty\.gif|blank\.gif/.test(src)&&((img.alt||'').trim()||(img.title||'').trim()))imgUtil=true;
+        if((img.alt||'').trim()||(img.title||'').trim())util=true;
+        else if(src&&!/spacer|empty\.gif|blank\.gif|1x1|pixel/.test(src))util=true;
       });
-      row.classList.toggle('tsm-empty-row',!texto&&!util&&!imgUtil);
+      row.classList.toggle('tsm-empty-row',!texto&&!util);
     });
   }
   function marcarNuevos(){
