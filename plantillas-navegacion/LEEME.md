@@ -336,3 +336,5 @@ En produccion, solo con OK explicito de Gary y copia previa.
   skin-navegacion (En todas las paginas, sin duplicar) y
   comprobar ~400px subforo/tema/perfil/MP, filas vacias y
   Vista foro original. Avisar a Relevito en castellano.
+
+- 28/12/2026 noche: feedback Relevito (viewport, viewonline, barras, contraste, responsive) y menu Clasificaciones con subopciones Europa/America/Copas como en TSM real.

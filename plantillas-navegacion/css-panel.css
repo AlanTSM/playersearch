@@ -96,3 +96,10 @@ html:not(.tsm-nav-foro) body:has(.bodyline) .fa_toolbar input[type="search"]{
     width:96px!important;max-width:96px!important;
   }
 }
+
+/* Feedback Relevito 28/12/2026 noche (critico): sin desborde,
+   viewonline legible y barras vacias fuera desde primer pintado. */
+html:not(.tsm-nav-foro) body{overflow-x:hidden}
+html:not(.tsm-nav-foro) .bodyline{max-width:calc(100vw - 12px);box-sizing:border-box}
+html:not(.tsm-nav-foro) td.spaceRow{display:none!important}
+html:not(.tsm-nav-foro) .gensmall,html:not(.tsm-nav-foro) .genmed{color:#dbeafe!important}

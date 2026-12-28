@@ -459,4 +459,5 @@
     document.addEventListener('DOMContentLoaded',aplicar);
     var n=0,t=setInterval(function(){if(aplicar()||++n>20)clearInterval(t);},250);
   }
+if(!document._tsmSubMenuPortada){document._tsmSubMenuPortada=true;document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.tsm-portada .tsm-subbtn'):null;if(!b)return;e.stopPropagation();var sub=b.parentNode,open=sub.classList.contains('tsm-sub-open');document.querySelectorAll('.tsm-portada .tsm-sub.tsm-sub-open').forEach(function(x){x.classList.remove('tsm-sub-open');var bb=x.querySelector('.tsm-subbtn');if(bb)bb.setAttribute('aria-expanded','false');});if(!open){sub.classList.add('tsm-sub-open');b.setAttribute('aria-expanded','true');}});}
 })();

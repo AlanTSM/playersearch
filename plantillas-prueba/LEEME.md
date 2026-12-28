@@ -566,3 +566,5 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   o en hoja CSS del panel (fuente >65535, no pegar entera),
   sustituir toggle-vista (En el indice, sin duplicar) y
   comprobar ~400px indice y Vista foro original.
+
+- 28/12/2026 noche: feedback Relevito (viewport, viewonline, barras, contraste, responsive) y menu Clasificaciones con subopciones Europa/America/Copas como en TSM real.
