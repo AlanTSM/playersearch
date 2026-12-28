@@ -124,3 +124,10 @@ html:not(.tsm-nav-foro) a[href*="mode=newtopic"],html:not(.tsm-nav-foro) a[href*
 .tsm-portada:not(.vista-web) .tsm-nav,body:not(.tsm-nav-web) #tsm-web-topbar{display:none!important}
 .tsm-portada:not(.vista-web)>.tsm-togglebar{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;padding:0!important;margin:0!important}
 .tsm-portada:not(.vista-web)>.tsm-togglebar .tsm-toggle,body:not(.tsm-nav-web)>#tsm-nav-toggle{display:inline-block!important;visibility:visible!important;opacity:1!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+
+/* Pulido Gary 28/12/2026 noche: fondo oscuro uniforme hasta
+   abajo del todo en Vista web, sin corte claro ni cesped al final.
+   Vista foro intacta. */
+html:not(.tsm-nav-foro):has(.bodyline),html:not(.tsm-nav-foro) body:has(.bodyline){min-height:100%!important;background:#071224!important;background-image:none!important}
+html:not(.tsm-nav-foro) body:has(.bodyline){min-height:100vh!important}
+html:not(.tsm-nav-foro) body:has(.bodyline) #wrap,html:not(.tsm-nav-foro) body:has(.bodyline) .bodylinewidth,html:not(.tsm-nav-foro) body:has(.bodyline) .container_IE,html:not(.tsm-nav-foro) body:has(.bodyline) .bodyline{background:#071224!important;background-image:none!important;box-shadow:none!important}

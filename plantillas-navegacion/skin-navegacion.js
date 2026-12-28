@@ -341,6 +341,9 @@
   "#tsm-web-topbar>.tsm-nav-recent,#tsm-web-topbar>.tsm-login,#tsm-web-topbar>.tsm-register{display:none!important}",
   "body:not(.tsm-nav-web) #tsm-web-topbar{display:none!important}",
   "body:not(.tsm-nav-web)>#tsm-nav-toggle{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:inline-block!important;visibility:visible!important;opacity:1!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}",
+  "html.tsm-nav-web,body.tsm-nav-web{min-height:100%!important;background:#071224!important;background-image:none!important}",
+  "body.tsm-nav-web{min-height:100vh!important}",
+  "body.tsm-nav-web #wrap,body.tsm-nav-web .bodylinewidth,body.tsm-nav-web .container_IE,body.tsm-nav-web .bodyline{background:#071224!important;background-image:none!important;box-shadow:none!important}",
   ].join('\n');
   // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
   // pegado en el panel y corre en el <head>, el CSS ya esta cuando

@@ -578,3 +578,5 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
 - Lateral: Mensajes recientes y debajo Toda la actividad (/discover).
 - Barra horizontal sin Mensajes recientes, Conectarse/Iniciar sesion ni Registrarse (lateral y toolbar ya los traen); el JS retira esos botones si la plantilla instalada aun los trae e inyecta Toda la actividad si falta.
 - Copias *.bak-antes-vista-foro-actividad-barra-20261228. Aplicar bloque final de index_body dirigido/hoja CSS (fuente >65535), sustituir toggle-vista sin duplicar y comprobar selector ida/vuelta tras recarga en ambas vistas.
+
+- Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.

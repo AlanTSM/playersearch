@@ -347,3 +347,5 @@ En produccion, solo con OK explicito de Gary y copia previa.
 - Vista foro: el selector sale de la barra oculta y queda fijo abajo a la derecha (Vista web) para volver siempre; en Vista web sigue integrado en la barra.
 - Barra horizontal sin Mensajes recientes, Conectarse/Iniciar sesion ni Registrarse; el JS retira esos botones si una barra instalada aun los trae.
 - Copias *.bak-antes-vista-foro-actividad-barra-20261228. Sustituir skin-navegacion sin duplicar, anadir bloque nuevo de css-panel.css con copia previa y comprobar selector ida/vuelta tras recarga en subforo/tema.
+
+- Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.
