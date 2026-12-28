@@ -349,3 +349,5 @@ En produccion, solo con OK explicito de Gary y copia previa.
 - Copias *.bak-antes-vista-foro-actividad-barra-20261228. Sustituir skin-navegacion sin duplicar, anadir bloque nuevo de css-panel.css con copia previa y comprobar selector ida/vuelta tras recarga en subforo/tema.
 
 - Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.
+
+- Arreglo Vista web en portada: clic delegado en captura y selector fijo/clicable en Vista foro aunque siga dentro de la barra oculta (display:contents). Copias *.bak-antes-vista-web-portada-20261228.

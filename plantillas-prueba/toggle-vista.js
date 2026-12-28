@@ -77,6 +77,25 @@
     b.hidden=false;b.removeAttribute('aria-hidden');
     b.parentElement.hidden=false;b.parentElement.removeAttribute('aria-hidden');
   }
+  // Clic delegado en captura: funciona aunque el boton se mueva
+  // entre barra/portada o la plantilla instalada lo reemplace.
+  if(!document._tsmVistaDelegada){document._tsmVistaDelegada=true;
+    document.addEventListener('click',function(ev){
+      var b=ev.target.closest?ev.target.closest('#tsm-toggle'):null;
+      if(!b)return;
+      var p=document.getElementById('tsm-portada');if(!p)return;
+      ev.preventDefault();ev.stopPropagation();
+      var w=p.classList.toggle('vista-web');
+      sincronizarCabeceraNativa(w);
+      p.querySelectorAll(':scope > .tsm-stats, :scope > .tsm-legend, .tsm-index-top, :scope > .tsm-admin-msg, .tsm-login-header, .tsm-login-footer, :scope > .tsm-native-links, .tsm-forum-images').forEach(function(el){
+        if(w){el.hidden=true;el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}
+        else{el.hidden=false;el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}
+      });
+      if(!w){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
+      sincronizarSelector(w);
+      b.textContent=w?'Vista foro':'Vista web';
+      try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
+    },true);}
   function aplicar() {
     var p=document.getElementById('tsm-portada'),b=document.getElementById('tsm-toggle');
     if(!p||!b)return false;
@@ -115,16 +134,7 @@
     }
     sincronizarNativo();
     if(!document._tsmDomReady){document._tsmDomReady=true;document.addEventListener('DOMContentLoaded',function(){aplicar();});}
-    if(!b._tsmVista){b._tsmVista=true;b.removeAttribute('onclick');
-      b.addEventListener('click',function(){
-        var w=p.classList.toggle('vista-web');
-        sincronizarCabeceraNativa(w);
-        sincronizarNativo();
-        if(!w){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
-        sincronizarSelector(w);
-        b.textContent=w?'Vista foro':'Vista web';
-        try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
-      });}
+    b.removeAttribute('onclick');
     // Desplegables de la barra (clic; el hover ya va por CSS)
     document.querySelectorAll('.tsm-nav .tsm-dd > button').forEach(function(btn){
       if(btn._tsmDd)return; btn._tsmDd=true;

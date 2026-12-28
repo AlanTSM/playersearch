@@ -580,3 +580,5 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
 - Copias *.bak-antes-vista-foro-actividad-barra-20261228. Aplicar bloque final de index_body dirigido/hoja CSS (fuente >65535), sustituir toggle-vista sin duplicar y comprobar selector ida/vuelta tras recarga en ambas vistas.
 
 - Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.
+
+- Arreglo Vista web en portada: clic delegado en captura y selector fijo/clicable en Vista foro aunque siga dentro de la barra oculta (display:contents). Copias *.bak-antes-vista-web-portada-20261228.

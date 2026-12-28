@@ -494,6 +494,12 @@ body:has(.tsm-portada.vista-web){background-image:radial-gradient(ellipse at cen
 html:has(.tsm-portada.vista-web),body:has(.tsm-portada.vista-web){min-height:100%!important;background:#071224!important;background-image:none!important}
 body:has(.tsm-portada.vista-web){min-height:100vh!important}
 body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylinewidth,body:has(.tsm-portada.vista-web) .container_IE,body:has(.tsm-portada.vista-web) .bodyline{background:#071224!important;background-image:none!important;box-shadow:none!important}
+/* Arreglo Gary 28/12/2026 noche: Vista web accesible desde portada
+   aunque el selector siga dentro de la barra oculta en Vista foro. */
+.tsm-portada:not(.vista-web) .tsm-nav{display:contents!important}
+.tsm-portada:not(.vista-web) .tsm-nav>:not(.tsm-togglebar){display:none!important}
+.tsm-portada:not(.vista-web) .tsm-togglebar{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;padding:0!important;margin:0!important}
+.tsm-portada:not(.vista-web) .tsm-togglebar .tsm-toggle{display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
