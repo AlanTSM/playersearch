@@ -338,6 +338,9 @@
   "body.tsm-nav-web a.tsm-accion-principal img{display:none!important}",
   "body.tsm-nav-web tr.tsm-row-new:has(>td a.topictitle)>td:first-child{box-shadow:inset 4px 0 0 #22d3ee!important}",
   "@media(max-width:760px){#tsm-web-topbar #tsm-nav-toggle{margin-left:0!important;min-height:44px!important}body.tsm-nav-web a.tsm-accion-principal{min-height:46px!important;padding:11px 18px!important}}",
+  "#tsm-web-topbar>.tsm-nav-recent,#tsm-web-topbar>.tsm-login,#tsm-web-topbar>.tsm-register{display:none!important}",
+  "body:not(.tsm-nav-web) #tsm-web-topbar{display:none!important}",
+  "body:not(.tsm-nav-web)>#tsm-nav-toggle{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:inline-block!important;visibility:visible!important;opacity:1!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}",
   ].join('\n');
   // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
   // pegado en el panel y corre en el <head>, el CSS ya esta cuando
@@ -441,7 +444,7 @@
     var logueado=!!document.querySelector('a[href*="/privmsg"],a[href*="logout"]');
     var nav=document.createElement('nav');nav.id='tsm-web-topbar';nav.setAttribute('aria-label','Navegacion TSM');
     nav.innerHTML=
-    '<a class="tsm-brand" href="/" aria-label="TuSoccerManager, inicio"><span><b>T</b>u<b>S</b>occer<b>M</b>anager<small>Desde 2010</small></span></a><a class="tsm-nav-recent" href="/search">Mensajes recientes</a>'+
+    '<a class="tsm-brand" href="/" aria-label="TuSoccerManager, inicio"><span><b>T</b>u<b>S</b>occer<b>M</b>anager<small>Desde 2010</small></span></a>'+
     '<a class="tsm-live" href="https://www.youtube.com/@KevinAnthony_TSM" target="_blank" rel="noopener">&#9679; TSM TV</a>'+
     '<span class="tsm-dd"><button type="button">P&#225;ginas &#9662;</button><span class="tsm-menu"><a href="https://www.tusoccermanager.com/h37-directory-html" target="_blank" rel="noopener">Directorio</a><a href="https://www.tusoccermanager.com/h56" target="_blank" rel="noopener">Minijuegos</a></span></span>'+
     '<a href="https://alantsm.github.io/playersearch/" target="_blank" rel="noopener">Buscar jugadores</a>'+
@@ -450,7 +453,7 @@
     '<a href="https://www.tusoccermanager.com/h153" target="_blank" rel="noopener">Tutorial</a>'+
     (logueado?
       '<a href="/privmsg?folder=inbox" title="Mensajes privados" target="_blank" rel="noopener">&#9993; MP</a><span class="tsm-dd"><button type="button">Mi cuenta &#9662;</button><span class="tsm-menu tsm-right"><a href="/profile?mode=editprofile" target="_blank" rel="noopener">Mi perfil</a><a href="/privmsg?folder=inbox" target="_blank" rel="noopener">Mensajes privados</a><a href="/search" target="_blank" rel="noopener">Mensajes recientes</a></span></span>'
-      :'<a class="tsm-login" href="/login">Iniciar sesi&#243;n</a><a class="tsm-register" href="/register">Registrarse</a>');
+      :'');
     var destino=document.querySelector('.bodyline')||document.body;
     if(destino===document.body)document.body.insertBefore(nav,document.body.firstChild);
     else destino.insertBefore(nav,destino.firstChild);
@@ -488,6 +491,8 @@
         document.body.classList.toggle('tsm-nav-web',w);
         document.documentElement.classList.toggle('tsm-nav-web',w);
         document.documentElement.classList.toggle('tsm-nav-foro',!w);
+        var barraClick=document.getElementById('tsm-web-topbar');
+        if(w&&barraClick)barraClick.appendChild(b);else document.body.appendChild(b);
         b.textContent=w?'Vista foro':'Vista web';
         try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
       });
@@ -501,7 +506,10 @@
     // barra, permisos/leyenda simplificados y accion principal.
     crearBarraWeb();
     var barra=document.getElementById('tsm-web-topbar');
-    if(barra&&b.parentElement!==barra)barra.appendChild(b);
+    if(barra)barra.querySelectorAll(':scope > .tsm-nav-recent,:scope > .tsm-login,:scope > .tsm-register').forEach(function(el){el.remove();});
+    if(web&&barra){if(b.parentElement!==barra)barra.appendChild(b);}
+    else if(b.parentElement!==document.body)document.body.appendChild(b);
+    b.hidden=false;b.removeAttribute('aria-hidden');
     document.querySelectorAll('a[href*="mode=newtopic"],a[href*="mode=reply"]').forEach(function(a){
       a.classList.add('tsm-accion-principal');
       if(!a.querySelector('.tsm-accion-icono')){

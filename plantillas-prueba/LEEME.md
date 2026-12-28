@@ -572,3 +572,9 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
 ## Propuestas Relevito 28/12/2026 noche (portada)
 - 1 escudos/calendario oscuros; 2 mini logo TSM y Mensajes recientes siempre en barra; 3 tarjeta entera clicable (enlaces internos/info intactos) e indicador cian; 4 rejilla simetrica 3/2/1; 5 menos cajas anidadas; 6 selector Vista integrado en barra, no flotante, visible tambien en Vista foro como unica pieza de la barra; 7 vineta sobre cesped. Menu Clasificaciones con subopciones ya en fuente.
 - Copias *.bak-antes-propuestas-relevito-20261228-noche. Aplicar bloque final de index_body dirigido/hoja CSS (fuente >65535) y sustituir toggle-vista sin duplicar; comprobar tarjeta, selector ida/vuelta y movil.
+
+## Pulido Gary 28/12/2026 noche (portada)
+- Vista foro: el selector sale de la barra oculta y queda fijo abajo a la derecha (Vista web) para volver siempre; en Vista web sigue integrado en la barra.
+- Lateral: Mensajes recientes y debajo Toda la actividad (/discover).
+- Barra horizontal sin Mensajes recientes, Conectarse/Iniciar sesion ni Registrarse (lateral y toolbar ya los traen); el JS retira esos botones si la plantilla instalada aun los trae e inyecta Toda la actividad si falta.
+- Copias *.bak-antes-vista-foro-actividad-barra-20261228. Aplicar bloque final de index_body dirigido/hoja CSS (fuente >65535), sustituir toggle-vista sin duplicar y comprobar selector ida/vuelta tras recarga en ambas vistas.

@@ -342,3 +342,8 @@ En produccion, solo con OK explicito de Gary y copia previa.
 ## Propuestas Relevito 28/12/2026 noche (navegacion)
 - 2 mini logo TSM y Mensajes recientes siempre en barra; 5 una tarjeta por mensaje, tablas anidadas transparentes, permisos/leyenda simplificados; 6 selector Vista integrado en barra, no flotante, visible en Vista foro como unica pieza; 7 vineta sobre cesped; 8 Nuevo tema/Responder como boton principal cian con icono y texto. Indicador de novedades cian.
 - Copias *.bak-antes-propuestas-relevito-20261228-noche. Sustituir skin-navegacion sin duplicar y anadir bloque nuevo de css-panel.css con copia previa; comprobar subforo/tema, selector ida/vuelta y movil.
+
+## Pulido Gary 28/12/2026 noche (navegacion)
+- Vista foro: el selector sale de la barra oculta y queda fijo abajo a la derecha (Vista web) para volver siempre; en Vista web sigue integrado en la barra.
+- Barra horizontal sin Mensajes recientes, Conectarse/Iniciar sesion ni Registrarse; el JS retira esos botones si una barra instalada aun los trae.
+- Copias *.bak-antes-vista-foro-actividad-barra-20261228. Sustituir skin-navegacion sin duplicar, anadir bloque nuevo de css-panel.css con copia previa y comprobar selector ida/vuelta tras recarga en subforo/tema.

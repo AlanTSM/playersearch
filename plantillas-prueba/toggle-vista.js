@@ -68,6 +68,15 @@
     marcarCabeceraNativa();
     if(document.body)document.body.classList.toggle('tsm-ocultar-cabecera-nativa',!!web);
   }
+  function sincronizarSelector(web){
+    var p=document.getElementById('tsm-portada'),b=document.getElementById('tsm-toggle');
+    if(!p||!b||!b.parentElement)return;
+    var nav=p.querySelector('.tsm-nav');
+    if(web&&nav){if(b.parentElement.parentElement!==nav)nav.appendChild(b.parentElement);}
+    else if(b.parentElement.parentElement!==p){p.insertBefore(b.parentElement,p.firstChild);}
+    b.hidden=false;b.removeAttribute('aria-hidden');
+    b.parentElement.hidden=false;b.parentElement.removeAttribute('aria-hidden');
+  }
   function aplicar() {
     var p=document.getElementById('tsm-portada'),b=document.getElementById('tsm-toggle');
     if(!p||!b)return false;
@@ -77,6 +86,7 @@
     p.classList.toggle('vista-web',v!=='foro');
     sincronizarCabeceraNativa(v!=='foro');
     b.textContent = v==='foro' ? 'Vista web' : 'Vista foro';
+    sincronizarSelector(v!=='foro');
     // El selector nunca debe quedar oculto en la portada: se limpia
     // cualquier hidden/estilo inline que lo tape (el CSS de la
     // plantilla ya lo fija abajo a la derecha con z-index alto).
@@ -111,6 +121,7 @@
         sincronizarCabeceraNativa(w);
         sincronizarNativo();
         if(!w){var tip=p.querySelector(':scope > .tsm-tooltip');if(tip)tip.classList.remove('tsm-show');}
+        sincronizarSelector(w);
         b.textContent=w?'Vista foro':'Vista web';
         try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}
       });}
@@ -453,7 +464,7 @@
     }
 
     // Propuestas Relevito 28/12/2026 noche (2,3,6): mini logo y
-    // Mensajes recientes siempre en barra (tambien sin lateral),
+    // Mini logo en barra; Mensajes recientes solo en lateral,
     // selector integrado en barra y tarjeta entera clicable.
     var nav=p.querySelector('.tsm-nav');
     if(nav&&!nav.querySelector('.tsm-brand')){
@@ -461,11 +472,16 @@
       brand.innerHTML='<span><b>T</b>u<b>S</b>occer<b>M</b>anager<small>Desde 2010</small></span>';
       nav.insertBefore(brand,nav.firstChild);
     }
-    if(nav&&!nav.querySelector('.tsm-nav-recent')){
-      var rec=document.createElement('a');rec.className='tsm-nav-recent';rec.href='/search';rec.textContent='Mensajes recientes';
-      var live=nav.querySelector('.tsm-live');nav.insertBefore(rec,live?live.nextSibling:nav.firstChild);
+    // Gary 28/12 noche: fuera Mensajes recientes/Conectarse/
+    // Registrarse de la barra horizontal; lateral y toolbar mandan.
+    if(nav)nav.querySelectorAll(':scope > .tsm-nav-recent,:scope > .tsm-login,:scope > .tsm-register').forEach(function(el){el.remove();});
+    var side=p.querySelector('.tsm-sidebar');
+    if(side&&!side.querySelector('.tsm-side-activity')){
+      var act=document.createElement('a');act.className='tsm-side-activity';act.href='/discover';act.textContent='Toda la actividad';
+      var recSide=side.querySelector('.tsm-side-recent');
+      if(recSide&&recSide.nextSibling)side.insertBefore(act,recSide.nextSibling);else side.appendChild(act);
     }
-    if(nav&&b.parentElement&&b.parentElement.parentElement!==nav)nav.appendChild(b.parentElement);
+    sincronizarSelector(p.classList.contains('vista-web'));
     document.querySelectorAll('tr.tsm-forumrow').forEach(function(row){
       var link=row.querySelector('a.forumlink');if(!link)return;
       row.setAttribute('tabindex','0');row.setAttribute('role','link');

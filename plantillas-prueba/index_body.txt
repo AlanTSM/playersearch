@@ -479,11 +479,22 @@ body:has(.tsm-portada.vista-web){background-image:radial-gradient(ellipse at cen
 @media(max-width:1024px){.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:560px){.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:minmax(0,1fr)!important}.tsm-portada.vista-web .tsm-nav .tsm-brand{order:-1}.tsm-portada.vista-web .tsm-nav .tsm-togglebar{margin-left:0!important}}
 
+/* Pulido Gary 28/12/2026 noche: en Vista foro el selector sale de la
+   barra oculta y queda fijo abajo a la derecha para volver a Vista web;
+   lateral con Toda la actividad; sin Mensajes recientes/Conectarse/
+   Registrarse en la barra horizontal (lateral/toolbar ya los traen). */
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity{background:#16406e;color:#fff;justify-content:center;text-align:center;margin:0 0 10px;border:1px solid #22d3ee}
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity:hover{background:#1d5a96;color:#fff}
+.tsm-portada .tsm-nav .tsm-nav-recent,.tsm-portada .tsm-nav .tsm-login,.tsm-portada .tsm-nav .tsm-register{display:none!important}
+.tsm-portada:not(.vista-web) .tsm-nav{display:none!important}
+.tsm-portada:not(.vista-web)>.tsm-togglebar{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;padding:0!important;margin:0!important}
+.tsm-portada:not(.vista-web)>.tsm-togglebar .tsm-toggle{display:inline-block!important;visibility:visible!important;opacity:1!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
 <aside class="tsm-sidebar" aria-label="Categor&#237;as"><div class="tsm-side-head">Secciones</div>
 <a class="tsm-side-recent" href="/search">Mensajes recientes</a>
+<a class="tsm-side-activity" href="/discover">Toda la actividad</a>
 <a href="#tsm-inicio">Inicio</a><a href="#tsm-competiciones">Competiciones</a><a href="#tsm-mas-futbol">M&#225;s f&#250;tbol</a><a href="#tsm-mercado">Mercado</a><a href="#tsm-club">Club</a><a href="#tsm-comunidad">Comunidad</a><a href="#tsm-area-privada">&#193;rea privada</a><a href="#tsm-cifras">Cifras</a></aside>
 <nav class="tsm-nav" aria-label="Navegaci&#243;n TSM">
 <a class="tsm-live" href="https://www.youtube.com/@KevinAnthony_TSM" target="_blank" rel="noopener">&#9679; TSM TV</a>
@@ -496,10 +507,6 @@ body:has(.tsm-portada.vista-web){background-image:radial-gradient(ellipse at cen
 <a href="/privmsg?folder=inbox" title="Mensajes privados" target="_blank" rel="noopener">&#9993; MP</a>
 <span class="tsm-dd"><button type="button">Mi cuenta &#9662;</button><span class="tsm-menu tsm-right"><a href="/profile?mode=editprofile" target="_blank" rel="noopener">Mi perfil</a><a href="/privmsg?folder=inbox" target="_blank" rel="noopener">Mensajes privados</a><a href="/search" target="_blank" rel="noopener">Mensajes recientes</a></span></span>
 <!-- END switch_user_logged_in -->
-<!-- BEGIN switch_user_logged_out -->
-<a class="tsm-login" href="/login">Iniciar sesi&#243;n</a>
-<a class="tsm-register" href="/register">Registrarse</a>
-<!-- END switch_user_logged_out -->
 </nav>
 <div class="tsm-hero">
 <div class="tsm-hero-title" id="tsm-hero-title"><span class="tsm-accent">T</span>u<span class="tsm-accent">S</span>occer<span class="tsm-accent">M</span>anager<small>Desde 2010</small></div>
