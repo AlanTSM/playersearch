@@ -451,6 +451,36 @@
       if(extra.textContent)sec.appendChild(extra);
       statsEl.parentNode.insertBefore(sec,statsEl);
     }
+
+    // Propuestas Relevito 28/12/2026 noche (2,3,6): mini logo y
+    // Mensajes recientes siempre en barra (tambien sin lateral),
+    // selector integrado en barra y tarjeta entera clicable.
+    var nav=p.querySelector('.tsm-nav');
+    if(nav&&!nav.querySelector('.tsm-brand')){
+      var brand=document.createElement('a');brand.className='tsm-brand';brand.href='/';brand.setAttribute('aria-label','TuSoccerManager, inicio');
+      brand.innerHTML='<span><b>T</b>u<b>S</b>occer<b>M</b>anager<small>Desde 2010</small></span>';
+      nav.insertBefore(brand,nav.firstChild);
+    }
+    if(nav&&!nav.querySelector('.tsm-nav-recent')){
+      var rec=document.createElement('a');rec.className='tsm-nav-recent';rec.href='/search';rec.textContent='Mensajes recientes';
+      var live=nav.querySelector('.tsm-live');nav.insertBefore(rec,live?live.nextSibling:nav.firstChild);
+    }
+    if(nav&&b.parentElement&&b.parentElement.parentElement!==nav)nav.appendChild(b.parentElement);
+    document.querySelectorAll('tr.tsm-forumrow').forEach(function(row){
+      var link=row.querySelector('a.forumlink');if(!link)return;
+      row.setAttribute('tabindex','0');row.setAttribute('role','link');
+      row.setAttribute('aria-label',link.textContent.replace(/\s+/g,' ').trim());
+      if(row._tsmCardClick)return;row._tsmCardClick=true;
+      function abrir(ev){
+        if(!p.classList.contains('vista-web'))return;
+        if(ev.target.closest&&ev.target.closest('a,button,input,select,textarea,label,.tsm-info,.tsm-sublinks'))return;
+        window.location.href=link.href;
+      }
+      row.addEventListener('click',abrir);
+      row.addEventListener('keydown',function(ev){
+        if((ev.key==='Enter'||ev.key===' ')&&ev.target===row){ev.preventDefault();abrir(ev);}
+      });
+    });
     var stats=document.querySelector('.tsm-stats');
     if(stats&&!stats.id&&!document.querySelector('.tsm-statboxes'))stats.id='tsm-cifras';
     return true;

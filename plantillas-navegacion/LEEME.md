@@ -338,3 +338,7 @@ En produccion, solo con OK explicito de Gary y copia previa.
   Vista foro original. Avisar a Relevito en castellano.
 
 - 28/12/2026 noche: feedback Relevito (viewport, viewonline, barras, contraste, responsive) y menu Clasificaciones con subopciones Europa/America/Copas como en TSM real.
+
+## Propuestas Relevito 28/12/2026 noche (navegacion)
+- 2 mini logo TSM y Mensajes recientes siempre en barra; 5 una tarjeta por mensaje, tablas anidadas transparentes, permisos/leyenda simplificados; 6 selector Vista integrado en barra, no flotante, visible en Vista foro como unica pieza; 7 vineta sobre cesped; 8 Nuevo tema/Responder como boton principal cian con icono y texto. Indicador de novedades cian.
+- Copias *.bak-antes-propuestas-relevito-20261228-noche. Sustituir skin-navegacion sin duplicar y anadir bloque nuevo de css-panel.css con copia previa; comprobar subforo/tema, selector ida/vuelta y movil.

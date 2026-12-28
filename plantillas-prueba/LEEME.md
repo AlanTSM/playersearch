@@ -568,3 +568,7 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   comprobar ~400px indice y Vista foro original.
 
 - 28/12/2026 noche: feedback Relevito (viewport, viewonline, barras, contraste, responsive) y menu Clasificaciones con subopciones Europa/America/Copas como en TSM real.
+
+## Propuestas Relevito 28/12/2026 noche (portada)
+- 1 escudos/calendario oscuros; 2 mini logo TSM y Mensajes recientes siempre en barra; 3 tarjeta entera clicable (enlaces internos/info intactos) e indicador cian; 4 rejilla simetrica 3/2/1; 5 menos cajas anidadas; 6 selector Vista integrado en barra, no flotante, visible tambien en Vista foro como unica pieza de la barra; 7 vineta sobre cesped. Menu Clasificaciones con subopciones ya en fuente.
+- Copias *.bak-antes-propuestas-relevito-20261228-noche. Aplicar bloque final de index_body dirigido/hoja CSS (fuente >65535) y sustituir toggle-vista sin duplicar; comprobar tarjeta, selector ida/vuelta y movil.

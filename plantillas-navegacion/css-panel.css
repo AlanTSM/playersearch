@@ -103,3 +103,15 @@ html:not(.tsm-nav-foro) body{overflow-x:hidden}
 html:not(.tsm-nav-foro) .bodyline{max-width:calc(100vw - 12px);box-sizing:border-box}
 html:not(.tsm-nav-foro) td.spaceRow{display:none!important}
 html:not(.tsm-nav-foro) .gensmall,html:not(.tsm-nav-foro) .genmed{color:#dbeafe!important}
+
+/* Propuestas Relevito 28/12/2026 noche (critico): vineta cesped,
+   selector integrado sin flotante y accion principal cian. */
+html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)){
+  background-image:radial-gradient(ellipse at center,rgba(4,24,14,0) 48%,rgba(3,20,10,.58) 100%),url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;
+  background-repeat:no-repeat,repeat!important;background-size:100% 100%,auto!important;background-attachment:fixed,scroll!important;
+}
+#tsm-web-topbar #tsm-nav-toggle,.tsm-portada .tsm-nav .tsm-togglebar{position:static!important;right:auto!important;bottom:auto!important;box-shadow:none!important}
+html:not(.tsm-nav-foro) a[href*="mode=newtopic"],html:not(.tsm-nav-foro) a[href*="mode=reply"]{
+  background:#22d3ee!important;color:#04202b!important;border:1px solid #67e8f9!important;border-radius:999px!important;
+  padding:10px 18px!important;font-weight:900!important;text-decoration:none!important;
+}

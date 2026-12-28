@@ -437,6 +437,48 @@ body:has(.tsm-portada.vista-web) #fa_toolbar input[type="text"],body:has(.tsm-po
 .tsm-portada.vista-web .tsm-last a,.tsm-portada.vista-web .tsm-last a:link,.tsm-portada.vista-web .tsm-last a:visited{color:#7dd3fc!important}
 .tsm-portada.vista-web .tsm-copyright,.tsm-portada.vista-web .copyright,.tsm-portada.vista-web .gensmall{color:#dbeafe!important}
 @media(max-width:760px){.tsm-portada.vista-web .tsm-menu{overflow-y:auto}.tsm-portada.vista-web .tsm-submenu{position:static;min-width:0;margin:2px 0 6px 14px;border-radius:10px;box-shadow:none}.tsm-portada.vista-web .tsm-subbtn{min-height:44px}}
+
+/* Propuestas Relevito 28/12/2026 noche (1-7, portada):
+   1 escudos/calendario oscuros; 2 mini logo TSM + Mensajes
+   recientes siempre en barra; 3 tarjeta entera clicable e
+   indicador de novedades cian (fuera verde); 4 rejilla
+   simetrica 3/2/1; 5 menos cajas anidadas; 6 selector Vista
+   integrado en barra, no flotante; 7 vineta sobre cesped.
+   Solo Vista web salvo selector, visible en ambas vistas. */
+body:has(.tsm-portada.vista-web){background-image:radial-gradient(ellipse at center,rgba(4,24,14,0) 48%,rgba(3,20,10,.58) 100%),url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;background-repeat:no-repeat,repeat!important;background-size:100% 100%,auto!important;background-attachment:fixed,scroll!important}
+.tsm-portada.vista-web .tsm-calbox{background:linear-gradient(180deg,#0e2142,#0a1931)!important;color:#e8f2ff!important;border:1px solid #1e4a7a;border-radius:16px;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-tabs{display:flex;gap:6px;justify-content:center}
+.tsm-portada.vista-web .tsm-tabs button{background:#16406e!important;color:#dbeafe!important;border:1px solid #2b5f94!important;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.tsm-portada.vista-web .tsm-tabs button.tsm-on{background:#22d3ee!important;color:#04202b!important;border-color:#67e8f9!important}
+.tsm-portada.vista-web .tsm-shields{border-top:1px solid #1e4a7a!important;background:transparent!important}
+.tsm-portada.vista-web .tsm-shield-link{background:rgba(18,44,82,.72);border:1px solid rgba(125,211,252,.28);border-radius:10px;padding:5px}
+.tsm-portada.vista-web .tsm-shield-link:hover{border-color:#22d3ee}
+.tsm-portada.vista-web .tsm-cal{background:#08172e!important;border:1px solid #1e4a7a!important;border-radius:12px;overflow:hidden}
+.tsm-portada.vista-web .tsm-cal h3{background:#0a1931!important;color:#7dd3fc!important;border-bottom:2px solid #22d3ee!important}
+.tsm-portada.vista-web .tsm-calgrid>div{border-color:#1e3a5f!important;color:#e8f2ff!important;background:rgba(18,44,82,.45)}
+.tsm-portada.vista-web .tsm-calgrid .tsm-dow{color:#7dd3fc!important;background:#0a1931}
+.tsm-portada.vista-web .tsm-nav .tsm-brand{display:inline-flex;align-items:center;gap:6px;background:transparent!important;border:0!important;padding:4px 6px!important;font-size:15px!important;font-weight:900!important;letter-spacing:.2px;color:#fff!important}
+.tsm-portada.vista-web .tsm-nav .tsm-brand b{color:#22d3ee}
+.tsm-portada.vista-web .tsm-nav .tsm-brand small{display:block;font-size:8px;letter-spacing:1.6px;color:#a9c2e2;text-transform:uppercase}
+.tsm-portada.vista-web .tsm-nav .tsm-nav-recent{background:#22d3ee!important;color:#04202b!important;border-color:#67e8f9!important}
+.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow{height:100%;box-sizing:border-box;cursor:pointer;box-shadow:none!important;background:#0d213f!important;border:1px solid #1e3a5f!important}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow:focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+.tsm-portada.vista-web table.tsm-index tr.tsm-forumrow>td{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new{background:#0d2a4a!important;border-color:#22d3ee!important;box-shadow:inset 4px 0 0 #22d3ee!important}
+.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-desc,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-topics,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-posts,.tsm-portada.vista-web tr.tsm-forumrow.tsm-new .tsm-last{color:#dbeafe!important}
+.tsm-portada.vista-web .tsm-side-dot,.tsm-portada.vista-web .tsm-dot{background:#22d3ee!important;border-color:#e0faff!important;box-shadow:0 0 0 3px rgba(34,211,238,.30),0 2px 6px rgba(0,0,0,.45)!important}
+.tsm-portada.vista-web .tsm-sublink-new{color:#7dd3fc!important}
+.tsm-portada.vista-web .tsm-sublink-new::before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#22d3ee;vertical-align:middle}
+.tsm-portada.vista-web .tsm-statbox,.tsm-portada.vista-web .tsm-sidebar,.tsm-portada.vista-web .tsm-nav{box-shadow:none!important}
+.tsm-portada.vista-web .tsm-statbox{background:#0d213f!important;border:1px solid #1e3a5f!important}
+.tsm-portada .tsm-nav .tsm-togglebar{position:static!important;right:auto!important;bottom:auto!important;z-index:auto!important;display:inline-flex!important;align-items:center;margin-left:auto!important;padding:0!important}
+.tsm-portada .tsm-nav .tsm-toggle{position:static!important;box-shadow:none!important}
+.tsm-portada:not(.vista-web) .tsm-nav{display:flex!important;justify-content:flex-end;background:transparent!important;border:0!important;padding:4px 0!important;margin:0!important;box-shadow:none!important}
+.tsm-portada:not(.vista-web) .tsm-nav>:not(.tsm-togglebar){display:none!important}
+@media(max-width:1024px){.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:minmax(0,1fr)!important}.tsm-portada.vista-web .tsm-nav .tsm-brand{order:-1}.tsm-portada.vista-web .tsm-nav .tsm-togglebar{margin-left:0!important}}
+
 </style>
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
