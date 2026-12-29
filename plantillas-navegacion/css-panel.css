@@ -142,3 +142,26 @@ html:not(.tsm-nav-foro) body:has(.bodyline) #wrap,html:not(.tsm-nav-foro) body:h
 .tsm-portada.vista-web .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,.tsm-portada.vista-web .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 .tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;min-height:34px}
 @media(max-width:760px){.tsm-portada.vista-web .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,.tsm-portada.vista-web .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal{grid-template-columns:repeat(2,minmax(0,1fr));max-height:72vh;overflow-y:auto}}
+
+/* Pulidos Gary capturas 29/12/2026: Buscar neutro con lupa,
+   submenus y Presupuesto planos como TSM, sin recuadros redondos.
+   Fondo de cesped intacto. */
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity{background:#16406e!important;color:#fff!important;border:1px solid #1e4a7a!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent:hover,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity:hover{background:#1d5a96!important;color:#fff!important}
+.tsm-portada.vista-web .tsm-side-recent .tsm-search-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;margin-right:7px;vertical-align:-3px}
+.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{padding:4px!important;background:#0a1931!important;border:1px solid #1e4a7a!important;border-radius:0!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-subbtn,#tsm-web-topbar .tsm-subbtn{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-submenu a,#tsm-web-topbar .tsm-submenu a,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-submenu a:hover,#tsm-web-topbar .tsm-submenu a:hover,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a:hover,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a:hover{background:#16406e!important}
+@media(max-width:760px){.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{border-radius:0!important;box-shadow:none!important}}
+
+/* Pulidos Gary capturas 29/12/2026: fuera recuadros vacios,
+   titulo sin doble caja y contornos parciales internos. */
+body.tsm-nav-web tr.tsm-empty-row,body.tsm-nav-web td.spaceRow{display:none!important}
+body.tsm-nav-web table.forumline,body.tsm-nav-web table.forumline>tbody>tr>td,body.tsm-nav-web table.forumline table,body.tsm-nav-web table.forumline table td,body.tsm-nav-web .module,body.tsm-nav-web .panel{border-radius:0!important;box-shadow:none!important;outline:0!important}
+body.tsm-nav-web table.forumline table,body.tsm-nav-web table.forumline table td{border:0!important;background:transparent!important;background-image:none!important}
+body.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,body.tsm-nav-web td.catBottom{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;background-image:none!important}
+body.tsm-nav-web .cattitle,body.tsm-nav-web .maintitle,body.tsm-nav-web .page-title{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;background-image:none!important;padding:0!important}
+body.tsm-nav-web .tsm-permisos,body.tsm-nav-web .tsm-permisos *,body.tsm-nav-web .tsm-leyenda-simple,body.tsm-nav-web .tsm-leyenda-simple *{border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;background:transparent!important;background-image:none!important}
+body.tsm-nav-web.tsm-nav-actividad .bodyline,body.tsm-nav-web.tsm-nav-actividad .module,body.tsm-nav-web.tsm-nav-actividad .panel,body.tsm-nav-web.tsm-nav-actividad #page-body{background:#0d213f!important;color:#e8f2ff!important}
+body.tsm-nav-web.tsm-nav-actividad a{color:#7dd3fc!important}

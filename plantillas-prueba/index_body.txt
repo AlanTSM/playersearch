@@ -512,7 +512,7 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 <div class="tsm-portada vista-web" id="tsm-portada">
 <div class="tsm-togglebar"><button type="button" class="tsm-toggle" id="tsm-toggle" onclick="var p=document.getElementById('tsm-portada');var w=p.classList.toggle('vista-web');this.textContent=w?'Vista foro':'Vista web';p.querySelectorAll(':scope > .tsm-stats,:scope > .tsm-legend,.tsm-index-top,:scope > .tsm-admin-msg,.tsm-login-header,.tsm-login-footer,:scope > .tsm-native-links,.tsm-forum-images').forEach(function(el){el.hidden=w;if(w){el.setAttribute('aria-hidden','true');el.style.setProperty('display','none','important');el.style.setProperty('visibility','hidden','important');}else{el.removeAttribute('aria-hidden');el.style.removeProperty('display');el.style.removeProperty('visibility');}});try{localStorage.setItem('tsm-vista',w?'web':'foro');}catch(e){}">Vista foro</button></div>
 <aside class="tsm-sidebar" aria-label="Categor&#237;as"><div class="tsm-side-head">Secciones</div>
-<a class="tsm-side-recent" href="/search">Mensajes recientes</a>
+<a class="tsm-side-recent" href="/search"><svg class="tsm-search-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.8-3.8"></path></svg>Buscar</a>
 <a class="tsm-side-activity" href="/discover">Toda la actividad</a>
 <a href="#tsm-inicio">Inicio</a><a href="#tsm-competiciones">Competiciones</a><a href="#tsm-mas-futbol">M&#225;s f&#250;tbol</a><a href="#tsm-mercado">Mercado</a><a href="#tsm-club">Club</a><a href="#tsm-comunidad">Comunidad</a><a href="#tsm-area-privada">&#193;rea privada</a><a href="#tsm-cifras">Cifras</a></aside>
 <nav class="tsm-nav" aria-label="Navegaci&#243;n TSM">
@@ -741,3 +741,15 @@ body:has(.tsm-portada.vista-web) #wrap,body:has(.tsm-portada.vista-web) .bodylin
 }
 
 .tsm-portada.vista-web .tsm-last a,.tsm-portada.vista-web .tsm-last a span,.tsm-portada.vista-web .tsm-last a strong{color:#7dd3fc!important}
+
+/* Pulidos Gary capturas 29/12/2026: Buscar neutro con lupa,
+   submenus y Presupuesto planos como TSM, sin recuadros redondos.
+   Fondo de cesped intacto. */
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity{background:#16406e!important;color:#fff!important;border:1px solid #1e4a7a!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent:hover,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity:hover{background:#1d5a96!important;color:#fff!important}
+.tsm-portada.vista-web .tsm-side-recent .tsm-search-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;margin-right:7px;vertical-align:-3px}
+.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{padding:4px!important;background:#0a1931!important;border:1px solid #1e4a7a!important;border-radius:0!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-subbtn,#tsm-web-topbar .tsm-subbtn{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-submenu a,#tsm-web-topbar .tsm-submenu a,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.tsm-portada.vista-web .tsm-submenu a:hover,#tsm-web-topbar .tsm-submenu a:hover,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a:hover,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a:hover{background:#16406e!important}
+@media(max-width:760px){.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{border-radius:0!important;box-shadow:none!important}}

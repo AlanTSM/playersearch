@@ -19,13 +19,13 @@
   var path=location.pathname||'/';
   var esIndice=/^\/(forum)?$/.test(path)||/^\/index/.test(path);
   var esHerramienta=/^\/h\d+/.test(path)||/^\/admin/.test(path);
-  var esNavegacion=/^\/(f\d+|c\d+|t\d+|u\d+|profile|privmsg|post|search|memberlist|groupcp|groups|calendar|login|register|faq|viewonline)/.test(path);
+  var esNavegacion=/^\/(f\d+|c\d+|t\d+|u\d+|profile|privmsg|post|search|memberlist|groupcp|groups|calendar|login|register|faq|viewonline|discover)/.test(path);
   if(esIndice||esHerramienta||!esNavegacion){
     // Apaga el CSS critico del panel en indice/herramientas/admin.
     document.documentElement.classList.add('tsm-nav-foro');
     return;
   }
-  var tipo=/^\/c\d+/.test(path)?'categoria':/^\/f\d+/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':'navegacion';
+  var tipo=/^\/c\d+/.test(path)?'categoria':/^\/f\d+/.test(path)?'subforo':/^\/t\d+/.test(path)?'tema':/^\/(u\d+|profile)/.test(path)?'perfil':/^\/privmsg/.test(path)?'mp':/^\/discover/.test(path)?'actividad':'navegacion';
   var vistaInicial='web';try{vistaInicial=localStorage.getItem('tsm-vista')||'web';}catch(e){}
   document.documentElement.classList.toggle('tsm-nav-web',vistaInicial!=='foro');
   document.documentElement.classList.toggle('tsm-nav-foro',vistaInicial==='foro');
@@ -349,6 +349,7 @@
   "html.tsm-nav-web,body.tsm-nav-web{min-height:100%!important;background:#071224!important;background-image:none!important}",
   "body.tsm-nav-web{min-height:100vh!important}",
   "body.tsm-nav-web #wrap,body.tsm-nav-web .bodylinewidth,body.tsm-nav-web .container_IE,body.tsm-nav-web .bodyline{background:#071224!important;background-image:none!important;box-shadow:none!important}",
+  '\n/* Pulidos Gary capturas 29/12/2026: Buscar neutro con lupa,\n   submenus y Presupuesto planos como TSM, sin recuadros redondos.\n   Fondo de cesped intacto. */\n.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity{background:#16406e!important;color:#fff!important;border:1px solid #1e4a7a!important;box-shadow:none!important}\n.tsm-portada.vista-web .tsm-sidebar a.tsm-side-recent:hover,.tsm-portada.vista-web .tsm-sidebar a.tsm-side-activity:hover{background:#1d5a96!important;color:#fff!important}\n.tsm-portada.vista-web .tsm-side-recent .tsm-search-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;margin-right:7px;vertical-align:-3px}\n.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{padding:4px!important;background:#0a1931!important;border:1px solid #1e4a7a!important;border-radius:0!important;box-shadow:none!important}\n.tsm-portada.vista-web .tsm-subbtn,#tsm-web-topbar .tsm-subbtn{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}\n.tsm-portada.vista-web .tsm-submenu a,#tsm-web-topbar .tsm-submenu a,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}\n.tsm-portada.vista-web .tsm-submenu a:hover,#tsm-web-topbar .tsm-submenu a:hover,.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a:hover,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a:hover{background:#16406e!important}\n@media(max-width:760px){.tsm-portada.vista-web .tsm-submenu,#tsm-web-topbar .tsm-submenu{border-radius:0!important;box-shadow:none!important}}\n\n/* Pulidos Gary capturas 29/12/2026: fuera recuadros vacios,\n   titulo sin doble caja y contornos parciales internos. */\nbody.tsm-nav-web tr.tsm-empty-row,body.tsm-nav-web td.spaceRow{display:none!important}\nbody.tsm-nav-web table.forumline,body.tsm-nav-web table.forumline>tbody>tr>td,body.tsm-nav-web table.forumline table,body.tsm-nav-web table.forumline table td,body.tsm-nav-web .module,body.tsm-nav-web .panel{border-radius:0!important;box-shadow:none!important;outline:0!important}\nbody.tsm-nav-web table.forumline table,body.tsm-nav-web table.forumline table td{border:0!important;background:transparent!important;background-image:none!important}\nbody.tsm-nav-web td.catHead,body.tsm-nav-web td.cat,body.tsm-nav-web td.catLeft,body.tsm-nav-web td.catRight,body.tsm-nav-web td.catBottom{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;background-image:none!important}\nbody.tsm-nav-web .cattitle,body.tsm-nav-web .maintitle,body.tsm-nav-web .page-title{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;background-image:none!important;padding:0!important}\nbody.tsm-nav-web .tsm-permisos,body.tsm-nav-web .tsm-permisos *,body.tsm-nav-web .tsm-leyenda-simple,body.tsm-nav-web .tsm-leyenda-simple *{border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;background:transparent!important;background-image:none!important}\nbody.tsm-nav-web.tsm-nav-actividad .bodyline,body.tsm-nav-web.tsm-nav-actividad .module,body.tsm-nav-web.tsm-nav-actividad .panel,body.tsm-nav-web.tsm-nav-actividad #page-body{background:#0d213f!important;color:#e8f2ff!important}\nbody.tsm-nav-web.tsm-nav-actividad a{color:#7dd3fc!important}\n',
   ].join('\n');
   // Inyeccion inmediata (no esperar a DOMContentLoaded): si el JS va
   // pegado en el panel y corre en el <head>, el CSS ya esta cuando
@@ -381,12 +382,12 @@
       });
       row.querySelectorAll('a[href]').forEach(function(a){
         var at=a.textContent.replace(/\u00a0/g,' ').trim();
-        if(at||(a.title||'').trim()||(a.getAttribute('aria-label')||'').trim())util=true;
+        var href=(a.getAttribute('href')||'').trim();if((at||(a.title||'').trim()||(a.getAttribute('aria-label')||'').trim())&&!/^(#|javascript:)/i.test(href))util=true;
       });
       row.querySelectorAll('img').forEach(function(img){
         var src=(img.getAttribute('src')||'').toLowerCase();
         if((img.alt||'').trim()||(img.title||'').trim())util=true;
-        else if(src&&!/spacer|empty\.gif|blank\.gif|1x1|pixel/.test(src))util=true;
+        else if(false)util=true; // imagen decorativa sin alt/title no salva fila vacia
       });
       row.classList.toggle('tsm-empty-row',!texto&&!util);
     });
@@ -479,7 +480,7 @@
       });}
   }
   function aplicar(){
-    if(!document.querySelector('.bodyline'))return;
+    if(!document.querySelector('.bodyline')&&tipo!=='actividad')return;
     if(!document.querySelector('meta[name="viewport"]')){var vm=document.createElement('meta');vm.name='viewport';vm.content='width=device-width, initial-scale=1';(document.head||document.documentElement).appendChild(vm);}
     if(!document.getElementById('tsm-nav-css')){
       var st=document.createElement('style');st.id='tsm-nav-css';st.textContent=CSS;

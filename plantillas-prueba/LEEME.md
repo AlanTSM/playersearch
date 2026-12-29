@@ -593,3 +593,5 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   (2 en movil), iconos propios TV/libro y viewport inyectado por
   toggle-vista.js. Una sola barra: toggle normaliza una plantilla
   instalada anterior y retira barras/botones duplicados.
+
+- Pulidos Gary capturas 29/12/2026: lateral Buscar con lupa SVG neutro; recuadros vacios/titulo doble/contornos parciales fuera; Toda la actividad (/discover) con skin; submenus Europa/America/Copas y Tu Presupuesto planos sin recuadros redondos en portada y navegacion; fondo de cesped intacto. Al avisar a Relevito, mencionar que estos cambios los pidio Gary por chat.

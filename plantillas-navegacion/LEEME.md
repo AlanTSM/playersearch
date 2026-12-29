@@ -359,3 +359,5 @@ En produccion, solo con OK explicito de Gary y copia previa.
   rejilla, iconos propios TV/libro y viewport. CSS critico de
   iconos/rejilla en css-panel.css; bloques duplicados/superados
   retirados de la fuente (instalar sustituyendo, no anadiendo otra vez).
+
+- Pulidos Gary capturas 29/12/2026: lateral Buscar con lupa SVG neutro; recuadros vacios/titulo doble/contornos parciales fuera; Toda la actividad (/discover) con skin; submenus Europa/America/Copas y Tu Presupuesto planos sin recuadros redondos en portada y navegacion; fondo de cesped intacto. Al avisar a Relevito, mencionar que estos cambios los pidio Gary por chat.
