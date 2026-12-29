@@ -582,3 +582,14 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
 - Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.
 
 - Arreglo Vista web en portada: clic delegado en captura y selector fijo/clicable en Vista foro aunque siga dentro de la barra oculta (display:contents). Copias *.bak-antes-vista-web-portada-20261228.
+
+## Barra igualada a TSM (29/12/2026)
+- Clasificaciones y datos con subopciones Europa (Champions League,
+  Europa League, Conference League h214), America (Copa Libertadores,
+  Copa Americana h216) y Copas (Copa TSM, Copa Total h215), ventana nueva.
+- Paginas: Directorio de herramientas en alantsm.github.io/directory/
+  y Minijuegos h56-minigames-html. Tutorial h153-tsmtutorial-html.
+- Tu Presupuesto con los 36 clubes de TSM en rejilla 4 columnas
+  (2 en movil), iconos propios TV/libro y viewport inyectado por
+  toggle-vista.js. Una sola barra: toggle normaliza una plantilla
+  instalada anterior y retira barras/botones duplicados.

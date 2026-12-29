@@ -351,3 +351,11 @@ En produccion, solo con OK explicito de Gary y copia previa.
 - Fondo oscuro uniforme #071224 hasta abajo del todo en Vista web (html/body/wrap/bodyline, sin cesped ni corte claro); Vista foro intacta. Copias *.bak-antes-fondo-oscuro-uniforme-20261228.
 
 - Arreglo Vista web en portada: clic delegado en captura y selector fijo/clicable en Vista foro aunque siga dentro de la barra oculta (display:contents). Copias *.bak-antes-vista-web-portada-20261228.
+
+## Barra igualada a TSM (29/12/2026)
+- Misma barra que portada/TSM: subopciones Europa/America/Copas,
+  Directorio de herramientas GitHub, Minijuegos h56-minigames-html,
+  Tutorial h153-tsmtutorial-html, Presupuesto con 36 clubes en
+  rejilla, iconos propios TV/libro y viewport. CSS critico de
+  iconos/rejilla en css-panel.css; bloques duplicados/superados
+  retirados de la fuente (instalar sustituyendo, no anadiendo otra vez).

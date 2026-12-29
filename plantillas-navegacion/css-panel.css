@@ -104,12 +104,7 @@ html:not(.tsm-nav-foro) .bodyline{max-width:calc(100vw - 12px);box-sizing:border
 html:not(.tsm-nav-foro) td.spaceRow{display:none!important}
 html:not(.tsm-nav-foro) .gensmall,html:not(.tsm-nav-foro) .genmed{color:#dbeafe!important}
 
-/* Propuestas Relevito 28/12/2026 noche (critico): vineta cesped,
-   selector integrado sin flotante y accion principal cian. */
-html:not(.tsm-nav-foro) body:has(.bodyline):not(:has(.tsm-portada)){
-  background-image:radial-gradient(ellipse at center,rgba(4,24,14,0) 48%,rgba(3,20,10,.58) 100%),url(https://i.servimg.com/u/f62/12/62/76/10/cesped10.jpg)!important;
-  background-repeat:no-repeat,repeat!important;background-size:100% 100%,auto!important;background-attachment:fixed,scroll!important;
-}
+/* Propuestas Relevito 28/12/2026 noche (critico): selector integrado sin flotante y accion principal cian. */
 #tsm-web-topbar #tsm-nav-toggle,.tsm-portada .tsm-nav .tsm-togglebar{position:static!important;right:auto!important;bottom:auto!important;box-shadow:none!important}
 html:not(.tsm-nav-foro) a[href*="mode=newtopic"],html:not(.tsm-nav-foro) a[href*="mode=reply"]{
   background:#22d3ee!important;color:#04202b!important;border:1px solid #67e8f9!important;border-radius:999px!important;
@@ -138,3 +133,12 @@ html:not(.tsm-nav-foro) body:has(.bodyline) #wrap,html:not(.tsm-nav-foro) body:h
 .tsm-portada:not(.vista-web) .tsm-nav>:not(.tsm-togglebar){display:none!important}
 .tsm-portada:not(.vista-web) .tsm-togglebar{position:fixed!important;right:max(14px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;z-index:99999!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;padding:0!important;margin:0!important}
 .tsm-portada:not(.vista-web) .tsm-togglebar .tsm-toggle{display:inline-block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:44px!important;background:#16406e!important;color:#fff!important;border:1px solid #22d3ee!important;border-radius:999px!important;padding:10px 16px!important;font:bold 12px Verdana,Arial,sans-serif!important;cursor:pointer!important;box-shadow:0 6px 18px rgba(0,0,0,.45)!important}
+
+/* Barra TSM igualada 29/12/2026 (critico): iconos propios y
+   Presupuesto de 36 clubes en rejilla, portada y navegacion. */
+.tsm-portada.vista-web .tsm-nav .tsm-bar-icon,#tsm-web-topbar .tsm-bar-icon{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:5px}
+.tsm-portada.vista-web .tsm-nav .tsm-live,#tsm-web-topbar .tsm-live{display:inline-flex;align-items:center}
+.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal{width:min(92vw,620px);max-width:min(92vw,620px)}
+.tsm-portada.vista-web .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,.tsm-portada.vista-web .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.tsm-portada.vista-web .tsm-menu.tsm-menu-horizontal a,#tsm-web-topbar .tsm-menu.tsm-menu-horizontal a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;min-height:34px}
+@media(max-width:760px){.tsm-portada.vista-web .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,.tsm-portada.vista-web .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd:hover .tsm-menu.tsm-menu-horizontal,#tsm-web-topbar .tsm-dd.tsm-open .tsm-menu.tsm-menu-horizontal{grid-template-columns:repeat(2,minmax(0,1fr));max-height:72vh;overflow-y:auto}}
