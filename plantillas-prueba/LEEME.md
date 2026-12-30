@@ -595,3 +595,6 @@ Orden: re-pegar/publicar `index_body.txt` y sustituir el código JS
   instalada anterior y retira barras/botones duplicados.
 
 - Pulidos Gary capturas 29/12/2026: lateral Buscar con lupa SVG neutro; recuadros vacios/titulo doble/contornos parciales fuera; Toda la actividad (/discover) con skin; submenus Europa/America/Copas y Tu Presupuesto planos sin recuadros redondos en portada y navegacion; fondo de cesped intacto. Al avisar a Relevito, mencionar que estos cambios los pidio Gary por chat.
+
+## Feedback Relevito 30/12/2026
+- Presupuesto ordenado alfabeticamente, rejilla 8 columnas escritorio/2 movil; overflow movil categorias/subforos/temas/viewonline/memberlist contenido; viewonline sin franjas grises; contraste Admin/footer/registro; titulo repetido bajo mensaje oculto; a 1024 sidebar oculta y barra con wrap para Tutorial completo.
