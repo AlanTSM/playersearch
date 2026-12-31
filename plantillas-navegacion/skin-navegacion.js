@@ -567,3 +567,198 @@ body.tsm-nav-web .tsm-duplicate-title{display:none!important}
 function fix(){document.querySelectorAll('.tsm-menu.tsm-menu-horizontal').forEach(function(m){var a=[].slice.call(m.querySelectorAll(':scope > a'));a.sort(function(x,y){return x.textContent.trim().localeCompare(y.textContent.trim(),'es',{sensitivity:'base'})});a.forEach(function(x){m.appendChild(x)})});
 document.querySelectorAll('.postbody,.post').forEach(function(p){var h=p.querySelector('h1,h2,h3,.post-title,.topic-title');if(h&&document.title&&h.textContent.trim()&&document.title.indexOf(h.textContent.trim())>-1)h.classList.add('tsm-duplicate-title')});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix();setTimeout(fix,500);})();
+
+;(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-pulido-temas-20261231'))return;
+  var s=document.createElement('style');
+  s.id='tsm-pulido-temas-20261231';
+  s.textContent=
+`
+/* Pulido de paginas de temas - 31/12/2026 */
+@media screen {
+  /* Mas espacio dentro de las barras del titulo superior e inferior */
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td.catHead > table > tbody > tr:has(> td.t-title) > td,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td.catBottom > table > tbody > tr:has(> td.t-title) > td {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    height: auto !important;
+    vertical-align: middle !important;
+  }
+
+  /* Cabecera Autor / Mensaje con fondo uniforme */
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline:has(> tbody > tr.post) > tbody > tr > th.thLeft,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline:has(> tbody > tr.post) > tbody > tr > th.thRight {
+    background: #102644 !important;
+    color: #ffffff !important;
+    border-left-color: #1e3a5f !important;
+    border-right-color: #1e3a5f !important;
+    border-bottom-color: #2a4b75 !important;
+  }
+
+  /* Sin contornos parciales dentro del mensaje */
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table > tbody,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table > tbody > tr,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table > tbody > tr > td,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table > tbody > tr > td > table,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr[class*="post--"] > td.messaging > table,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr[class*="post--"] > td.messaging > table > tbody > tr > td,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.tsm-permisos #info_open,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.tsm-permisos #info_open td,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.tsm-permisos #info_close td {
+    border-left: 0 !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+  }
+
+  /* Ocultar solo la fila del panel de permisos que no esta visible */
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline.tsm-permisos > tbody > tr:has(> td > table#info_close[style*="display:none"]),
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline.tsm-permisos > tbody > tr:has(> td > table#info_close[style*="display: none"]),
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline.tsm-permisos > tbody > tr:has(> td > table#info_open[style*="display:none"]),
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline.tsm-permisos > tbody > tr:has(> td > table#info_open[style*="display: none"]) {
+    display: none !important;
+  }
+  /* Movil: apilar mensajes sin alturas fijas ni desbordamiento */
+  @media (max-width: 760px) {
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col > tbody,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col > tbody > tr,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col > tbody > tr > td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr:not(.tsm-empty-row) {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td {
+    display: flow-root !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr:has(> th.thLeft) {
+    display: flex !important;
+    background: #102644 !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > th.thLeft,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > th.thRight {
+    display: block !important;
+    flex: 1 1 0 !important;
+    width: 50% !important;
+    min-width: 0 !important;
+    max-width: 50% !important;
+    height: auto !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > table,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr[class*="post--"] > td.messaging > table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline td .fa_like_div {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    height: auto !important;
+    gap: 4px !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form > table.noprint {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form > table.noprint select {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr.post > td > img[src*="/i/empty.gif"] {
+    width: 1px !important;
+    height: 1px !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] > table.noprint,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] > table.noprint > tbody,
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] > table.noprint > tbody > tr {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] table.noprint > tbody > tr > td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    text-align: left !important;
+    box-sizing: border-box !important;
+    padding: 3px 0 !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] span.gensmall {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] select[name="selected_id"] {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col[style*="display: none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col > tbody > tr > td[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.three-col > tbody > tr > td[style*="display: none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline[style*="display: none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody[style*="display: none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr[style*="display: none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td[style*="display:none"],
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td[style*="display: none"] {
+    display: none !important;
+  }
+  }
+}
+`;
+  (document.head||document.documentElement).appendChild(s);
+})();
