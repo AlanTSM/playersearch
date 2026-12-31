@@ -803,3 +803,42 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function comprobar(){var ok=document.getElementById('tsm-nav-css')||document.querySelector('.tsm-portada.vista-web,.tsm-portada.vista-foro')||document.documentElement.classList.contains('tsm-nav-foro');if(ok)listo();return ok;}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(comprobar,0);});else setTimeout(comprobar,0);
 setTimeout(listo,1000);})();
+
+/* Menu Tu Presupuesto: mantenerlo abierto al bajar el cursor hasta una opcion (31/12/2026).
+   El menu de Presupuesto se coloca respecto a toda la barra (position:static en su .tsm-dd,
+   para que quede dentro de la pantalla), asi que top:100% lo deja unos pixeles por debajo
+   del boton (y bastante mas si la barra ocupa dos lineas). Al cruzar ese hueco se pierde el
+   :hover y el menu se cerraba. Solucion: al salir del desplegable se mantiene abierto un
+   pequeno margen (1200 ms); si el cursor llega al menu dentro de ese margen, sigue abierto. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-presupuesto-margen-20261231'))return;
+  var SEL='#tsm-web-topbar .tsm-dd:has(> .tsm-menu-horizontal), .tsm-portada .tsm-dd:has(> .tsm-menu-horizontal)';
+  var partes=SEL.split(', ');
+  var s=document.createElement('style');
+  s.id='tsm-presupuesto-margen-20261231';
+  s.textContent='\n@media (hover: hover) {\n  '+partes.map(function(x){return x+'.tsm-dd-mantener > .tsm-menu.tsm-menu-horizontal'}).join(',\n  ')+' {\n    display: grid !important;\n    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;\n    width: min(880px, calc(100vw - 28px)) !important;\n    max-width: calc(100vw - 28px) !important;\n    left: auto !important;\n    right: 8px !important;\n    box-sizing: border-box !important;\n    overflow-x: hidden !important;\n  }\n}\n'+
+    '@media (hover: hover) and (max-width: 760px) {\n  '+partes.map(function(x){return x+'.tsm-dd-mantener > .tsm-menu.tsm-menu-horizontal'}).join(',\n  ')+' {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    left: 8px !important;\n    right: 8px !important;\n    width: auto !important;\n    max-width: none !important;\n  }\n}\n';
+  (document.head||document.documentElement).appendChild(s);
+  if(!(window.matchMedia&&matchMedia('(hover: hover)').matches))return;
+  var DELAY=1200;
+  function preparar(){
+    document.querySelectorAll(SEL).forEach(function(d){
+      if(d._tsmMantener)return;
+      d._tsmMantener=true;
+      var t=null;
+      d.addEventListener('mouseleave',function(){
+        if(t)clearTimeout(t);
+        d.classList.add('tsm-dd-mantener');
+        t=setTimeout(function(){d.classList.remove('tsm-dd-mantener');t=null;},DELAY);
+      });
+      d.addEventListener('mouseenter',function(){
+        if(t){clearTimeout(t);t=null;}
+        d.classList.remove('tsm-dd-mantener');
+      });
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preparar);else preparar();
+  setTimeout(preparar,800);
+  setTimeout(preparar,2000);
+})();
