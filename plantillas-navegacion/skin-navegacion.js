@@ -842,3 +842,13 @@ setTimeout(listo,1000);})();
   setTimeout(preparar,800);
   setTimeout(preparar,2000);
 })();
+
+/* Toolbar: quitar buscador y Comparte solo en el foro de prueba (31/12/2026) */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-toolbar-limpia-20261231'))return;
+  var s=document.createElement('style');
+  s.id='tsm-toolbar-limpia-20261231';
+  s.textContent='#fa_search,#fa_share{display:none!important}';
+  (document.head||document.documentElement).appendChild(s);
+})();
