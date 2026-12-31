@@ -757,6 +757,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   html#min-width body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr > td[style*="display: none"] {
     display: none !important;
   }
+  html#min-width body.tsm-nav-web.tsm-nav-tema #page-body form[name="jumpbox"] table.noprint > tbody > tr > td[align="left"]:has(> span.nav:empty):not(:has(a, img, input, button, select)) {
+    display: none !important;
+  }
   }
 }
 `;
