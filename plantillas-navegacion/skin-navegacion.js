@@ -804,43 +804,140 @@ function comprobar(){var ok=document.getElementById('tsm-nav-css')||document.que
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(comprobar,0);});else setTimeout(comprobar,0);
 setTimeout(listo,1000);})();
 
-/* Menu Tu Presupuesto: mantenerlo abierto al bajar el cursor hasta una opcion (31/12/2026).
-   El menu de Presupuesto se coloca respecto a toda la barra (position:static en su .tsm-dd,
-   para que quede dentro de la pantalla), asi que top:100% lo deja unos pixeles por debajo
-   del boton (y bastante mas si la barra ocupa dos lineas). Al cruzar ese hueco se pierde el
-   :hover y el menu se cerraba. Solucion: al salir del desplegable se mantiene abierto un
-   pequeno margen (1200 ms); si el cursor llega al menu dentro de ese margen, sigue abierto. */
+/* Tu Presupuesto igual que Clasificaciones y datos (31/12/2026, tarde).
+   Sustituye el margen de cierre de 1200 ms. El desplegable de Presupuesto se colocaba
+   respecto a toda la barra (position:static) para que la rejilla ancha cupiera en pantalla,
+   y por eso quedaba separado del boton. Ahora su .tsm-dd vuelve a position:relative, asi que
+   el menu queda pegado debajo del boton (top:100%) y se abre y cierra igual que Clasificaciones.
+   Para que siga dentro de la pantalla, se calcula su posicion horizontal: alineado a la derecha
+   de la barra como antes y, si sobresaliera por la izquierda, desplazado hasta el margen. */
 (function(){
   if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
-  if(document.getElementById('tsm-presupuesto-margen-20261231'))return;
-  var SEL='#tsm-web-topbar .tsm-dd:has(> .tsm-menu-horizontal), .tsm-portada .tsm-dd:has(> .tsm-menu-horizontal)';
-  var partes=SEL.split(', ');
+  if(document.getElementById('tsm-presupuesto-pegado-20261231'))return;
+  var DD='#tsm-web-topbar .tsm-dd:has(> .tsm-menu-horizontal), .tsm-portada .tsm-dd:has(> .tsm-menu-horizontal)';
+  var MENU='#tsm-web-topbar .tsm-dd > .tsm-menu.tsm-menu-horizontal, .tsm-portada .tsm-dd > .tsm-menu.tsm-menu-horizontal';
   var s=document.createElement('style');
-  s.id='tsm-presupuesto-margen-20261231';
-  s.textContent='\n@media (hover: hover) {\n  '+partes.map(function(x){return x+'.tsm-dd-mantener > .tsm-menu.tsm-menu-horizontal'}).join(',\n  ')+' {\n    display: grid !important;\n    grid-template-columns: repeat(8, minmax(0, 1fr)) !important;\n    width: min(880px, calc(100vw - 28px)) !important;\n    max-width: calc(100vw - 28px) !important;\n    left: auto !important;\n    right: 8px !important;\n    box-sizing: border-box !important;\n    overflow-x: hidden !important;\n  }\n}\n'+
-    '@media (hover: hover) and (max-width: 760px) {\n  '+partes.map(function(x){return x+'.tsm-dd-mantener > .tsm-menu.tsm-menu-horizontal'}).join(',\n  ')+' {\n    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n    left: 8px !important;\n    right: 8px !important;\n    width: auto !important;\n    max-width: none !important;\n  }\n}\n';
+  s.id='tsm-presupuesto-pegado-20261231';
+  s.textContent='\n'+DD+' {\n  position: relative !important;\n}\n'+MENU+' {\n  top: 100% !important;\n  z-index: 10000 !important;\n}\n'+MENU.split(', ').map(function(x){return x.replace(' > .tsm-menu','.tsm-dd-mantener > .tsm-menu')}).join(',\n')+' {\n  display: grid !important;\n  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;\n  width: min(880px, calc(100vw - 28px)) !important;\n  max-width: calc(100vw - 28px) !important;\n  right: auto !important;\n  box-sizing: border-box !important;\n  overflow-x: hidden !important;\n}\n'+'@media (max-width: 760px) {\n'+MENU.split(', ').map(function(x){return x.replace(' > .tsm-menu','.tsm-dd-mantener > .tsm-menu')}).join(',\n')+' {\n  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;\n}\n}\n';
   (document.head||document.documentElement).appendChild(s);
-  if(!(window.matchMedia&&matchMedia('(hover: hover)').matches))return;
-  var DELAY=1200;
+  var M=8;
+  function colocar(d){
+    var m=d.querySelector(':scope > .tsm-menu-horizontal');
+    if(!m)return;
+    var cs=getComputedStyle(m);
+    if(cs.display==='none')return;
+    m.style.setProperty('left','0px','important');
+    m.style.setProperty('right','auto','important');
+    var w=m.getBoundingClientRect().width;
+    var dl=d.getBoundingClientRect().left;
+    var nav=d.parentElement.getBoundingClientRect();
+    var vw=document.documentElement.clientWidth;
+    var limiteDer=Math.min(nav.right-M, vw-M);
+    var left=limiteDer-w;
+    if(left+w>vw-M)left=vw-M-w;
+    if(left<M)left=M;
+    m.style.setProperty('left',Math.round(left-dl)+'px','important');
+  }
+  function todos(){
+    document.querySelectorAll(DD).forEach(colocar);
+  }
   function preparar(){
-    document.querySelectorAll(SEL).forEach(function(d){
-      if(d._tsmMantener)return;
-      d._tsmMantener=true;
-      var t=null;
-      d.addEventListener('mouseleave',function(){
-        if(t)clearTimeout(t);
-        d.classList.add('tsm-dd-mantener');
-        t=setTimeout(function(){d.classList.remove('tsm-dd-mantener');t=null;},DELAY);
-      });
+    document.querySelectorAll(DD).forEach(function(d){
+      if(d._tsmPegado)return;
+      d._tsmPegado=true;
+      d.addEventListener('mouseenter',function(){colocar(d);});
+      d.addEventListener('click',function(){setTimeout(function(){colocar(d);},0);});
+      d.addEventListener('focusin',function(){colocar(d);});
+    });
+  }
+
+  /* Zona segura: si el cursor sale del boton hacia un lado para ir en diagonal a un club
+     lejano, el menu sigue abierto mientras el cursor este dentro del area que forman el
+     boton y el menu (entre la parte alta del boton y la parte baja del menu). En cuanto
+     sale de esa area se cierra al momento, igual que Clasificaciones. */
+  var hist=[];
+  function rumboAbajo(){
+    if(hist.length<2)return false;
+    var a=hist[Math.max(0,hist.length-2)], z=hist[hist.length-1];
+    var dx=Math.abs(z[0]-a[0]), dy=z[1]-a[1];
+    return dy>=1&&dy>=0.03*dx;
+  }
+  function dentro(d,x,y){
+    var m=d.querySelector(':scope > .tsm-menu-horizontal');
+    var b=d.querySelector(':scope > button').getBoundingClientRect();
+    var r=m.getBoundingClientRect();
+    if(r.width>0&&(d.classList.contains('tsm-dd-mantener')||getComputedStyle(m).display!=='none')){
+      d._tsmRect=[r.left,r.right,r.top,r.bottom];
+    }
+    var q=d._tsmRect; if(!q)return false;
+    var L=Math.min(q[0],b.left)-2, R=Math.max(q[1],b.right)+2;
+    return x>=L&&x<=R&&y>=b.top-2&&y<=q[3]+2;
+  }
+  document.addEventListener('mousemove',function(ev){
+    hist.push([ev.clientX,ev.clientY]);
+    if(hist.length>6)hist.shift();
+    document.querySelectorAll(DD).forEach(function(d){
+      if(d.matches(':hover')){d.classList.remove('tsm-dd-mantener');activo=null;return;}
+      if(!d.classList.contains('tsm-dd-mantener'))return;
+      if(!dentro(d,ev.clientX,ev.clientY)){d.classList.remove('tsm-dd-mantener');activo=null;}
+    });
+  },true);
+  function armar(){
+    document.querySelectorAll(DD).forEach(function(d){
+      if(d._tsmZona)return;
+      d._tsmZona=true;
       d.addEventListener('mouseenter',function(){
-        if(t){clearTimeout(t);t=null;}
-        d.classList.remove('tsm-dd-mantener');
+        var m=d.querySelector(':scope > .tsm-menu-horizontal');
+        var r=m.getBoundingClientRect();
+        if(r.width>0)d._tsmRect=[r.left,r.right,r.top,r.bottom];
+      });
+      d.addEventListener('mouseleave',function(ev){
+        var m=d.querySelector(':scope > .tsm-menu-horizontal');
+        var r=m.getBoundingClientRect();
+        if(!d._tsmRect)return;
+        if(dentro(d,ev.clientX,ev.clientY)&&(ev.clientY>d.querySelector(':scope > button').getBoundingClientRect().bottom-1||rumboAbajo())){d.classList.add('tsm-dd-mantener');colocar(d);}
       });
     });
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',preparar);else preparar();
-  setTimeout(preparar,800);
-  setTimeout(preparar,2000);
+  function iniciar(){preparar();armar();todos();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+  setTimeout(iniciar,800);
+  setTimeout(iniciar,2000);
+  window.addEventListener('resize',function(){preparar();armar();todos();});
+})();
+
+/* Submenus Europa / America / Copas: si al abrirse hacia la derecha se salen de la pantalla
+   (p. ej. a 900 px en temas), se abren hacia la izquierda. Solo foro de prueba. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(window._tsmSubmenuDentro)return;
+  window._tsmSubmenuDentro=true;
+  function ajustar(sub){
+    var m=sub.querySelector(':scope > .tsm-submenu');
+    if(!m)return;
+    m.style.removeProperty('left');
+    m.style.removeProperty('right');
+    if(getComputedStyle(m).display==='none'||getComputedStyle(m).position!=='absolute')return;
+    var r=m.getBoundingClientRect();
+    var vw=document.documentElement.clientWidth;
+    if(r.right>vw-4){
+      m.style.setProperty('left','auto','important');
+      m.style.setProperty('right','100%','important');
+      var r2=m.getBoundingClientRect();
+      if(r2.left<4){
+        m.style.removeProperty('left');
+        m.style.removeProperty('right');
+      }
+    }
+  }
+  document.addEventListener('mouseover',function(ev){
+    var t=ev.target&&ev.target.closest?ev.target.closest('.tsm-sub'):null;
+    if(t)ajustar(t);
+  });
+  document.addEventListener('click',function(ev){
+    var t=ev.target&&ev.target.closest?ev.target.closest('.tsm-sub'):null;
+    if(t)setTimeout(function(){ajustar(t);},0);
+  });
 })();
 
 /* Toolbar: quitar buscador y Comparte solo en el foro de prueba (31/12/2026) */

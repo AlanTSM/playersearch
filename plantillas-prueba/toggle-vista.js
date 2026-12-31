@@ -600,3 +600,59 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 function comprobar(){var ok=document.getElementById('tsm-nav-css')||document.querySelector('.tsm-portada.vista-web,.tsm-portada.vista-foro')||document.documentElement.classList.contains('tsm-nav-foro');if(ok)listo();return ok;}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(comprobar,0);});else setTimeout(comprobar,0);
 setTimeout(listo,1000);})();
+
+
+/* Calendario automatico de la portada del foro de prueba (31/12/2026).
+   El calendario estaba escrito a mano para diciembre de 2026, con el dia 25 marcado.
+   Ahora se dibuja con la fecha de hoy: mes actual, dia de hoy marcado y los eventos
+   del calendario oficial T38 (t45530) desde diciembre de 2026 hasta el final de la
+   temporada (17/04/2027). Mismo formato y mismas clases que antes. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  var MESES=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'];
+  var DOW=['LUN','MAR','MI\u00C9','JUE','VIE','S\u00C1B','DOM'];
+  var LIB=['lib','\uD83C\uDFC6 Libertadores'];
+  var TSM=['copa','\uD83C\uDFC6 Copa TSM'];
+  var TOTAL=['copa','\uD83C\uDFC6 Copa Total'];
+  var LIGA=['liga','\u26BD Liga / SLA'];
+  var MERCADO=['liga','\uD83D\uDD01 Mercado'];
+  var PLAYOFF=['copa','\u26BD Play-off'];
+  var EV={
+    '2026-12':{1:[LIB],3:[TSM],6:[LIGA],8:[LIB],10:[TSM],13:[LIGA],15:[LIB],17:[TSM],20:[LIGA],24:[TSM],27:[LIGA],31:[TOTAL]},
+    '2027-01':{3:[LIGA],7:[TOTAL],10:[LIGA],14:[TOTAL],17:[LIGA],18:[MERCADO],19:[MERCADO],20:[MERCADO],21:[MERCADO],22:[MERCADO],23:[MERCADO],24:[MERCADO],26:[LIB],28:[TOTAL],31:[LIGA]},
+    '2027-02':{2:[LIB],4:[TOTAL],7:[LIGA],9:[LIB],14:[LIGA],16:[LIB],21:[LIGA],28:[LIGA]},
+    '2027-03':{2:[LIB],7:[LIGA],9:[LIB],14:[LIGA],21:[LIGA],28:[LIGA]},
+    '2027-04':{4:[LIGA],11:[LIGA],14:[PLAYOFF],17:[PLAYOFF]}
+  };
+  function pintar(){
+    var cal=document.querySelector('.tsm-cal');
+    if(!cal||cal.getAttribute('data-tsm-cal-auto'))return;
+    var grid=cal.querySelector('.tsm-calgrid');
+    var h3=cal.querySelector('h3');
+    if(!grid||!h3)return;
+    var hoy=new Date();
+    var y=hoy.getFullYear(), m=hoy.getMonth(), d=hoy.getDate();
+    var clave=y+'-'+(m+1<10?'0':'')+(m+1);
+    var eventos=EV[clave]||{};
+    var primero=(new Date(y,m,1).getDay()+6)%7;
+    var dias=new Date(y,m+1,0).getDate();
+    var html='';
+    for(var i=0;i<7;i++)html+='<div class="tsm-dow">'+DOW[i]+'</div>';
+    for(var b=0;b<primero;b++)html+='<div></div>';
+    for(var n=1;n<=dias;n++){
+      var evs=eventos[n]||[];
+      var cls=(n===d)?'tsm-today':'';
+      html+='<div class="'+cls+'">'+n;
+      for(var k=0;k<evs.length;k++)html+='<span class="tsm-ev tsm-ev-'+evs[k][0]+'">'+evs[k][1]+'</span>';
+      html+='</div>';
+    }
+    var total=primero+dias;
+    while(total%7!==0){html+='<div></div>';total++;}
+    h3.textContent=MESES[m];
+    grid.innerHTML=html;
+    cal.setAttribute('data-tsm-cal-auto',clave+'-'+d);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pintar);else pintar();
+  setTimeout(pintar,600);
+  setTimeout(pintar,1800);
+})();
