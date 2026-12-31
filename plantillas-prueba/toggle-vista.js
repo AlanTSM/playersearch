@@ -595,3 +595,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   setTimeout(reorder,700);
   setTimeout(reorder,1600);
 })();
+/* Anadir al final de skin-navegacion.js y de toggle-vista.js: revelar cuando el skin ya esta aplicado */
+(function(){var hecho=false;function listo(){if(hecho)return;hecho=true;requestAnimationFrame(function(){requestAnimationFrame(function(){if(window.__tsmRevelar)window.__tsmRevelar();else document.documentElement.classList.remove('tsm-antifouc');});});}
+function comprobar(){var ok=document.getElementById('tsm-nav-css')||document.querySelector('.tsm-portada.vista-web,.tsm-portada.vista-foro')||document.documentElement.classList.contains('tsm-nav-foro');if(ok)listo();return ok;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(comprobar,0);});else setTimeout(comprobar,0);
+setTimeout(listo,1000);})();
