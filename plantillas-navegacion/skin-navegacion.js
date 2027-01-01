@@ -976,7 +976,7 @@ setTimeout(listo,1000);})();
     'html body:not(.tsm-nav-foro) #fa_ticker_block table.forumline,html body:not(.tsm-nav-foro) #fa_ticker_block td{background:#0a1931!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;border:1px solid #1e4a7a!important;border-bottom:2px solid #22d3ee!important;border-radius:10px!important;box-shadow:none!important}\n'+
     'html body:not(.tsm-nav-foro) #fa_ticker_block td{padding:6px 12px!important}\n'+
     'html body:not(.tsm-nav-foro) #fa_ticker_container{background:transparent!important;border:0!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block,html body:not(.tsm-nav-foro) #fa_ticker_block td,html body:not(.tsm-nav-foro) #fa_ticker_block span,html body:not(.tsm-nav-foro) #fa_ticker_block strong,html body:not(.tsm-nav-foro) #fa_ticker_block font{color:#e8f2ff!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block,html body:not(.tsm-nav-foro) #fa_ticker_block td{color:#e8f2ff!important}\n'+
     'html body:not(.tsm-nav-foro) #fa_ticker_block a,html body:not(.tsm-nav-foro) #fa_ticker_block a span,html body:not(.tsm-nav-foro) #fa_ticker_block a strong{color:#7dd3fc!important}\n'+
     'html body:not(.tsm-nav-foro) #fa_ticker_block span,html body:not(.tsm-nav-foro) #fa_ticker_block strong{font-size:15px!important;line-height:1.4!important}\n';
   (document.head||document.documentElement).appendChild(s);
@@ -987,8 +987,27 @@ setTimeout(listo,1000);})();
     if(nav&&nav.parentNode&&t.nextSibling!==nav.nextSibling&&!(nav.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)){
       nav.parentNode.insertBefore(t,nav.nextSibling);
     }
+    /* El rojo (#ff0000) se marcaba como tono oscuro y se aclaraba a blanco: dentro del anuncio
+       se quita esa marca para que se vea el color elegido. */
+    t.querySelectorAll('.tsm-dark-inline').forEach(function(el){el.classList.remove('tsm-dark-inline')});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',colocar);else colocar();
   setTimeout(colocar,800);
   setTimeout(colocar,2000);
+})();
+
+/* Foro de prueba, 01/01/2027 (ronda 2):
+   1) En temas, la tabla de la barra nativa (Indice, Calendario...) seguia ocupando alto aunque sus
+      enlaces estan ocultos, porque contiene el desplegable de busqueda (table.forumline) y no se
+      marcaba como cabecera nativa. Dejaba una franja vacia encima de los anuncios. Se oculta entera.
+   2) Portada entre 901 y 928 px: la barra de navegacion no saltaba de linea (solo por debajo de
+      901 px) y su ancho minimo ensanchaba la pagina. Ahi tambien se permite el salto de linea. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-retoques-20270101b'))return;
+  var s=document.createElement('style');
+  s.id='tsm-retoques-20270101b';
+  s.textContent='html body.tsm-nav-web:not(.tsm-nav-foro) td.bodyline > table[align="center"]:has(> tbody > tr > td > a.mainmenu):not(:has(a.mainmenu:not(.tsm-native-header))){display:none!important}\n'+
+    '@media (min-width:901px) and (max-width:928px){.tsm-portada.vista-web .tsm-nav{flex-wrap:wrap!important}}\n';
+  (document.head||document.documentElement).appendChild(s);
 })();
