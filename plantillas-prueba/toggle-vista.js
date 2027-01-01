@@ -656,3 +656,37 @@ setTimeout(listo,1000);})();
   setTimeout(pintar,600);
   setTimeout(pintar,1800);
 })();
+
+/* Portada: secciones de 3 tarjetas (Inicio, Comunidad) en una sola fila a lo ancho cuando la
+   rejilla pasa a 2 columnas (561-1024 px), para que no quede la tercera sola a la izquierda.
+   Movil (<=560 px, una columna) y escritorio (>=1025 px, tres columnas) no cambian.
+   Solo foro de prueba, Vista web (01/01/2027). */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-tres-tarjetas-20270101'))return;
+  var s=document.createElement('style');
+  s.id='tsm-tres-tarjetas-20270101';
+  s.textContent='@media (min-width:561px) and (max-width:1024px){'+
+    '.tsm-portada.vista-web table.tsm-index>tbody{grid-template-columns:repeat(6,minmax(0,1fr))!important}'+
+    '.tsm-portada.vista-web table.tsm-index>tbody>tr.tsm-forumrow{grid-column:span 3}'+
+    '.tsm-portada.vista-web table.tsm-index>tbody>tr.tsm-forumrow.tsm-tres{grid-column:span 2}'+
+    '}';
+  (document.head||document.documentElement).appendChild(s);
+  function marcar(){
+    var tb=document.querySelector('table.tsm-index > tbody');
+    if(!tb)return;
+    var grupo=[];
+    function cerrar(){
+      for(var i=0;i<grupo.length;i++)grupo[i].classList.toggle('tsm-tres',grupo.length===3);
+      grupo=[];
+    }
+    for(var j=0;j<tb.children.length;j++){
+      var r=tb.children[j];
+      if(r.classList.contains('tsm-forumrow'))grupo.push(r);else cerrar();
+    }
+    cerrar();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',marcar);else marcar();
+  setTimeout(marcar,800);
+  setTimeout(marcar,2000);
+})();

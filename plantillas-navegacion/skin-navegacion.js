@@ -949,3 +949,46 @@ setTimeout(listo,1000);})();
   s.textContent='#fa_search,#fa_share{display:none!important}';
   (document.head||document.documentElement).appendChild(s);
 })();
+
+/* Tema: ocultar la barra inferior que repite el titulo (01/01/2027). Solo foro de prueba, Vista web.
+   Es la fila td.catBottom que contiene a[name="bottomtitle"]. El titulo superior (h1.cattitle),
+   "Temas similares", la paginacion y la ruta no se tocan. Los botones de nuevo tema / responder
+   estan encima del tema y junto al jumpbox, no en esta fila. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-titulo-repetido-20270101'))return;
+  var s=document.createElement('style');
+  s.id='tsm-titulo-repetido-20270101';
+  s.textContent='html#min-width:not(.tsm-nav-foro) body.tsm-nav-web.tsm-nav-tema #page-body table.forumline > tbody > tr:has(> td.catBottom a[name="bottomtitle"]){display:none!important}';
+  (document.head||document.documentElement).appendChild(s);
+})();
+
+/* Anuncios de Foroactivo (#fa_ticker_block): franja bajo la barra de navegacion con los colores
+   del nuevo diseno (01/01/2027). Solo foro de prueba, Vista web. Si el bloque no existe no hace nada.
+   En la portada el bloque nativo queda antes de #page-body (encima de la barra de la portada),
+   asi que se mueve justo detras de esa barra. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-anuncios-20270101'))return;
+  var s=document.createElement('style');
+  s.id='tsm-anuncios-20270101';
+  s.textContent='\nhtml body:not(.tsm-nav-foro) #fa_ticker_block{margin:8px 0 10px!important;padding:0!important;background:transparent!important;border:0!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block table.forumline,html body:not(.tsm-nav-foro) #fa_ticker_block td{background:#0a1931!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;border:1px solid #1e4a7a!important;border-bottom:2px solid #22d3ee!important;border-radius:10px!important;box-shadow:none!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block td{padding:6px 12px!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_container{background:transparent!important;border:0!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block,html body:not(.tsm-nav-foro) #fa_ticker_block td,html body:not(.tsm-nav-foro) #fa_ticker_block span,html body:not(.tsm-nav-foro) #fa_ticker_block strong,html body:not(.tsm-nav-foro) #fa_ticker_block font{color:#e8f2ff!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block a,html body:not(.tsm-nav-foro) #fa_ticker_block a span,html body:not(.tsm-nav-foro) #fa_ticker_block a strong{color:#7dd3fc!important}\n'+
+    'html body:not(.tsm-nav-foro) #fa_ticker_block span,html body:not(.tsm-nav-foro) #fa_ticker_block strong{font-size:15px!important;line-height:1.4!important}\n';
+  (document.head||document.documentElement).appendChild(s);
+  function colocar(){
+    var t=document.getElementById('fa_ticker_block');
+    if(!t)return;
+    var nav=document.querySelector('.tsm-portada .tsm-nav');
+    if(nav&&nav.parentNode&&t.nextSibling!==nav.nextSibling&&!(nav.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)){
+      nav.parentNode.insertBefore(t,nav.nextSibling);
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',colocar);else colocar();
+  setTimeout(colocar,800);
+  setTimeout(colocar,2000);
+})();
