@@ -1011,3 +1011,59 @@ setTimeout(listo,1000);})();
     '@media (min-width:901px) and (max-width:928px){.tsm-portada.vista-web .tsm-nav{flex-wrap:wrap!important}}\n';
   (document.head||document.documentElement).appendChild(s);
 })();
+
+/* Foro de prueba, 01/01/2027 (ronda 3):
+   1) Portada con sesion iniciada: la barra tiene mas botones (MP, Mi cuenta) y, como solo
+      saltaba de linea por debajo de 901 px (y entre 901 y 928 px), a unos 1000 px era mas
+      ancha que la ventana y ensanchaba toda la pagina. La barra sigue en una linea mientras
+      quepa (la tabla se ensancha hasta el ancho de la ventana); solo si aun asi se sale de la
+      ventana se le permite saltar de linea. Se mide al cargar, al cambiar el tamano y si
+      cambian los botones, con o sin sesion iniciada.
+   2) Portada a 390 px: las etiquetas del calendario (Mercado, Libertadores...) marcaban el
+      ancho minimo de su columna (repeat(7,1fr) = minimo automatico) y la pagina media 425 px.
+      En pantallas pequenas las columnas pueden encogerse y la etiqueta se parte dentro de su celda. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-retoques-20270101c'))return;
+  var s=document.createElement('style');
+  s.id='tsm-retoques-20270101c';
+  s.textContent='html body .tsm-portada.vista-web .tsm-nav.tsm-nav-ajustar{flex-wrap:wrap!important;max-width:100%!important;min-width:0!important}\n'+
+    '@media (max-width:512px){html body:has(.tsm-portada.vista-web) table.bodylinewidth{width:100%!important;max-width:100%!important}}\n'+
+    '@media (max-width:512px){\n'+
+    'html body .tsm-portada.vista-web .tsm-calgrid{grid-template-columns:repeat(7,minmax(0,1fr))!important}\n'+
+    'html body .tsm-portada.vista-web .tsm-calgrid>div{min-width:0!important}\n'+
+    'html body .tsm-portada.vista-web .tsm-ev{max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow-wrap:anywhere!important;white-space:normal!important;padding-left:1px!important;padding-right:1px!important}\n'+
+    '}\n';
+  (document.head||document.documentElement).appendChild(s);
+  function desborda(nav){
+    var cw=document.documentElement.clientWidth;
+    var t=document.querySelector('table.bodylinewidth');
+    if(t&&t.getBoundingClientRect().right>cw+1)return true;
+    var k=nav.children;
+    for(var i=0;i<k.length;i++){
+      var r=k[i].getBoundingClientRect();
+      if(r.width>0&&(r.right>cw+1||r.left<-1))return true;
+    }
+    return false;
+  }
+  var pendiente=false;
+  function ajustar(){
+    pendiente=false;
+    var nav=document.querySelector('.tsm-portada.vista-web .tsm-nav');
+    if(!nav)return;
+    nav.classList.remove('tsm-nav-ajustar');
+    void nav.offsetWidth;
+    if(desborda(nav))nav.classList.add('tsm-nav-ajustar');
+  }
+  function pedir(){if(pendiente)return;pendiente=true;setTimeout(ajustar,50);}
+  function iniciar(){
+    ajustar();
+    setTimeout(ajustar,800);
+    setTimeout(ajustar,2000);
+    window.addEventListener('resize',pedir);
+    window.addEventListener('load',pedir);
+    var nav=document.querySelector('.tsm-portada .tsm-nav');
+    if(nav&&window.MutationObserver)new MutationObserver(pedir).observe(nav,{childList:true});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
