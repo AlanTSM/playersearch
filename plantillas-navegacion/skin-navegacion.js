@@ -1075,56 +1075,71 @@ setTimeout(listo,1000);})();
    2) En temas, subforos y categorias la tabla del anuncio heredaba border-spacing:0 5px de
       las tablas del skin: quedaban bandas vacias arriba y abajo dentro del marco, con doble
       borde. Se anula solo en la tabla del anuncio.
-   3) El ticker calcula la separacion entre copias con el tamano de letra original (24 px);
-      el skin lo reduce a 15 px y queda un hueco de unos 440 px entre copias, que en movil
-      deja la franja vacia un rato en cada vuelta. Se ajusta Ticker.innerWidth al ancho real
-      del texto y se recolocan las copias que esten demasiado lejos. */
+   3) 01/01/2027 tarde: el relleno que repetia el anuncio dentro de cada copia se solapaba
+      con la copia siguiente, sobre todo al recolocar el ticker, y si se pasaba de Vista web
+      a Vista foro las copias se quedaban y el texto grande se montaba. Se elimina ese relleno
+      y se borran las copias que hubiera. En Vista foro no se toca el ticker.
+      Ademas el borde se pintaba en la tabla y en sus celdas: se deja solo el de la tabla. */
 (function(){
   if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
   if(document.getElementById('tsm-checklist-20270101d'))return;
   var s=document.createElement('style');
   s.id='tsm-checklist-20270101d';
-  s.textContent=':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block table.forumline,body .tsm-portada.vista-web #fa_ticker_block table.forumline{border-spacing:0!important}\n';
+  s.textContent=':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block table.forumline,body .tsm-portada.vista-web #fa_ticker_block table.forumline{border-spacing:0!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block table.forumline td,body .tsm-portada.vista-web #fa_ticker_block table.forumline td{border:0!important;border-radius:9px!important}\n'+
+    'html body.tsm-nav-web a.tsm-mp-nuevo,html body.tsm-nav-web td.catBottom a.tsm-mp-nuevo{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;min-width:132px!important;max-width:none!important;min-height:34px!important;padding:7px 16px!important;margin:2px 0!important;box-sizing:border-box!important;background:#16406e!important;background-image:none!important;color:#ffffff!important;border:1px solid #22d3ee!important;border-radius:999px!important;font:700 13px Verdana,Arial,sans-serif!important;line-height:1.2!important;text-decoration:none!important;white-space:nowrap!important;overflow:visible!important;vertical-align:middle!important}\n'+
+    'html body.tsm-nav-web a.tsm-mp-nuevo img,html body.tsm-nav-web td.catBottom a.tsm-mp-nuevo img{display:none!important}\n'+
+    'html body.tsm-nav-web a.tsm-mp-nuevo,html body.tsm-nav-web a.tsm-mp-nuevo .tsm-mp-nuevo-txt,html body.tsm-nav-web td.catBottom a.tsm-mp-nuevo,html body.tsm-nav-web td.catBottom a.tsm-mp-nuevo .tsm-mp-nuevo-txt{color:#ffffff!important;font:700 13px Verdana,Arial,sans-serif!important}';
   (document.head||document.documentElement).appendChild(s);
-  /* Cada copia del anuncio recibe el mismo texto repetido detras, separado por el mismo
-     spacing, hasta cubrir la separacion que calculo el ticker con la letra original. */
-  function rellenar(){
-    var tk=document.getElementById('fa_ticker');
-    var T=window.Ticker;
-    if(!tk||!T)return;
-    var cs=Array.prototype.filter.call(tk.children,function(c){return c.classList&&c.classList.contains('fa_ticker_content');});
-    if(cs.length<2)return;
-    /* En Vista foro se deja el anuncio tal cual. */
+
+  function esVistaForo(){
     var p=document.querySelector('.tsm-portada');
-    if(p?!p.classList.contains('vista-web'):document.documentElement.classList.contains('tsm-nav-foro')){
-      cs.forEach(function(c){c.querySelectorAll(':scope > div.tsm-ticker-relleno').forEach(function(d){d.remove();});});
+    if(p)return !p.classList.contains('vista-web');
+    return document.documentElement.classList.contains('tsm-nav-foro') || !document.body.classList.contains('tsm-nav-web');
+  }
+  function quitarRelleno(){
+    document.querySelectorAll('#fa_ticker .tsm-ticker-relleno').forEach(function(d){d.remove();});
+  }
+  function esNuevoMP(a){
+    var h=(a.getAttribute('href')||'').replace(/&amp;/g,'&');
+    if(!/privmsg/i.test(h)||!/[?&]mode=post(?:&|$)/i.test(h))return false;
+    if(/[?&]u=\d+/i.test(h))return false;
+    return true;
+  }
+  function botonesMP(){
+    if(esVistaForo()){
+      document.querySelectorAll('a.tsm-mp-nuevo').forEach(function(a){
+        a.classList.remove('tsm-mp-nuevo');
+        a.querySelectorAll('.tsm-mp-nuevo-txt').forEach(function(sp){sp.remove();});
+      });
       return;
     }
-    var sp=T.spacing||0;
-    cs.forEach(function(c){
-      var base=c.querySelector(':scope > div:not(.tsm-ticker-relleno)');
-      if(!base)return;
-      var copiasBase=1+c.querySelectorAll(':scope > div.tsm-ticker-relleno').length;
-      var w=base.getBoundingClientRect().width;
-      if(!w)return;
-      var cubierto=copiasBase*w+(copiasBase-1)*sp;
-      var objetivo=Math.max(T.innerWidth||0,tk.getBoundingClientRect().width);
-      var guard=0;
-      while(cubierto+sp<objetivo&&guard<6){
-        var cl=base.cloneNode(true);
-        cl.classList.add('tsm-ticker-relleno');
-        cl.setAttribute('aria-hidden','true');
-        cl.style.left=(cubierto+sp)+'px';
-        c.appendChild(cl);
-        cubierto+=sp+w;
-        guard++;
+    document.querySelectorAll('a[href*="privmsg"]').forEach(function(a){
+      if(!esNuevoMP(a))return;
+      a.classList.add('tsm-mp-nuevo');
+      if(!a.querySelector('.tsm-mp-nuevo-txt')){
+        var sp=document.createElement('span');
+        sp.className='tsm-mp-nuevo-txt';
+        sp.textContent='Nuevo mensaje';
+        a.appendChild(sp);
       }
     });
   }
   function iniciar(){
-    rellenar();
-    setTimeout(rellenar,1500);
-    window.addEventListener('resize',function(){setTimeout(rellenar,300);});
+    quitarRelleno();
+    botonesMP();
+    setTimeout(function(){quitarRelleno();botonesMP();},800);
+    setTimeout(function(){quitarRelleno();botonesMP();},2000);
   }
-  if(document.readyState==='complete')iniciar();else window.addEventListener('load',iniciar);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+  window.addEventListener('load',function(){quitarRelleno();botonesMP();});
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(){quitarRelleno();botonesMP();});
+    function observar(){if(document.body)obs.observe(document.body,{childList:true,subtree:true});}
+    if(document.body)observar();else document.addEventListener('DOMContentLoaded',observar);
+  }
+  document.addEventListener('click',function(ev){
+    var t=ev.target&&ev.target.closest?ev.target.closest('#tsm-toggle,#tsm-nav-toggle'):null;
+    if(t)setTimeout(function(){quitarRelleno();botonesMP();},0);
+  });
 })();
