@@ -972,13 +972,13 @@ setTimeout(listo,1000);})();
   if(document.getElementById('tsm-anuncios-20270101'))return;
   var s=document.createElement('style');
   s.id='tsm-anuncios-20270101';
-  s.textContent='\nhtml body:not(.tsm-nav-foro) #fa_ticker_block{margin:8px 0 10px!important;padding:0!important;background:transparent!important;border:0!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block table.forumline,html body:not(.tsm-nav-foro) #fa_ticker_block td{background:#0a1931!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;border:1px solid #1e4a7a!important;border-bottom:2px solid #22d3ee!important;border-radius:10px!important;box-shadow:none!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block td{padding:6px 12px!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_container{background:transparent!important;border:0!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block,html body:not(.tsm-nav-foro) #fa_ticker_block td{color:#e8f2ff!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block a,html body:not(.tsm-nav-foro) #fa_ticker_block a span,html body:not(.tsm-nav-foro) #fa_ticker_block a strong{color:#7dd3fc!important}\n'+
-    'html body:not(.tsm-nav-foro) #fa_ticker_block span,html body:not(.tsm-nav-foro) #fa_ticker_block strong{font-size:15px!important;line-height:1.4!important}\n';
+  s.textContent='\n:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block{margin:8px 0 10px!important;padding:0!important;background:transparent!important;border:0!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block table.forumline,:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block td{background:#0a1931!important;background-image:linear-gradient(90deg,#0a1931,#16406e)!important;border:1px solid #1e4a7a!important;border-bottom:2px solid #22d3ee!important;border-radius:10px!important;box-shadow:none!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block td{padding:6px 12px!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_container{background:transparent!important;border:0!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block,:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block td{color:#e8f2ff!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block a,:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block a span,:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block a strong{color:#7dd3fc!important}\n'+
+    ':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block span,:is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block strong{font-size:15px!important;line-height:1.4!important}\n';
   (document.head||document.documentElement).appendChild(s);
   function colocar(){
     var t=document.getElementById('fa_ticker_block');
@@ -1066,4 +1066,65 @@ setTimeout(listo,1000);})();
     if(nav&&window.MutationObserver)new MutationObserver(pedir).observe(nav,{childList:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
+})();
+
+/* Foro de prueba, 01/01/2027 (checklist): el mensaje deslizante.
+   1) Vista foro: las reglas del anuncio usaban body:not(.tsm-nav-foro), pero la marca de
+      Vista foro va en <html>, asi que el anuncio seguia oscuro en Vista foro. Ahora dependen
+      de html:not(.tsm-nav-foro) y en Vista foro vuelve el aspecto original.
+   2) En temas, subforos y categorias la tabla del anuncio heredaba border-spacing:0 5px de
+      las tablas del skin: quedaban bandas vacias arriba y abajo dentro del marco, con doble
+      borde. Se anula solo en la tabla del anuncio.
+   3) El ticker calcula la separacion entre copias con el tamano de letra original (24 px);
+      el skin lo reduce a 15 px y queda un hueco de unos 440 px entre copias, que en movil
+      deja la franja vacia un rato en cada vuelta. Se ajusta Ticker.innerWidth al ancho real
+      del texto y se recolocan las copias que esten demasiado lejos. */
+(function(){
+  if(location.hostname!=='tsm-portada-prueba.foroactivo.com')return;
+  if(document.getElementById('tsm-checklist-20270101d'))return;
+  var s=document.createElement('style');
+  s.id='tsm-checklist-20270101d';
+  s.textContent=':is(html:not(.tsm-nav-foro),html:has(.tsm-portada.vista-web)) body #fa_ticker_block table.forumline,body .tsm-portada.vista-web #fa_ticker_block table.forumline{border-spacing:0!important}\n';
+  (document.head||document.documentElement).appendChild(s);
+  /* Cada copia del anuncio recibe el mismo texto repetido detras, separado por el mismo
+     spacing, hasta cubrir la separacion que calculo el ticker con la letra original. */
+  function rellenar(){
+    var tk=document.getElementById('fa_ticker');
+    var T=window.Ticker;
+    if(!tk||!T)return;
+    var cs=Array.prototype.filter.call(tk.children,function(c){return c.classList&&c.classList.contains('fa_ticker_content');});
+    if(cs.length<2)return;
+    /* En Vista foro se deja el anuncio tal cual. */
+    var p=document.querySelector('.tsm-portada');
+    if(p?!p.classList.contains('vista-web'):document.documentElement.classList.contains('tsm-nav-foro')){
+      cs.forEach(function(c){c.querySelectorAll(':scope > div.tsm-ticker-relleno').forEach(function(d){d.remove();});});
+      return;
+    }
+    var sp=T.spacing||0;
+    cs.forEach(function(c){
+      var base=c.querySelector(':scope > div:not(.tsm-ticker-relleno)');
+      if(!base)return;
+      var copiasBase=1+c.querySelectorAll(':scope > div.tsm-ticker-relleno').length;
+      var w=base.getBoundingClientRect().width;
+      if(!w)return;
+      var cubierto=copiasBase*w+(copiasBase-1)*sp;
+      var objetivo=Math.max(T.innerWidth||0,tk.getBoundingClientRect().width);
+      var guard=0;
+      while(cubierto+sp<objetivo&&guard<6){
+        var cl=base.cloneNode(true);
+        cl.classList.add('tsm-ticker-relleno');
+        cl.setAttribute('aria-hidden','true');
+        cl.style.left=(cubierto+sp)+'px';
+        c.appendChild(cl);
+        cubierto+=sp+w;
+        guard++;
+      }
+    });
+  }
+  function iniciar(){
+    rellenar();
+    setTimeout(rellenar,1500);
+    window.addEventListener('resize',function(){setTimeout(rellenar,300);});
+  }
+  if(document.readyState==='complete')iniciar();else window.addEventListener('load',iniciar);
 })();
